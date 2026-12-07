@@ -1,0 +1,64 @@
+"""Render 6 × 6 ReasonSpace maps in two development styles."""
+
+from collections.abc import Iterable
+
+from PIL import Image, ImageDraw
+
+from .grid import Cell, class_index
+
+
+# Both styles keep the same geometry: a brick square is a wall, a ring is the agent.
+# The alternate palette is for development; the final evaluation style is separate.
+_PALETTES = {
+    "original": ("#F9FAF7", "#ADB6BB", "#334155", "#C13616"),
+    "appearance": ("#13283A", "#647F8D", "#E9D7B2", "#4BD6C8"),
+}
+
+
+def render_grid(
+    walls: Iterable[Cell],
+    position: Cell,
+    style: str = "original",
+    cell_size: int = 56,
+) -> Image.Image:
+    """Draw the initial or intermediate state. Coordinates are (row, column), from 1."""
+    if style not in _PALETTES:
+        raise ValueError(f"unknown development rendering style: {style!r}")
+    if type(cell_size) is not int or cell_size < 12:
+        raise ValueError("cell_size must be an integer of at least 12 pixels")
+    class_index(position)
+    wall_cells = list(walls)
+    for wall in wall_cells:
+        class_index(wall)
+        if tuple(wall) == tuple(position):
+            raise ValueError("the agent cannot occupy a wall")
+
+    background, grid, wall_color, agent_color = _PALETTES[style]
+    side = 6 * cell_size
+    image = Image.new("RGB", (side, side), background)
+    draw = ImageDraw.Draw(image)
+    line = max(1, cell_size // 25)
+    for i in range(1, 6):
+        edge = i * cell_size
+        draw.line((edge, 0, edge, side - 1), fill=grid, width=line)
+        draw.line((0, edge, side - 1, edge), fill=grid, width=line)
+    draw.rectangle((0, 0, side - 1, side - 1), outline=grid, width=line)
+
+    margin = max(2, cell_size // 8)
+    for row, column in wall_cells:
+        x, y = (column - 1) * cell_size, (row - 1) * cell_size
+        left, top = x + margin, y + margin
+        right, bottom = x + cell_size - 1 - margin, y + cell_size - 1 - margin
+        mid_x, mid_y = x + cell_size // 2, y + cell_size // 2
+        draw.rectangle((left, top, right, bottom), fill=wall_color)
+        draw.line((left, mid_y, right, mid_y), fill=background, width=line)
+        draw.line((mid_x, top, mid_x, mid_y), fill=background, width=line)
+
+    row, column = position
+    x = (column - 1) * cell_size + cell_size // 2
+    y = (row - 1) * cell_size + cell_size // 2
+    radius = cell_size // 3
+    hole = max(1, cell_size // 8)
+    draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=agent_color)
+    draw.ellipse((x - hole, y - hole, x + hole, y + hole), fill=background)
+    return image

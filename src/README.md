@@ -1,9 +1,10 @@
-# Planned visual-grid implementation
+# Visual-grid implementation
 
-The agreed experiment is specified in [the experiment plan](../docs/experiment_plan.md). This folder does **not** yet contain a visual simulator, VLM trainer, or evaluation runner.
+| Implemented module | Responsibility |
+| --- | --- |
+| `grid.py` | Replay moves and encode cells as 36 position classes. |
+| `render.py` | Render the map and agent in either development palette. |
+| `dataset.py` | Generate eligible, paired development families and write PNGs and manifests. |
+| `validate_pilot.py` | Independently replay trajectories and check each saved image and label. |
 
-Implement `grid.py`, `render.py`, `dataset.py`, `model.py`, `targets.py`, `train.py`, `evaluate.py`, and `analyze.py` in that order, following the contracts and checks in the [experiment plan](../docs/experiment_plan.md#planned-modules).
-
-The existing `adapters/jev_client.py` is a historical API connectivity example. It is not an A/B/C implementation and is not a required dependency of the visual experiment. It reads a credential and contacts a service when executed; offline simulator tests must not import it.
-
-All A/B/C conditions have four slots. Only the initial image enters the decoder. Intermediate frames/positions are training targets, never extra answer-time inputs. Keep generation, training, evaluation, and analysis separately runnable once implemented.
+The [pilot handoff](../docs/data_pilot.md) includes commands, field definitions, and a worked example. The [experiment plan](../docs/experiment_plan.md#planned-modules) defines the remaining VLM, frozen-target extraction, training, scoring, and analysis modules. The historical `adapters/jev_client.py` is separate from this pipeline.
