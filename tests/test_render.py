@@ -2,7 +2,7 @@ import unittest
 
 from PIL import Image, ImageChops
 
-from src.render import render_grid
+from src.data.render import render_grid
 
 
 class RenderTests(unittest.TestCase):

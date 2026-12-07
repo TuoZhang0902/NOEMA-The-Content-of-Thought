@@ -1,20 +1,14 @@
-# Core research dependencies
+# Data tools and the planned Qwen visual-grid experiment.
+# Data validation is CPU-compatible; training dependencies need GPU-environment validation.
+# These are dependency ranges, not a tested environment lockfile.
+torch
+transformers>=4.49,<5
+peft
+accelerate
+safetensors
+pillow
 numpy
 pandas
 matplotlib
 scikit-learn
-torch
 pytest
-typesafe-sdk
-python-dotenv
-
-# Image experiments (optional)
-# pillow
-
-# Navigation simulation (optional)
-# gymnasium
-# minigrid
-# pygame
-
-# Jev API integration
-# Add official SDK or HTTP client after API verification.
