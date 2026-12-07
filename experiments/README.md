@@ -1,14 +1,12 @@
-# Experimental evidence
+# Experiment records
 
-No visual-grid model runs or results are available yet. The empty `text/test_jev_api.py` is historical scaffolding, not a test of the revised experiment.
+No visual-grid model runs or results are available yet.
 
-For the A/B/C study, record:
+Create `pilot/` for perception, target-sensitivity, and training smoke checks, and `abc/` for the controlled A/B/C runs once they are performed. Keep compact JSON/CSV metrics, analysis figures, and run notes here. Each run should record:
 
-- Development pilot samples, any renderer revision, one-step accuracy, visual-target sensitivity, measured memory and time.
-- Frozen source/configuration/model revisions, split manifests, seed, update budgets, and head parameter counts.
-- Checkpoint locations and compact per-family predictions for original/relevant/irrelevant/appearance variants.
-- Analysis outputs for the paired C−B primary contrast, other outcomes, error cases, and cost.
+- Source commit, model and processor revisions, dataset versions/checksums, and split manifests.
+- Actual configuration, seed, initialization, update budget, memory, and runtime.
+- Metrics and per-family predictions for original/relevant/irrelevant/appearance variants.
+- Checkpoint and frozen-feature-cache locations, plus commands to reproduce the run.
 
-Recommended future subfolders are `visual_grid/pilot/`, `visual_grid/manifests/`, `visual_grid/predictions/`, and `visual_grid/figures/`. They are not populated in this documentation update. Large images, target tensors, and weights should use a documented external artifact location; compact JSON/CSV summaries may be tracked.
-
-The earlier standalone text/oracle MVP, if used, validates a different task and must not be cited as visual training evidence.
+Store large checkpoints, feature tensors, and full logs under Git-ignored `outputs/` or at a documented external artifact location. Copy figures selected for the final report into `docs/final/figures/` when needed. Never present planned runs as completed results.

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from src.dataset import generate_pilot
+from src.data.generate import generate_pilot
 
 
 def read_jsonl(path):
@@ -73,7 +73,7 @@ class PilotDatasetTests(unittest.TestCase):
     def test_failure_leaves_no_partial_pilot(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "release"
-            with patch("src.dataset.render_grid", side_effect=RuntimeError("render failed")):
+            with patch("src.data.generate.render_grid", side_effect=RuntimeError("render failed")):
                 with self.assertRaisesRegex(RuntimeError, "render failed"):
                     generate_pilot(output, 1, 0, cell_size=12)
             self.assertEqual(list(Path(tmp).iterdir()), [])

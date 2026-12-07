@@ -1,6 +1,6 @@
 import unittest
 
-from src.grid import CELLS, class_index, simulate
+from src.data.grid import CELLS, class_index, simulate
 
 
 class GridTests(unittest.TestCase):

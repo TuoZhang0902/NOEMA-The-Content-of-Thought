@@ -10,9 +10,8 @@ Revised December 6, 2026 to reflect the agreed A/B/C visual-grid study. This is 
 - `reasonspace_proposal.tex`: editable LaTeX source.
 - `references.bib`: primary-source bibliography for the revised study.
 - `neurips_2026.sty`: unchanged course style already present in this repository.
-- `reasonspace_source.zip`: current source, bibliography, style, and this rebuild guide.
 
-The earlier text-filler proposal files are preserved in [the archive](../history/2026-11-09-text-filler-proposal/ARCHIVE.md). The source ZIP is regenerated from this version so it does not silently contain the old proposal.
+The editable files are kept directly in this directory. Create a source ZIP only when an external submission requires one.
 
 ## Scope
 
@@ -36,4 +35,4 @@ Inspect the generated PDF before replacing the tracked PDF. Keep build artifacts
 
 ## Final report
 
-The separate [final-report outline](../final_report_outline.md) gives the 4–6-page structure, equations/algorithm, result-table schemas, and required contribution/provenance section. Replace placeholders with measured results, not proposal expectations.
+The separate [final-report outline](../final/outline.md) gives the 4–6-page structure, equations/algorithm, result-table schemas, and required contribution/provenance section. Replace placeholders with measured results, not proposal expectations.

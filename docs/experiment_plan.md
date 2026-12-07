@@ -2,7 +2,7 @@
 
 **Visual versus Position Supervision for Multi-Step Spatial Reasoning**
 
-Updated December 6, 2026. **Planned experiment; implementation and neural results are pending.** [Overview](../README.md) · [Proposal](proposal/reasonspace_proposal.pdf) · [Report outline](final_report_outline.md)
+Updated December 6, 2026. **Planned experiment; implementation and neural results are pending.** [Overview](../README.md) · [Proposal](proposal/reasonspace_proposal.pdf) · [Report outline](final/outline.md)
 
 ## 1. Question, contribution, and scope
 
@@ -135,13 +135,15 @@ The full serial plan leaves little buffer before December 14, 2:00 pm. Establish
 
 | Module | Function | Required check |
 | --- | --- | --- |
-| `src/grid.py` | State transitions and trajectories. | Hand-computed wall/boundary/blocked-move cases. |
-| `src/render.py` | Original and held-out appearance styles. | Pixels correspond to state; semantic cues remain legible. |
-| `src/dataset.py` | Families, wall edits, candidate cells, map-level splits. | Shared choices; legal edits; unchanged control routes; no split leakage. |
-| `src/model.py` | VLM loading, slots and causal positions, heads. | Earlier slots cannot see later moves/choices; trainable parameters match policy. |
-| `src/targets.py` | Frozen frame embedding extraction/cache. | Exact feature site recorded; one-cell sensitivity; no target frame passed to decoder. |
-| `src/train.py` | A/B/C objectives and shared optimization. | Nonzero gradients; reproducible initialization; checkpoint round-trip. |
-| `src/evaluate.py` | Answer scores and complete prediction records. | Tokenization audit; failures retained; same scoring across conditions. |
-| `src/analyze.py` | Family metrics, paired bootstrap, tables/figures. | Hand-computed metric fixtures; duplicate/missing records detected. |
+| `src/data/grid.py` | State transitions and trajectories. | Hand-computed wall/boundary/blocked-move cases. |
+| `src/data/render.py` | Original and held-out appearance styles. | Pixels correspond to state; semantic cues remain legible. |
+| `src/data/generate.py` | Families, wall edits, candidate cells, map-level splits. | Shared choices; legal edits; unchanged control routes; no split leakage. |
+| `src/data/validate.py` | Replay labels and check saved images and manifests. | Wrong labels, image states, edits, and metadata are rejected. |
+| `src/training/dataset.py` | Load saved examples and prepare model inputs and targets. | Only initial images and task inputs enter the decoder; labels remain supervision targets. |
+| `src/models/vlm.py` | VLM loading, slots and causal positions, heads. | Earlier slots cannot see later moves/choices; trainable parameters match policy. |
+| `src/training/visual_targets.py` | Frozen frame embedding extraction/cache. | Exact feature site recorded; one-cell sensitivity; no target frame passed to decoder. |
+| `src/training/train.py` | A/B/C objectives and shared optimization. | Nonzero gradients; reproducible initialization; checkpoint round-trip. |
+| `src/evaluation/evaluate.py` | Answer scores and complete prediction records. | Tokenization audit; failures retained; same scoring across conditions. |
+| `src/evaluation/analyze.py` | Family metrics, paired bootstrap, tables/figures. | Hand-computed metric fixtures; duplicate/missing records detected. |
 
 These Python modules are a plan, not existing runnable commands. Do not paste fabricated training commands into the README before implementation exists.

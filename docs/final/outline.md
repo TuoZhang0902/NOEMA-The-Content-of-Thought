@@ -1,6 +1,6 @@
 # ReasonSpace final-report outline
 
-**最终报告大纲；不是已完成报告。** Updated December 6, 2026. The visual experiment has no results yet. [Experiment plan](experiment_plan.md) · [Proposal](proposal/reasonspace_proposal.pdf)
+**Final-report outline; not a completed report.** Updated December 6, 2026. The visual experiment has no results yet. [Experiment plan](../experiment_plan.md) · [Proposal](../proposal/reasonspace_proposal.pdf)
 
 Yes, a final report is required separately from the proposal. According to the supplied course handout: PDF in the supplied NeurIPS style; recommended **4–6 pages of main text plus references**; reproducible experiment code; actual team contributions. Include at least a model equation, algorithm box, or formal statement for the technical-quality criterion. The report should analyze completed experiments, including limitations, rather than remain a position/proposal paper. Deadline in the handout: December 14, 2:00 pm.
 
@@ -38,7 +38,7 @@ Do not leave bracketed placeholders in the submission. If experiments are incomp
 
 ## 1. Introduction
 
-写清楚：我们不是问“视觉 latent reasoning 是否存在”，而是比较**监督什么中间内容**。
+State the research question clearly: compare **which intermediate content to supervise**, rather than whether visual latent reasoning exists.
 
 - Use one original/edited grid family to make the question concrete.
 - Explain why visual embeddings may preserve useful scene context but also nuisance appearance, while position labels are compact and task-specific. These are hypotheses, not established outcomes.

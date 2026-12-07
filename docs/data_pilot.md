@@ -9,8 +9,8 @@ Verified with Python 3.11.7 and Pillow 10.2.0.
 ```bash
 python -m pip install Pillow==10.2.0
 python -m unittest discover -s tests -v
-python -m src.dataset --output data/pilot-dev-v0
-python -m src.validate_pilot data/pilot-dev-v0
+python -m src.data.generate --output data/pilot-dev-v0
+python -m src.data.validate data/pilot-dev-v0
 ```
 
 The generator writes to a new directory. Use a fresh output path for another run. For a quick smoke test add `--one-step 2 --four-step 2`. The validator should report 120 families, 480 views, 360 distinct wall layouts, and 1,680 PNGs with the default settings. These counts describe generated examples. The neural pilot requires a separate model run.

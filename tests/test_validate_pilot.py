@@ -5,8 +5,8 @@ import unittest
 
 from PIL import Image
 
-from src.dataset import generate_pilot
-from src.validate_pilot import validate_pilot
+from src.data.generate import generate_pilot
+from src.data.validate import validate_pilot
 
 
 class PilotValidationTest(unittest.TestCase):
