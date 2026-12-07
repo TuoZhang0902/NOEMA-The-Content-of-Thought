@@ -1,0 +1,14 @@
+# Prospective dependencies for the planned visual experiment.
+# Not installed or validated by the documentation update; not a lockfile.
+# Keep the historical requirements.txt separate from this planned environment.
+torch
+transformers>=4.49,<5
+peft
+accelerate
+safetensors
+pillow
+numpy
+pandas
+matplotlib
+scikit-learn
+pytest

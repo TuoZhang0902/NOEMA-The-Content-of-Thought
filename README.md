@@ -1,53 +1,51 @@
 # ReasonSpace
 
-**Extra Tokens and Evidence-Sensitive Reasoning**
+**Visual versus Position Supervision for Multi-Step Spatial Reasoning**
 
 Columbia University · COMS W4776: Neural Networks and Deep Learning
 
-Can additional computational tokens improve reasoning without providing additional information? JEVLab investigates whether filler tokens help models compose evidence reliably—or simply change their responses.
+Should an intermediate representation learn the visual appearance of a future scene, or only the agent position needed for the task? We will compare three training objectives on a deterministic visual grid task. The input is an initial grid image and four movement instructions; the output is the final cell.
 
-## Research direction
+## Agreed course experiment
 
-| Stage | Focus |
+All conditions use the same VLM, four interleaved learned slots, training examples, adapter initialization, and update budget. Only the auxiliary supervision changes.
+
+| Condition | Training objective |
 | --- | --- |
-| **Text reasoning — core** | Controlled multi-hop graph problems with filler-token interventions and relevant/irrelevant evidence changes |
-| **Visual reasoning — planned** | Equivalent graph problems rendered as images |
-| **Robot decision-making — stretch** | Transfer to sequential decisions in simulated navigation |
+| **A — Answer only** | Final-answer cross-entropy. |
+| **B — Visual intermediate supervision** | Answer loss plus alignment to frozen embeddings of the four intermediate simulator frames. |
+| **C — Position intermediate supervision** | Answer loss plus classification of the agent's cell after each move. |
 
-## Approach
+Only the initial image and movement instructions are available at inference, together with the shared answer choices. Ground-truth intermediate frames and positions are training targets, never extra inference inputs. The primary comparison is **C versus B**; A anchors whether either auxiliary objective helps.
 
-We compare direct answers, fixed filler tokens, and explicit intermediate steps on matched problem instances. Controls vary token count, identity, placement, and reasoning depth while keeping the underlying task fixed.
+We will measure final accuracy, joint correctness after a relevant wall edit, joint correctness after an irrelevant edit, and robustness to appearance changes that preserve the map and route. These results compare supervision choices; they do not establish which information is strictly necessary inside a model.
 
-The primary measure is **answer-changing pair correctness**: the model must answer both an original problem and its relevantly edited version correctly. We also measure robustness to irrelevant changes, accuracy, latency, and memory use. Accuracy gains alone do not establish an internal reasoning mechanism.
+## Relationship to existing work
 
-## Status and documentation
+- **Jev** motivates interest in decisions without long generated explanations. Its API is not the implementation backend for this experiment, and its internal reasoning mechanism is not assumed.
+- **[CODI](https://arxiv.org/abs/2502.21074)** provides background on continuous latent reasoning. This project does not implement CODI self-distillation.
+- **[WM-VLM](https://arxiv.org/abs/2609.34826)** is the main visual-state reference. B is a simplified representation-alignment adaptation on grids, not an exact reproduction of WM-VLM's world-model architecture, training stages, or published results.
+- Visual intermediate supervision has prior art. Our course contribution is the implementation and controlled comparison of supervision targets and their robustness, not a first-ever claim.
 
-**Planning stage.** No experiments or results yet. Next steps are to validate the graph benchmark, run a small text pilot, and finalize the evaluation protocol. Visual and navigation experiments depend on feasibility and findings from earlier stages.
+**Core scope: image-based reasoning.** Video and robotic simulation are future work. The optional fourth position-plus-map condition is not part of the agreed three-condition deliverable.
 
-- [Research specification](docs/research_proposal.md): hypotheses, dataset, models, and evaluation.
-- [Experimental roadmap](docs/roadmap.md): milestones, pilot criteria, tests, and resource estimates.
+## Status and materials
 
-## Repository
+**Updated December 6, 2026. Planning stage: the visual simulator, trainer, and evaluation pipeline are not implemented in this repository. No neural results are reported.** The existing Jev API example and empty text test are historical scaffolding, not this experiment.
 
-- `docs/` — research specification and roadmap
-- `src/` — future experiment code
-- `configs/` — future experiment configurations
-- `experiments/` — future records and results
-- `notebooks/` — exploratory analysis
+- [Revised two-page proposal](docs/proposal/reasonspace_proposal.pdf)
+- [Editable proposal and source ZIP](docs/proposal/README.md)
+- [Detailed experiment plan](docs/experiment_plan.md)
+- [Final-report outline and figure/table plan](docs/final_report_outline.md)
+- [Draft experiment protocol](configs/visual_grid_protocol.json)
+- [Archived text-filler proposal](docs/history/2026-11-09-text-filler-proposal/ARCHIVE.md)
 
-The code and experiment directories currently contain placeholders. Dependencies are provisional.
+The final report is a separate deliverable: recommended 4–6 pages plus references, with reproducible code and actual team contributions. The supplied handout gives a December 14, 2:00 pm deadline. The revised proposal is a planning document, not a final report or a claim that the original submission has been replaced on Gradescope.
 
-## Selected literature
+## Implementation plan
 
-- [Think before you speak: Training Language Models With Pause Tokens](https://arxiv.org/abs/2310.02226)
-- [Let's Think Dot by Dot: Hidden Computation in Transformer Language Models](https://arxiv.org/abs/2404.15758)
-- [Expanding Computation Spaces of LLMs at Inference Time](https://arxiv.org/abs/2509.24884)
-- [Ablate-to-Validate: Are Vision-Language Models Really Using Continuous Thought Tokens?](https://arxiv.org/abs/2605.21642)
+The provisional checkpoint is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct). Confirm image reading, gradient flow, memory, and throughput in a short pilot before freezing the configuration. Use LoRA on the language decoder while freezing the vision encoder and merger. Auxiliary prediction heads are removed for answer inference.
 
-Additional references are listed in the [research specification](docs/research_proposal.md#related-work).
+`src/` describes the planned modules; `configs/visual_grid_protocol.json` documents settings and unresolved pilot choices. It is not loaded by an existing trainer. `requirements-vision.txt` lists prospective dependencies, not a tested lockfile. No model downloads or training runs were performed for this documentation update.
 
-## Collaboration
-
-Use focused changes with clear descriptions and reproducible checks. Keep experiment configurations and compact results traceable; exclude credentials, model weights, and large datasets from Git.
-
-**Team:** Charles Gao, Tuo Zhang, and Jiahao Zhang
+**Team:** Charles Gao, Tuo Zhang, and Jiahao Zhang. Actual completed contributions must be recorded in the final report.
