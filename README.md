@@ -31,7 +31,7 @@ We will measure final accuracy, joint correctness after a relevant wall edit, jo
 
 ## Status and materials
 
-**Updated December 6, 2026. Planning stage: the visual simulator, trainer, and evaluation pipeline are not implemented in this repository. No neural results are reported.** The existing Jev API example and empty text test are historical scaffolding, not this experiment.
+**December 7 development update.** The CPU simulator, PNG renderer, development dataset generator, and data validator are available. The verified pilot contains 60 one-step and 60 four-step families. The neural trainer and evaluation runs are pending. See the [pilot handoff](docs/data_pilot.md) for commands and the input schema.
 
 - [Revised two-page proposal](docs/proposal/reasonspace_proposal.pdf)
 - [Editable proposal and source ZIP](docs/proposal/README.md)
@@ -46,6 +46,6 @@ The final report is a separate deliverable: recommended 4–6 pages plus referen
 
 The provisional checkpoint is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct). Confirm image reading, gradient flow, memory, and throughput in a short pilot before freezing the configuration. Use LoRA on the language decoder while freezing the vision encoder and merger. Auxiliary prediction heads are removed for answer inference.
 
-`src/` describes the planned modules; `configs/visual_grid_protocol.json` documents settings and unresolved pilot choices. It is not loaded by an existing trainer. `requirements-vision.txt` lists prospective dependencies, not a tested lockfile. No model downloads or training runs were performed for this documentation update.
+The [source guide](src/README.md) lists the implemented data modules and the remaining model work. `configs/visual_grid_protocol.json` records the proposed training settings. `requirements-vision.txt` lists prospective dependencies for the neural pilot.
 
 **Team:** Charles Gao, Tuo Zhang, and Jiahao Zhang. Actual completed contributions must be recorded in the final report.
