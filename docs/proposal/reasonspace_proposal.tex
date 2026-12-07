@@ -2,133 +2,45 @@
 \PassOptionsToPackage{numbers,sort&compress}{natbib}
 \usepackage[preprint]{neurips_2026}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
-\usepackage{enumitem}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
+\usepackage{amsmath,amssymb,booktabs}
 \usepackage[hidelinks]{hyperref}
-
-% Course identification only; preserve the supplied style's layout and fonts.
 \makeatletter
-\renewcommand{\@noticestring}{COMS W4776: Neural Networks and Deep Learning. Columbia University. Fall 2026 project proposal.}
+\renewcommand{\@noticestring}{COMS W4776, Columbia University. Revised project proposal, December 6, 2026.}
 \makeatother
-
-\title{ReasonSpace: Do Latent Slots Track an Agent's Position Across Four Moves?}
+\title{ReasonSpace: Visual versus Position Supervision\\for Multi-Step Spatial Reasoning}
 \author{Charles Gao \qquad Tuo Zhang \qquad Jiahao Zhang\\Columbia University}
-
 \begin{document}
 \maketitle
 
-\section{Research question}
-\textbf{Project type:} Controlled training and mechanistic analysis study (matched LoRA adapters and causal activation patching).
+\section{Introduction}
+Should an intermediate representation learn a future scene's appearance, or the position needed for a task? We compare answer-only training, intermediate-frame embedding supervision, and intermediate-position supervision on four-step visual grids under a shared architecture and training budget. We evaluate clean performance and paired responses to appearance and obstacle changes. This \textbf{understanding and analysis study} adapts visual-state supervision rather than reproducing a complete published system. Experiments are planned; no preliminary results are claimed.
 
-A vision-language model can predict where an agent ends up on a map, but did it use the agent's halfway position? We ask whether teaching four latent slots to predict four successive visual states makes the model use slot 2's position when choosing its final answer. We train two matched LoRA adapters on \texttt{Qwen2.5-VL-3B-Instruct} over the same four-move routes; only one receives intermediate-frame supervision.
+\section{Related Work}
+CODI distills explicit textual reasoning into continuous representations through hidden-state alignment \citep{shen2025}. This motivates intermediate supervision, but our learned slots do not implement CODI self-distillation or recurrent hidden-state feedback. Jev motivates structured decisions but is not our trainable backend.
 
-\begin{figure}[ht!]
-\centering
-\begin{tikzpicture}[x=0.28cm,y=-0.28cm,font=\footnotesize]
-\newcommand{\scene}[5]{%
-  \begin{scope}[shift={(#1,0)}]
-    \node[anchor=south] at (3,-0.16) {\textbf{#2}};
-    \fill[black!65] (#3,#4) rectangle ++(1,1);
-    \foreach \i in {0,...,6} {
-      \draw[black!30,thin] (0,\i) -- (6,\i);
-      \draw[black!30,thin] (\i,0) -- (\i,6);
-    }
-    \draw[blue!65!black,very thick,-{Stealth[length=3.5pt]}] (1.5,1.5) -- (#5,1.5) -- (#5,3.5);
-    \fill[blue!65!black] (1.5,1.5) circle[radius=0.18];
-    \fill[orange!85!black] (#5,1.5) circle[radius=0.21];
-    \node[anchor=north,font=\scriptsize] at (3,6.12) {\ifnum#3=3 $t{=}2:(2,3)\!\rightarrow\!(4,3)$\else $t{=}2:(2,4)\!\rightarrow\!(4,4)$\fi};
-  \end{scope}}
-\scene{0}{Original (A)}{5}{0}{3.5}
-\scene{11.5}{Wall on path (B)}{3}{1}{2.5}
-\scene{23}{Wall off path (C)}{0}{5}{3.5}
-\end{tikzpicture}
-\caption{\textbf{Counterfactual grid family.} Agents start at $(2,2)$ (blue) and attempt \texttt{right, right, down, down}. Moving the dark wall shifts step 2 (orange, $t{=}2$) in donor B while keeping control C identical to A. Labels show $t{=}2\!\rightarrow\!\text{final}$ (row, col).}
-\label{fig:setup}
-\end{figure}
+WM-VLM equips a VLM with a branch for generating intermediate visual states and studies their use in spatial reasoning \citep{zha2026}. It is our principal visual reference. We simplify the idea to frozen frame-feature alignment on grids rather than reproduce its architecture, training stages, or benchmark results. CoVT supervises continuous visual tokens using perceptual features \citep{qin2025}; SLVR structures latent supervision into task-related stages \citep{gao2026}. Thus, adding visual tokens or structured targets is established practice. Our extension compares frame and position targets under matched conditions and controlled robustness tests. Accuracy improvements alone do not identify whether latent content is causally used \citep{zhang2026}.
 
-\section{Why test the content of a slot?}
-Pause and filler tokens can shift accuracy, with sensitivity to placement \citep{goyal2023,pfau2024,jang2025}, and learned latent tokens are increasingly used in language \citep{hao2024}, vision \citep{ray2025}, and robotic action prediction \citep{huang2026,bai2026}. Yet evidence on content reliance diverges: \emph{Ablate-to-Validate} found that replacing token content often preserved accuracy gains \citep{zhang2026}, whereas \emph{WM-VLM} showed corrupting generated visual states sharply hurt mental rotation \citep{zha2026}. On a grid, we test a sharper causal prediction: substituting a different halfway position into slot 2 should shift probability toward the exact simulator-implied destination.
+\section{Task and Method}
+\textbf{Visual grid task.} A deterministic $6\times6$ map contains static walls and one agent. Four supplied moves determine its final cell; a blocked move leaves position unchanged. The simulator supplies positions $p_1\ldots p_4$ and frames $o_1\ldots o_4$. Only the initial image $o_0$ enters the decoder. Each test family contains an original map, a wall relocation changing the endpoint, an off-path relocation preserving the route, and a rendering change preserving map and trajectory. All share four ordered candidate cells containing both endpoints. Whole base-map families stay in one split, with duplicate checks and answer-letter audits.
 
-\begin{figure}[t!]
-\centering
-\resizebox{\textwidth}{!}{%
-\begin{tikzpicture}[
-  font=\footnotesize,
-  tok/.style={draw=black!50, rounded corners=2.5pt, fill=black!4, minimum height=0.52cm, minimum width=0.78cm, align=center, inner sep=2pt},
-  slot/.style={draw=blue!55!black, rounded corners=2.5pt, fill=blue!8, minimum height=0.52cm, minimum width=0.70cm, align=center, inner sep=2pt},
-  slot2/.style={draw=orange!80!black, thick, rounded corners=2.5pt, fill=orange!15, minimum height=0.52cm, minimum width=0.70cm, align=center, inner sep=2pt},
-  loss/.style={draw=blue!55!black, dashed, rounded corners=2.5pt, fill=blue!4, align=center, inner sep=3pt, font=\scriptsize},
-  patch/.style={draw=orange!80!black, rounded corners=2.5pt, fill=orange!8, align=center, inner sep=3pt, font=\scriptsize},
-  arr/.style={-{Stealth[length=3.8pt]}, semithick, draw=black!70}
-]
-\node[tok, minimum width=1.18cm] (img) at (0.65, 0) {Img $o_0$};
-\node[tok] (m1) at (2.05, 0) {$m_1$};
-\node[slot] (s1) at (3.00, 0) {$s_1$};
-\node[tok] (m2) at (4.10, 0) {$m_2$};
-\node[slot2] (s2) at (5.05, 0) {\textbf{$s_2$}};
-\node[tok] (m3) at (6.15, 0) {$m_3$};
-\node[slot] (s3) at (7.10, 0) {$s_3$};
-\node[tok] (m4) at (8.20, 0) {$m_4$};
-\node[slot] (s4) at (9.15, 0) {$s_4$};
-\node[tok, minimum width=1.18cm] (ch) at (10.55, 0) {Choices};
-\node[tok, minimum width=1.12cm, fill=green!10, draw=green!50!black] (ans) at (12.15, 0) {Ans $\hat{y}$};
+\textbf{Shared architecture.} We provisionally use Qwen2.5-VL-3B-Instruct \citep{qwen}, freezing its vision encoder/merger and adapting the language decoder with LoRA. Every condition has four learned slots, interleaved as $m_1,s_1,\ldots,m_4,s_4$, followed by choices and the answer cue. Earlier slots cannot attend to later moves or choices. Let $h_t$ be slot $t$'s residual after decoder block $\lfloor D/2\rfloor$ (one-based, $D$ blocks). We match examples, order, shared initialization, adapter capacity, updates, precision, and decoding.
 
-\foreach \a/\b in {img/m1, m1/s1, s1/m2, m2/s2, s2/m3, m3/s3, s3/m4, m4/s4, s4/ch, ch/ans}
-  \draw[arr] (\a) -- (\b);
+\newpage
+\textbf{Three objectives.} With final-answer cross-entropy $\mathcal L_{\rm ans}$:
+\begin{align}
+\mathcal L_A &= \mathcal L_{\rm ans},\\
+\mathcal L_B &= \mathcal L_{\rm ans}+\frac{\lambda_B}{4}\sum_{t=1}^4
+ [1-\cos(W_Bh_t,\operatorname{sg}(E(o_t)))],\\
+\mathcal L_C &= \mathcal L_{\rm ans}+\frac{\lambda_C}{4}\sum_{t=1}^4
+ \operatorname{CE}(W_Ch_t,p_t).
+\end{align}
+$E$ mean-pools the frozen vision encoder/merger's spatial tokens before the language decoder; $\operatorname{sg}$ stops gradients. $W_B$ projects into the visual target width; $W_C$ predicts one of 36 cells. Intermediate targets are training-only and both heads are removed for answer inference. A retains the same slots as B/C, isolating auxiliary supervision. Head sizes and extraction cost differ and will be reported. We tune loss weights with equal development effort; equal numeric weights do not ensure equal supervision strength. Position $p_4$ is also the answer, limiting process-level interpretations.
 
-\node[loss, text width=6.6cm] (l2box) at (6.08, 0.96) {\textbf{L2 only (training):} cosine loss at block $\lfloor D/2 \rfloor$\\aligning projected $s_j$ to frozen $E(o_j)$ for $j{=}1{\dots}4$};
-\foreach \s in {s1, s2, s3, s4}
-  \draw[arr, blue!60!black] (\s.north) -- (\s.north |- l2box.south);
+\section{Evaluation and Feasibility}
+The \textbf{primary comparison is C versus B} on the fraction of families with both original and relevant-edit answers correct, with a paired 95\% interval from 10,000 whole-family bootstrap draws (clustered by base map where needed). Secondary outcomes include variant accuracy, original/appearance and original/irrelevant joint correctness, invalid outputs, and measured cost. Position targets may reduce nuisance sensitivity; visual targets may retain useful context. Either direction or a null result is informative. Because the initial image remains accessible, these tests compare training targets, not the minimum information necessary for reasoning or a unique internal mechanism.
 
-\node[loss, draw=green!50!black, fill=green!6, text width=2.45cm] (cebox) at (11.55, 0.96) {\textbf{L1 \& L2:}\\answer cross-entropy};
-\draw[arr, green!50!black] (ans.north) -- (ans.north |- cebox.south);
+A development pilot uses 60 one-step and 60 four-step families to check perception, frame-target sensitivity to one-cell moves, gradients, save/reload, and actual memory/time. Initial planning sizes are 2,000 training originals, 100 development families, and 400 test families; freeze exact sizes and configurations using the pilot before opening test outputs. Start with one shared training seed and report its limitation. The three-person team will divide simulator/data, modeling, and evaluation/report work, recording actual contributions. The core is the A/B/C image comparison within the remaining eight-day schedule; video and robotic simulation are future work. Reproducible code and a separate 4--6-page final report plus references will document completed results and limitations.
 
-\node[patch, text width=5.5cm] (swapbox) at (4.55, -0.96) {\textbf{Test-time directional swap (block $\lfloor D/2 \rfloor$):}\\patch $s_2$ from donor B (diff.\ pos.) vs.\ control C (same pos.) into A};
-\draw[arr, orange!80!black, thick] (swapbox.north -| s2.south) -- (s2.south);
-
-\node[patch, draw=black!50, fill=black!3, text width=4.4cm] (probbox) at (10.25, -0.96) {\textbf{Measure:} $\Delta P(y_{\text{alt}})$ at $\hat{y}$\\(simulator rollout from B's $t{=}2$ cell)};
-\draw[arr, orange!80!black] (swapbox.east) -- (probbox.west);
-\draw[arr, black!60] (ans.south) |- (probbox.east);
-\end{tikzpicture}%
-}
-\caption{\textbf{Interleaved architecture, matched losses, and causal step-2 swap.} Each learnable slot $s_j$ follows move $m_j$ in the causal decoder, so $s_2$ sees only $o_0, m_1, m_2$. L1 uses answer CE; L2 adds intermediate visual-embedding alignment at block $\lfloor D/2 \rfloor$. At test time, patching $s_2$ from donor B vs.\ control C into A tests whether the model shifts probability toward $y_{\text{alt}}$.}
-\label{fig:arch}
-\end{figure}
-
-\section{Experiment}
-
-\textbf{3.1 Task and counterfactual families.} We generate $6\times6$ deterministic RGB grids with one agent and static walls; blocked moves leave the agent in place. Each family pairs an original map (A), a relevant edit (B) relocating a wall to flip the endpoint, and an off-path edit (C) preserving the route (Figure~\ref{fig:setup}). All variants share the same four ordered candidate cells; labels are balanced and entire families stay in a single train, dev, or test split.
-
-\textbf{3.2 Architecture and matched training (L1 vs.\ L2).} Both runs share the exact \texttt{Qwen2.5-VL-3B-Instruct} checkpoint, LoRA rank/targets, initialization, training order, and update count. The decoder reads $o_0$ followed by interleaved moves and slots ($m_1, s_1, \ldots, m_4, s_4$), then choices and answer cue (Figure~\ref{fig:arch}). Intermediate frames $o_1\dots o_4$ serve only as frozen vision-encoder targets $E(o_j)$ (mean-pooled spatial features) for L2:
-
-\vspace{1pt}
-\noindent\begin{tabular}{@{}lp{9.6cm}@{}}
-\toprule
-\textbf{Condition} & \textbf{Training objective (matched LoRA + 4 learnable slots)} \\
-\midrule
-\textbf{L1 (answer-only)} & Final-answer cross-entropy at the answer cue. \\
-\textbf{L2 (future-state)} & Answer CE $+$ weighted mean cosine distance from projected $s_j$ (block $\lfloor D/2 \rfloor$) to frozen $E(o_j)$, $j{=}1{\dots}4$. \\
-\bottomrule
-\end{tabular}
-\vspace{1pt}
-
-\textbf{3.3 Evaluation and directional step-2 swap.} A family scores $1$ on the \emph{behavioral outcome} only when both A and B are answered correctly (answer-letter logits, with greedy audits). We report paired L2$-$L1 differences on held-out four-step families with 95\% family-bootstrap CIs (10,000 draws; threshold $+5$\,pp) plus joint A/C accuracy. For the \emph{causal test} on families where B reaches a different traversable cell at $t{=}2$ while C matches A:
-\begin{itemize}[nosep,leftmargin=1.3em]
-  \item \textbf{Simulator target ($y_{\text{alt}}$):} Resume from B's $t{=}2$ cell \emph{on A's map} and apply $m_3, m_4$; retain families where $y_{\text{alt}}$ differs from A's clean endpoint and appears among the four choices.
-  \item \textbf{Patching vs.\ control:} At block $\lfloor D/2 \rfloor$, patch $s_2$ from B into clean run A and recompute downstream activations; repeat with same-position control C.
-  \item \textbf{Swap contrast:} Compute $\Delta_{\text{swap}} = [P_{\text{patch}(B)}(y_{\text{alt}}) - P_{\text{clean}}(y_{\text{alt}})] - [P_{\text{patch}(C)}(y_{\text{alt}}) - P_{\text{clean}}(y_{\text{alt}})]$, comparing L2 vs.\ L1 via a paired 95\% bootstrap CI.
-\end{itemize}
-Linear coordinate probes on frozen slot states (checked across layers to guard against layer-location bias) separately quantify decodable position information.
-
-\textbf{3.4 Pilot and feasibility.} Our three-person team will pilot 60 one-step and 60 four-step families to verify perception ($\ge 85\%$ 1-hop), swap eligibility, and training throughput before freezing the protocol. Confirmation uses one matched L1/L2 pair on 400--600 held-out four-step families (provisional 25--45 GPU-hours on one 24\,GB GPU). Filler-token baselines are optional. This proposal reports a planned experiment.
-
-\setlength{\bibsep}{0.5pt}
-{\scriptsize
 \bibliographystyle{unsrtnat}
 \bibliography{references}
-}
 \end{document}
