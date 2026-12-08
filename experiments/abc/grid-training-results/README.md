@@ -1,8 +1,8 @@
 # Four-step grid training results
 
-The three groups answer the same question given an initial map, four moves and four possible endpoints. Group A trains on the final answer. Group B also predicts intermediate visual features. Group C also predicts the intermediate positions.
+We compared two ways to supervise the four intermediate steps of a grid puzzle. B predicts visual features after each move. C predicts the agent’s cell after each move. Both also train on the final answer. A trains on the final answer alone. At evaluation, all three see the same initial map, four moves and four possible endpoints.
 
-Each test pair has the same moves and choices. Changing one wall changes the correct endpoint. A pair counts as correct only if the model gets both endpoints right.
+For each evaluation family we scored the original map and three variants separately. One wall edit changes the endpoint, a second wall edit preserves the route, and the last variant changes only the appearance. The paired scores below use the original map and the edit that changes the endpoint. They share the start, moves and ordered choices. A pair counts as correct only if the model gets both endpoints right.
 
 | Training group | First run, original development pairs | Second run, new pairs | Second run, original development pairs |
 | --- | ---: | ---: | ---: |
@@ -10,13 +10,16 @@ Each test pair has the same moves and choices. Changing one wall changes the cor
 | B, visual supervision | 2/60 | 0/64 | 0/60 |
 | C, position supervision | 1/60 | 2/64 | 1/60 |
 
-The first run used 2,000 original maps per group for one epoch. The second run used 128 pairs for four epochs. B put extra weight on the visual changes in the agent's starting and current cells. On the 64 new pairs, C gave the same answer before and after the wall edit 61 times. Neither auxiliary objective improved paired accuracy in this single-seed run.
+In round 1, each group trained on the same 2,000 original maps for one epoch. A and B each answered 95 of the 240 development views correctly, as did a rule that used only the four candidate coordinates. Their equal totals masked different choices on individual examples. [Round 1 diagnostics](../grid-training-report.md)
+
+In round 2, each group started again from the same pretrained model and trained on 128 pairs (256 examples) for four epochs. B predicted each cell’s change in visual features from the starting frame, with extra weight on the starting and current cells. On the 256 new held-out views, A, B and C answered 117, 107 and 108 correctly. On the 64 pairs where the wall edit changed the correct endpoint, C kept its answer on 61 pairs. Its position head correctly identified the agent’s cell on 93 of the 1,024 individual steps across all four views.
+
+Each round used one shared training seed across groups (4776 in round 1 and 120789 in round 2). Neither B nor C exceeded A on the paired measure in either round. C’s low position accuracy limits what the answer scores can tell us about how the model used position information. To test the causal contribution of the intermediate slots, a separate experiment could swap their states between paired maps within a fixed model and compare the resulting answers with a same-map control.
 
 ## Saved files
 
 [Download the complete training archive from the GitHub release](https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought/releases/download/grid-training-2026-12-07/all-experiments.tar).
 
-- `two-round-summary-zh.pdf` is the one-page Chinese summary.
 - `results-summary.json` records the second run's final metrics. The official four-step development set and the new held-out set are reported separately.
 - `v2_data.py`, `v2_pilot.py` and `preflight.py` are the scripts used for the paired run. The archive also contains the corresponding launcher.
 - `all-experiments.tar` holds the first-round pilot and full checkpoints, intermediate diagnostic checkpoints, and second-round checkpoints for all three groups. It also includes predictions, scores, generated maps and labels, and training code. The pretrained base model is obtained separately.

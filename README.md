@@ -4,7 +4,7 @@
 
 Columbia University · COMS W4776: Neural Networks and Deep Learning
 
-Should an intermediate representation learn the visual appearance of a future scene, or only the agent position needed for the task? We will compare three training objectives on a deterministic visual grid task. The input is an initial grid image and four movement instructions; the output is the final cell.
+Should an intermediate representation learn the visual appearance of a future scene, or only the agent position needed for the task? We compared three training objectives on a deterministic visual grid task. The input is an initial grid image and four movement instructions; the output is the final cell.
 
 ## Agreed course experiment
 
@@ -18,7 +18,7 @@ All conditions use the same VLM, four interleaved learned slots, training exampl
 
 Only the initial image and movement instructions are available at inference, together with the shared answer choices. Ground-truth intermediate frames and positions are training targets, never extra inference inputs. The primary comparison is **C versus B**; A anchors whether either auxiliary objective helps.
 
-We will measure final accuracy, joint correctness after a relevant wall edit, joint correctness after an irrelevant edit, and robustness to appearance changes that preserve the map and route. These results compare supervision choices; they do not establish which information is strictly necessary inside a model.
+We measured final accuracy, joint correctness after a relevant wall edit, joint correctness after an irrelevant edit, and robustness to appearance changes that preserve the map and route. These results compare supervision choices; they do not establish which information is strictly necessary inside a model.
 
 ## Relationship to existing work
 
@@ -31,7 +31,7 @@ We will measure final accuracy, joint correctness after a relevant wall edit, jo
 
 ## Status and materials
 
-**December 7 development update.** The CPU simulator, PNG renderer, development dataset generator, and data validator are available. The verified pilot contains 60 one-step and 60 four-step families. The neural trainer and evaluation runs are pending. See the [pilot handoff](docs/data_pilot.md) for commands and the input schema.
+**December 7 training results.** Both four-step training rounds and their evaluations are complete. On 64 new original/edited map pairs in round 2, A, B and C got both endpoints right on 2, 0 and 2 pairs, respectively. The report includes the original development scores and the archived checkpoints. [Two-round results](experiments/abc/grid-training-results/README.md) · [Pilot data and commands](docs/data_pilot.md)
 
 - [Revised two-page proposal](docs/proposal/reasonspace_proposal.pdf)
 - [Editable proposal and build instructions](docs/proposal/README.md)
@@ -41,7 +41,7 @@ We will measure final accuracy, joint correctness after a relevant wall edit, jo
 
 The final report is a separate deliverable: recommended 4–6 pages plus references, with reproducible code and actual team contributions. The supplied handout gives a December 14, 2:00 pm deadline. The revised proposal is a planning document, not a final report or a claim that the original submission has been replaced on Gradescope.
 
-## Implementation plan
+## Original implementation plan
 
 The provisional checkpoint is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct). Confirm image reading, gradient flow, memory, and throughput in a short pilot before freezing the configuration. Use LoRA on the language decoder while freezing the vision encoder and merger. Auxiliary prediction heads are removed for answer inference.
 
