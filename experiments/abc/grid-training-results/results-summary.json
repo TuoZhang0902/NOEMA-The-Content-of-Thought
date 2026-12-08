@@ -1,0 +1,221 @@
+{
+  "status": "complete",
+  "active": null,
+  "error": null,
+  "groups": {
+    "A_answer": {
+      "status": "complete",
+      "epochs": 4,
+      "epoch_s": 13.0,
+      "train": {
+        "overall": {
+          "correct": 123,
+          "total": 256,
+          "accuracy": 0.48046875
+        },
+        "primary_original_and_relevant": {
+          "correct": 3,
+          "total": 128,
+          "accuracy": 0.0234375
+        },
+        "changed_choices": {
+          "relevant": 7
+        }
+      },
+      "hold": {
+        "overall": {
+          "correct": 117,
+          "total": 256,
+          "accuracy": 0.45703125
+        },
+        "primary_original_and_relevant": {
+          "correct": 2,
+          "total": 64,
+          "accuracy": 0.03125
+        },
+        "changed_choices": {
+          "appearance": 6,
+          "irrelevant": 4,
+          "relevant": 2
+        }
+      },
+      "official_h4": {
+        "overall": {
+          "correct": 98,
+          "total": 240,
+          "accuracy": 0.4083333333333333
+        },
+        "primary_original_and_relevant": {
+          "correct": 1,
+          "total": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "changed_choices": {
+          "appearance": 5,
+          "irrelevant": 2,
+          "relevant": 3
+        }
+      }
+    },
+    "B_visual": {
+      "status": "complete",
+      "epochs": 4,
+      "epoch_s": 19.1,
+      "train": {
+        "overall": {
+          "correct": 121,
+          "total": 256,
+          "accuracy": 0.47265625
+        },
+        "primary_original_and_relevant": {
+          "correct": 4,
+          "total": 128,
+          "accuracy": 0.03125
+        },
+        "changed_choices": {
+          "relevant": 7
+        },
+        "visual": {
+          "all": {
+            "slots": 1024,
+            "mean_error": 1.036335825920105,
+            "repeat_initial_error": 1.0,
+            "ratio": 1.036335825920105
+          },
+          "views_beating_repeat": 101,
+          "moved_away": {
+            "slots": 708,
+            "mean_error": 1.4050792455673218,
+            "repeat_initial_error": 1.4463276863098145,
+            "ratio": 0.9714805483818054
+          }
+        }
+      },
+      "hold": {
+        "overall": {
+          "correct": 107,
+          "total": 256,
+          "accuracy": 0.41796875
+        },
+        "primary_original_and_relevant": {
+          "correct": 0,
+          "total": 64,
+          "accuracy": 0.0
+        },
+        "changed_choices": {
+          "appearance": 3,
+          "irrelevant": 4,
+          "relevant": 5
+        },
+        "visual": {
+          "all": {
+            "slots": 1024,
+            "mean_error": 1.2424061298370361,
+            "repeat_initial_error": 1.0535399913787842,
+            "ratio": 1.179268124612033
+          },
+          "views_beating_repeat": 64,
+          "moved_away": {
+            "slots": 771,
+            "mean_error": 1.586861491203308,
+            "repeat_initial_error": 1.399254322052002,
+            "ratio": 1.134076547893776
+          }
+        }
+      },
+      "official_h4": {
+        "overall": {
+          "correct": 91,
+          "total": 240,
+          "accuracy": 0.37916666666666665
+        },
+        "primary_original_and_relevant": {
+          "correct": 0,
+          "total": 60,
+          "accuracy": 0.0
+        },
+        "changed_choices": {
+          "appearance": 7,
+          "irrelevant": 4,
+          "relevant": 4
+        }
+      }
+    },
+    "C_position": {
+      "status": "complete",
+      "epochs": 4,
+      "epoch_s": 21.9,
+      "train": {
+        "overall": {
+          "correct": 127,
+          "total": 256,
+          "accuracy": 0.49609375
+        },
+        "primary_original_and_relevant": {
+          "correct": 6,
+          "total": 128,
+          "accuracy": 0.046875
+        },
+        "changed_choices": {
+          "relevant": 11
+        },
+        "positions": {
+          "correct": 253,
+          "total": 1024,
+          "per_step": [
+            71,
+            65,
+            55,
+            62
+          ],
+          "all_four": 6
+        }
+      },
+      "hold": {
+        "overall": {
+          "correct": 108,
+          "total": 256,
+          "accuracy": 0.421875
+        },
+        "primary_original_and_relevant": {
+          "correct": 2,
+          "total": 64,
+          "accuracy": 0.03125
+        },
+        "changed_choices": {
+          "appearance": 7,
+          "irrelevant": 4,
+          "relevant": 3
+        },
+        "positions": {
+          "correct": 93,
+          "total": 1024,
+          "per_step": [
+            36,
+            25,
+            15,
+            17
+          ],
+          "all_four": 2
+        }
+      },
+      "official_h4": {
+        "overall": {
+          "correct": 93,
+          "total": 240,
+          "accuracy": 0.3875
+        },
+        "primary_original_and_relevant": {
+          "correct": 1,
+          "total": 60,
+          "accuracy": 0.016666666666666666
+        },
+        "changed_choices": {
+          "appearance": 13,
+          "irrelevant": 6,
+          "relevant": 5
+        }
+      }
+    }
+  }
+}
