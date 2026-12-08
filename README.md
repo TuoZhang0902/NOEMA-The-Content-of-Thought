@@ -41,11 +41,11 @@ We measured final accuracy, joint correctness after a relevant wall edit, joint 
 
 The final report is a separate deliverable: recommended 4–6 pages plus references, with reproducible code and actual team contributions. The supplied handout gives a December 14, 2:00 pm deadline. The revised proposal is a planning document, not a final report or a claim that the original submission has been replaced on Gradescope.
 
-## Original implementation plan
+## Training implementation
 
-The provisional checkpoint is [Qwen2.5-VL-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct). Confirm image reading, gradient flow, memory, and throughput in a short pilot before freezing the configuration. Use LoRA on the language decoder while freezing the vision encoder and merger. Auxiliary prediction heads are removed for answer inference.
+Both rounds used Qwen2.5-VL-3B-Instruct with a frozen vision encoder and merger, LoRA adapters on the language decoder, and four learned input slots. The shared evaluator scores the four answer choices at the final prompt position. [Model implementation](src/reasonspace/models/vlm.py)
 
-The [source guide](src/README.md) lists the implemented data modules and the remaining model work. `configs/visual_grid_protocol.json` records the proposed training settings. `requirements.txt` lists the dependencies for data tools and the planned neural pilot; model training dependencies still need to be validated on the selected GPU environment.
+Start with the [Task A training and evaluation guide](src/reasonspace/README.md) to reproduce the answer-only baseline. The [source guide](src/README.md) maps the simulator, model, training loop and evaluation code. The [experiment requirements](src/reasonspace/requirements.txt) specify the training stack.
 
 **Team:** Charles Gao, Tuo Zhang, and Jiahao Zhang. Actual completed contributions must be recorded in the final report.
 
@@ -59,13 +59,14 @@ docs/
   data_pilot.md         Data generation, schema, and validation guide
 src/
   data/                 Implemented simulator, renderer, generator, and validator
-  README.md             Data commands and planned model/training/evaluation modules
+  reasonspace/          Model, training, evaluation, and second-round paired experiments
+  README.md             Source guide and data commands
 tests/                  Automated checks
 configs/                Experiment protocol and future executable run configurations
 data/                   Local datasets (existing tracked pilot retained)
 experiments/            Compact experiment records, metrics, and analysis
 outputs/                Local checkpoints, feature caches, and logs (Git-ignored)
-requirements.txt        Current project dependencies
+requirements.txt        Data tools and original pilot dependency ranges
 ```
 
 The proposal describes the plan; `docs/final/` is for the eventual report of actual results. Keep the current experimental design in `docs/experiment_plan.md`. Create report sources, figures, and run folders when they contain real work. Store large new datasets and model artifacts outside Git; document their version, checksum, and retrieval location with each run.
