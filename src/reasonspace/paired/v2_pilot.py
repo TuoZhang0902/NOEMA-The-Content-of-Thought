@@ -1,6 +1,7 @@
 """Matched A/B/C pilot with paired training maps and spatial-delta targets."""
 import argparse
 import gc
+import hashlib
 import json
 import math
 import random
@@ -15,7 +16,7 @@ from ..evaluation.evaluate import evaluate, load_dev_examples
 from ..training.dataset import CONDITIONS, collate_inputs
 from ..training.train import (
     DEFAULT_MODEL, DEFAULT_REVISION, build_model, dump_json, own_output,
-    replace_file, restore_weights, trainable_parameters,
+    replace_file, restore_weights, trainable_parameters, file_hash, identify_base,
 )
 from .v2_data import SpatialTargets, make_splits, slot_errors
 
@@ -176,6 +177,40 @@ def save_rows(path, rows):
     replace_file(path,lambda p:p.write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in rows)))
 
 
+def input_fingerprint(project, root, splits):
+    """Bind all groups and resumes to the same manifests and PNG bytes."""
+    from src.data.validate import load_records
+    digest = hashlib.sha256()
+    def add(base, names, label):
+        for name in sorted(set(names)):
+            relative = Path(name)
+            path = (base / relative).resolve()
+            if relative.is_absolute() or not path.is_relative_to(base.resolve()):
+                raise ValueError("Input path outside its dataset")
+            digest.update((label + "/" + name).encode() + b"\0")
+            digest.update(bytes.fromhex(file_hash(path)))
+    names = ["metadata.json", "train.jsonl", "hold.jsonl"]
+    for rows in splits.values():
+        for row in rows:
+            names.extend([row["image"], *row["frames"]])
+    add(root, names, "paired")
+    official = project / "data/pilot-dev-v0"
+    rows = load_records(official / "inputs.jsonl").values()
+    add(official, ["inputs.jsonl", "targets.jsonl", *[r["image"] for r in rows if r["horizon"] == 4]], "official")
+    return digest.hexdigest()
+
+
+def save_training_state(path, model, optimizer, spec, width, rms, history, device, fingerprint):
+    state = dict(format="reasonspace-paired-training-v1", spec=spec, width=width,
+                 spatial_rms=rms, history=list(history), completed_epochs=len(history),
+                 input_sha256=fingerprint,
+                 weights={k: v.detach().cpu() for k, v in trainable_parameters(model).items()},
+                 optimizer=optimizer.state_dict(), torch_rng=torch.get_rng_state(),
+                 python_rng=random.getstate(),
+                 cuda_rng=torch.cuda.get_rng_state(device) if device.type == "cuda" else None)
+    replace_file(path, lambda p: torch.save(state, p))
+
+
 def train_group(spec, args, out, root, splits, progress, device):
     condition = spec["condition"]
     model, proc = v2_model(spec,device,args.width)
@@ -199,10 +234,30 @@ def train_group(spec, args, out, root, splits, progress, device):
     optimizer = torch.optim.AdamW(params.values(),lr=args.lr,weight_decay=spec["weight_decay"])
     dest = out/condition
     dest.mkdir(exist_ok=True)
-    g = dict(status="training",epochs=[],spatial_rms=rms)
+    state_path = dest / "training-state.pt"
+    history = []
+    if args.resume and state_path.exists():
+        saved = torch.load(state_path, weights_only=True, map_location="cpu")
+        if (saved.get("format") != "reasonspace-paired-training-v1" or saved["spec"] != spec
+                or saved["width"] != args.width or saved["input_sha256"] != progress["input_sha256"]
+                or saved["spatial_rms"] != rms):
+            raise ValueError("Training checkpoint does not match this run")
+        history = saved["history"]
+        if saved["completed_epochs"] != len(history) or [r["epoch"] for r in history] != list(range(1, len(history) + 1)):
+            raise ValueError("Invalid completed-epoch history")
+        restore_weights(model, saved["weights"])
+        optimizer.load_state_dict(saved["optimizer"])
+        torch.set_rng_state(saved["torch_rng"])
+        random.setstate(saved["python_rng"])
+        if device.type == "cuda" and saved["cuda_rng"] is not None:
+            torch.cuda.set_rng_state(saved["cuda_rng"], device)
+        del saved
+    elif args.resume and progress["groups"].get(condition, {}).get("epochs"):
+        raise ValueError("Missing training-state.pt; use a new output directory for legacy runs")
+    g = dict(status="training",epochs=history,spatial_rms=rms)
     progress["groups"][condition] = g
     dump_json(out/"progress.json",progress)
-    for epoch in range(1,args.epochs+1):
+    for epoch in range(len(history) + 1,args.epochs+1):
         model.train()
         order = list(range(len(train)))
         random.Random(args.seed+epoch).shuffle(order)
@@ -227,7 +282,13 @@ def train_group(spec, args, out, root, splits, progress, device):
         ce,aux,acc = (sums/len(train)).tolist()
         row = dict(epoch=epoch,updates=epoch*math.ceil(len(train)/args.batch_size),answer_loss=ce,
                    aux_loss=aux,accuracy=acc,seconds=time.perf_counter()-started)
+        training_metrics, _ = score(model, inputs["train"], train, targets.get("train"), args)
+        pair = training_metrics["primary_original_and_relevant"]
+        row.update(train_accuracy=training_metrics["overall"]["accuracy"],
+                   train_pairs_correct=pair["correct"], train_pairs_total=pair["total"])
         g["epochs"].append(row)
+        save_training_state(state_path, model, optimizer, spec, args.width, rms,
+                            g["epochs"], device, progress["input_sha256"])
         dump_json(out/"progress.json",progress)
         print(condition,json.dumps(row),flush=True)
     weights = {k:v.detach().cpu() for k,v in params.items()}
@@ -255,39 +316,58 @@ def train_group(spec, args, out, root, splits, progress, device):
 
 def run(args):
     out = args.output.resolve()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device.type == "cpu" and not args.allow_cpu:
+        raise RuntimeError("No GPU available; --allow-cpu is for integration checks")
+    base = base_spec(args.project)
+    if args.model:
+        base = dict(base, base=identify_base(args.model, args.revision))
+    # Validate a local checkpoint identity even when every condition is complete.
+    source = base["base"]
+    if source["revision"] is None and identify_base(source["model"], None)["identity"] != source["identity"]:
+        raise ValueError("Local pretrained model changed")
+    dtype = args.dtype if args.dtype != "auto" else ("bfloat16" if device.type == "cuda" and torch.cuda.is_bf16_supported() else "float32")
+    if dtype == "bfloat16" and (device.type != "cuda" or not torch.cuda.is_bf16_supported()):
+        raise ValueError("bfloat16 requires a compatible CUDA device")
     with own_output(out):
         path = out/"progress.json"
         conf = dict(seed=args.seed,n_train=args.n_train,n_hold=args.n_hold,epochs=args.epochs,
                     batch_size=args.batch_size,lr=args.lr,width=args.width,aux_weight=args.aux_weight,
                     project=str(args.project.resolve()),extra_paths=[str(p.resolve()) for p in args.exclude_metadata],
-                    extra_hashes=sorted(extra_hashes(args.exclude_metadata)))
+                    extra_hashes=sorted(extra_hashes(args.exclude_metadata)),
+                    resume_format=1, base=base, dtype=dtype,
+                    gradient_checkpointing=args.gradient_checkpointing)
         conditions = CONDITIONS if args.condition == "all" else (args.condition,)
         if args.condition != "all":
             conf["condition"] = args.condition
+        progress = None
         if path.exists():
             progress = json.loads(path.read_text())
             if not args.resume or conf != progress["config"]:
-                raise FileExistsError("Use a distinct output directory or --resume with matching configuration")
-            saved = json.loads((out/"split-rows.json").read_text())
-            root, splits = out/saved["relative_root"],saved["splits"]
+                raise FileExistsError("Resume needs matching options and the current checkpoint format; use a new directory for historical runs")
+        elif args.resume:
+            raise FileNotFoundError("No paired run to resume")
+        # Reopen the canonical generated manifests and validate their checksums.
+        root,splits,info = make_splits(args.project,out,args.n_train,args.n_hold,args.seed,set(conf["extra_hashes"]))
+        fingerprint = input_fingerprint(args.project, root, splits)
+        if progress is not None:
+            snapshot = json.loads((out/"split-rows.json").read_text())
+            if (progress.get("input_sha256") != fingerprint or progress["data"] != info
+                    or snapshot != dict(relative_root=str(root.relative_to(out)), splits=splits)):
+                raise ValueError("Dataset, PNGs, evaluation inputs, or saved rows changed since this run")
             if progress["status"] == "complete":
                 return
         else:
-            root,splits,info = make_splits(args.project,out,args.n_train,args.n_hold,args.seed,set(conf["extra_hashes"]))
             dump_json(out/"split-rows.json",dict(relative_root=str(root.relative_to(out)),splits=splits))
-            progress = dict(config=conf,data=info,status="started",groups={},
+            progress = dict(config=conf,data=info,input_sha256=fingerprint,status="started",groups={},
                             protocol=("Matched A/B/C; B and C use equal numerical weights on different loss scales."
                                       if args.condition == "all" else f"Paired maps, {args.condition} only."))
             dump_json(path,progress)
-        device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        if device.type == "cpu" and not args.allow_cpu:
-            raise RuntimeError("No GPU available; --allow-cpu is for integration checks")
-        base = base_spec(args.project)
         for condition in conditions:
             if progress["groups"].get(condition,{}).get("status") == "complete":
                 continue
-            spec = dict(base,condition=condition,seed=args.seed,learning_rate=args.lr,
-                        gradient_checkpointing=False,batch_size=args.batch_size,grad_accum=1,
+            spec = dict(base,condition=condition,seed=args.seed,learning_rate=args.lr,dtype=dtype,
+                        gradient_checkpointing=args.gradient_checkpointing,batch_size=args.batch_size,grad_accum=1,
                         n_examples=len(splits["train"]),aux_weight=0 if condition=="A_answer" else args.aux_weight)
             for obsolete in ("manifest_sha256","training_png_sha256"):
                 spec.pop(obsolete,None)
@@ -323,10 +403,14 @@ def main(*, default_condition="A_answer", default_project=None):
     parser.add_argument("--lr",type=float,default=2e-4)
     parser.add_argument("--aux-weight",type=float,default=1.)
     parser.add_argument("--exclude-metadata","--prior-hashes",action="append",type=Path,default=[])
-    parser.add_argument("--resume",action="store_true")
+    parser.add_argument("--model", help="Override the pretrained model (also supports local CPU test fixtures)")
+    parser.add_argument("--revision", help="Immutable Hub revision for --model")
+    parser.add_argument("--dtype", choices=("auto", "float32", "bfloat16"), default="auto")
+    parser.add_argument("--gradient-checkpointing", action="store_true")
+    parser.add_argument("--resume",action="store_true", help="Restore the last completed epoch, optimizer, and RNG state")
     parser.add_argument("--allow-cpu",action="store_true")
     args = parser.parse_args()
-    if min(args.n_train,args.n_hold,args.epochs,args.batch_size,args.width)<1 or args.lr<=0 or args.aux_weight<=0:
+    if min(args.n_train,args.n_hold,args.epochs,args.batch_size,args.width)<1 or args.lr<=0 or args.aux_weight<=0 or not all(math.isfinite(x) for x in (args.lr,args.aux_weight)):
         parser.error("Counts and optimization settings must be positive")
     run(args)
 

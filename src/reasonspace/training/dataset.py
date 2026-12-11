@@ -134,13 +134,23 @@ def collate_inputs(processor, data_dir, rows):
     """Return Qwen multimodal tensors; target frames and positions never enter the prompt."""
     if not rows:
         raise ValueError("Cannot collate an empty batch")
-    images, prompts = [], []
+    paths, prompts = [], []
     for row in rows:
         # Training rows nest inputs. The development inputs.jsonl stores them directly.
         inp = row.get("input", row)
-        with Image.open(_image_path(data_dir, inp["image"])) as image:
-            images.append(image.convert("RGB"))
+        paths.append(inp["image"])
         prompts.append(render_prompt(processor, inp))
+    return collate_prompts(processor, data_dir, paths, prompts)
+
+
+def collate_prompts(processor, data_dir, image_paths, prompts):
+    """Pack explicit diagnostic prompts with the same image-processing path."""
+    if not prompts or len(image_paths) != len(prompts):
+        raise ValueError("Expected one image per nonempty prompt batch")
+    images = []
+    for name in image_paths:
+        with Image.open(_image_path(data_dir, name)) as image:
+            images.append(image.convert("RGB"))
     batch = processor(
         text=prompts, images=images, padding=True, add_special_tokens=False, return_tensors="pt"
     )
