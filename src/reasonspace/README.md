@@ -11,14 +11,14 @@ Task A predicts the agent's final grid cell from the starting image, a list of m
 | Round 2, new four-step held-out families | 31/64 (48.4%) | 117/256 (45.7%) | 2/64 (3.1%) |
 | Round 2, official four-step development | 24/60 (40.0%) | 98/240 (40.8%) | 1/60 (1.7%) |
 
-Each evaluation family has four views. One wall edit changes the correct endpoint, one wall edit preserves the route, and one view changes the appearance. The middle column counts individual answers across those views. The last column counts a family only when A gets both the original and endpoint-changing edit right. In round 1 a rule using only the four candidate coordinates also got 95/240 on the official four-step set. [Experiment results and diagnostic](../../experiments/abc/grid-training-report.md)
+Each evaluation family has four views. One wall edit changes the correct endpoint, one wall edit preserves the route, and one view changes the appearance. The middle column counts individual answers across those views. The last column counts a family only when A gets both the original and endpoint-changing edit right. In round 1 a rule using only the four candidate coordinates also got 95/240 on the official four-step set. [Experiment results and diagnostic](../../../experiments/abc/grid-training-report.md)
 
 ## Get the inputs
 
-While PR #8 is under review, clone its branch. Run the remaining commands from the repository root.
+Clone the merged main branch. Run the remaining commands from the repository root.
 
 ```sh
-git clone --branch jiahao/grid-training-report https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought.git
+git clone --branch main https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought.git
 cd NOEMA-The-Content-of-Thought
 ```
 
@@ -94,8 +94,79 @@ python -m src.reasonspace.paired.v2_pilot --project . --condition A_answer \
   --n-train 128 --n-hold 64 --epochs 4 --seed 120789 --batch-size 4 --lr 0.0002
 ```
 
-The run saves its split manifest hashes in `outputs/reproduce-r2-A/data/metadata.json`. Under `outputs/reproduce-r2-A/A_answer/`, `weights.pt` holds the trained parameters and `metrics.json` reports `train`, `hold`, and `official_h4` separately. The corresponding `*-predictions.jsonl` files allow review by family. [Archived round 2 metrics](../../experiments/abc/grid-training-results/results-summary.json)
+The run saves its split manifest hashes in `outputs/reproduce-r2-A/data/metadata.json`. Under `outputs/reproduce-r2-A/A_answer/`, `weights.pt` holds the trained parameters and `metrics.json` reports `train`, `hold`, and `official_h4` separately. The corresponding `*-predictions.jsonl` files allow review by family. [Archived round 2 metrics](../../../experiments/abc/grid-training-results/results-summary.json)
 
 ## Next A-only diagnostic
 
 The archived paired model got both training endpoints right on only 3/128 families. On the new held-out split it changed its answer on only 2/64 endpoint-changing edits. First test whether A can fit both sides of a small training set. For example, rerun the paired command with `--n-train 8 --n-hold 64 --epochs 50` and a new output directory. Inspect `train.primary_original_and_relevant` alongside the per-family predictions. If A cannot fit those eight pairs, inspect the initial images, candidate ordering, labels and answer logits for the failed pairs. Once it can, measure overall and paired accuracy on held-out families with the settings fixed. This is a proposed diagnostic for Task A.
+
+## GCP: diagnose A before increasing the training budget
+
+Use a Linux GCP VM with an NVIDIA GPU and the CUDA environment above. This guide does not create cloud resources or start a model-serving endpoint. Check `nvidia-smi` and `python -c "import torch; print(torch.cuda.is_available())"` before loading the model. The historical run used an A100 40 GB; other GPU types and batch sizes need their own memory check. A successful CPU test is not a benchmark of the full pretrained model.
+
+### 1. Prepare development probes locally (no GPU or model download)
+
+```sh
+python -m src.reasonspace.evaluation.diagnose_a --prepare-only \
+  --data-dir data/pilot-dev-v0 --families 30 --seed 4776 \
+  --output-dir outputs/diagnostics/prepared
+```
+
+This writes 180 questions on 30 development originals: 30 starting-position probes, 30 wall-identification probes, and 120 one-step probes (all four directions on every map). Each movement label is replayed independently. Testing all four directions avoids inheriting the original one-step action selection, which requires an endpoint-changing wall edit and therefore omits boundary-blocked actions. Candidate letters are balanced within each task up to rounding. Labels are derived from simulator state and replay-checked. Questions expose no target coordinates except their candidate answers. `cases.jsonl` is a labeled diagnostic artifact, not a file to pass wholesale into the model.
+
+### 2. Compare the pretrained model with the archived A checkpoint on GCP
+
+After downloading the release and extracting the A checkpoint as described above:
+
+```sh
+python -m src.reasonspace.evaluation.diagnose_a --base --device cuda --dtype bfloat16 \
+  --data-dir data/pilot-dev-v0 --families 30 --seed 4776 --batch-size 1 \
+  --output-dir outputs/diagnostics/base
+
+python -m src.reasonspace.evaluation.diagnose_a --run-dir outputs/runs/full/A_answer --device cuda \
+  --data-dir data/pilot-dev-v0 --families 30 --seed 4776 --batch-size 1 \
+  --output-dir outputs/diagnostics/archived-A
+```
+
+Use the same data, family count, seed, horizon, and variant for both commands. Compare `metadata.json`'s `data_sha256` values before comparing scores. Each output contains `cases.jsonl`, `predictions.jsonl`, `metrics.json`, and `metadata.json`. Inspect `by_task` and `one_step_by_transition` (legal move, wall collision, boundary collision). A category absent from the sampled maps is omitted; do not report it as measured. Use a larger development sample if a required category is missing.
+
+These probes deliberately use **no learned slots**, with identical prompt formats for both models, to separate perception and basic rule execution. The pretrained mode uses zero-initialized LoRA updates and no slot embeddings. The adapted model still uses its learned LoRA weights. These are auxiliary diagnostics, not a replacement for the official one-step prompt (which uses slot 1) or the four-step A/B/C scores. The `majority_letter_accuracy` field is a simple control, not proof of visual understanding.
+
+### 3. Check whether A can fit eight critical-wall pairs
+
+After extracting `data/train-v1` (needed to exclude earlier layouts), start a new diagnostic run:
+
+```sh
+python -m src.reasonspace.paired.v2_pilot --project . --condition A_answer \
+  --output outputs/diagnostics/A-eight-pairs \
+  --n-train 8 --n-hold 64 --epochs 50 --seed 120789 \
+  --batch-size 1 --lr 0.0002 --dtype bfloat16 --gradient-checkpointing
+```
+
+If reusing the historical 32-map diagnostic exclusions, append `--exclude-metadata outputs/release/diag32-metadata.json` to every invocation, using the extraction command above. Record the exact exclusion set. This eight-pair run is a new diagnostic, not a reproduction of either historical round. Changing batch size also changes the update budget; do not compare it as a controlled method improvement.
+
+Read `progress.json` under `groups.A_answer.epochs`. Each epoch records:
+
+- `accuracy`: online minibatch accuracy during training;
+- `train_accuracy`: training-set view accuracy after the epoch;
+- `train_pairs_correct` and `train_pairs_total`: pairs with both answers correct after the epoch;
+- `answer_loss`, `aux_loss`, and optimizer update count.
+
+Look for a falling loss and near-complete fitting of the eight training pairs before scaling up. Poor held-out scores despite training fit suggest a different problem from failure to fit the training maps. This is an engineering diagnostic, not an acceptance threshold for the final report.
+
+### 4. Resume after an interruption
+
+Repeat exactly the same paired command with `--resume`. The runner saves `A_answer/training-state.pt` after every completed epoch (weights, optimizer, epoch history, and random states). Work in an interrupted partial epoch is replayed from the last completed epoch. `weights.pt` remains the final inference checkpoint. Do not delete `training-state.pt` while a run is in progress.
+
+Resume checks the generated manifests, all training/held-out frames, official evaluation inputs, saved row snapshot, and base configuration before skipping any completed group. Changed inputs or settings cause an error instead of mixing experiments. Historical paired outputs do not contain the new resume state; keep them for analysis and use a new output directory for this runner.
+
+To probe the newly fitted paired A with the same development questions:
+
+```sh
+python -m src.reasonspace.evaluation.diagnose_a --device cuda \
+  --paired-checkpoint outputs/diagnostics/A-eight-pairs/A_answer/weights.pt \
+  --data-dir data/pilot-dev-v0 --families 30 --seed 4776 --batch-size 1 \
+  --output-dir outputs/diagnostics/fitted-A
+```
+
+Do not use the final confirmation split to select prompts, learning rates, sample counts, or epochs. First diagnose A; then freeze the setup and run the matched A/B/C comparison.

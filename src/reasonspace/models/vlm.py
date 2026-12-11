@@ -73,10 +73,14 @@ class TrainingModel(nn.Module):
         matches = (ids[:, :, None] == self.slot_ids) & mask[:, :, None]
         counts = matches.sum(dim=1)
         if not torch.all(counts == 1):
-            # The one-action pilot uses the same prompt with only its first slot.
-            if supervised or not torch.all(counts == counts.new_tensor([1, 0, 0, 0])):
-                raise ValueError("Expected slots 1–4 exactly once per prompt, or slot 1 for pilot inference")
-            matches = matches[:, :, :1]
+            # Isolated perception probes use no slots; the one-action pilot uses
+            # slot 1. Supervised four-step training still requires all four.
+            if not supervised and torch.all(counts == 0):
+                matches = matches[:, :, :0]
+            elif not supervised and torch.all(counts == counts.new_tensor([1, 0, 0, 0])):
+                matches = matches[:, :, :1]
+            else:
+                raise ValueError("Expected four slots for training, or uniformly zero/one/four for inference")
         positions = matches.long().argmax(dim=1)
         if torch.any(positions[:, 1:] <= positions[:, :-1]):
             raise ValueError("Action slots must appear in order")
