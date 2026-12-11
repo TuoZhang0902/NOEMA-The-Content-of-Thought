@@ -84,7 +84,8 @@ def build_model(spec, device):
     if spec.get("gradient_checkpointing", False):
         raw.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model = TrainingModel(raw, spec["condition"], slot_ids, answer_ids,
-                          rank=spec["rank"], alpha=spec["alpha"]).to(device)
+                          rank=spec["rank"], alpha=spec["alpha"],
+                          lora_targets=spec.get("lora_targets", ("q_proj", "v_proj"))).to(device)
     return model, processor
 
 

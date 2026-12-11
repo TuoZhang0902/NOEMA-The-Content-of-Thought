@@ -21,6 +21,7 @@ class TrainingModel(nn.Module):
         answer_ids: Sequence[int],
         rank: int = 8,
         alpha: int = 16,
+        lora_targets: Sequence[str] = ("q_proj", "v_proj"),
     ):
         super().__init__()
         if condition not in {"A_answer", "B_visual", "C_position"}:
@@ -41,7 +42,7 @@ class TrainingModel(nn.Module):
         backbone.requires_grad_(False)
         self.visual.eval()
         lora = LoraConfig(
-            r=rank, lora_alpha=alpha, target_modules=["q_proj", "v_proj"],
+            r=rank, lora_alpha=alpha, target_modules=list(lora_targets),
             lora_dropout=0.0, bias="none",
         )
         inject_adapter_in_model(lora, language_model)

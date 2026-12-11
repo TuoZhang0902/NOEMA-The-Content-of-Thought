@@ -12,6 +12,8 @@ import torch
 from torch.nn import functional as F
 
 from src.data.generate import VARIANTS, draw_family, map_hash
+from src.data.render_views import render_labeled_views
+from src.data.validate import load_records
 from src.data.grid import class_index
 from src.data.render import render_grid
 
@@ -35,13 +37,13 @@ def _choices(choices, endpoints, pair, rng):
     return [slots[i] if i in slots else spare.pop() for i in range(4)]
 
 
-def _row(root, family_id, v, scene, start, actions, choices):
+def _row(root, family_id, v, scene, start, actions, choices, axis_labels):
     folder = Path("images", family_id, v)
     (root / folder).mkdir(parents=True)
     paths = []
     for step, cell in enumerate((start, *scene.positions)):
         path = folder / f"step-{step}.png"
-        render_grid(scene.walls, cell, style=scene.style, cell_size=56).save(root / path)
+        render_grid(scene.walls, cell, style=scene.style, cell_size=56, axis_labels=axis_labels).save(root / path)
         paths.append(path.as_posix())
     return dict(family_id=family_id, variant=v, horizon=4, image=paths[0], actions=list(actions),
                 choices=[list(c) for c in choices], frames=paths[1:],
@@ -50,7 +52,7 @@ def _row(root, family_id, v, scene, start, actions, choices):
 
 
 def make_splits(project: Path, output: Path, n_train: int, n_hold: int,
-                seed: int, previous_hashes: set[str]):
+                seed: int, previous_hashes: set[str], axis_labels=False):
     """Atomically create, or reopen, the same seeded dataset under output/data."""
     project, output = Path(project), Path(output)
     if min(n_train, n_hold) < 1:
@@ -65,6 +67,8 @@ def make_splits(project: Path, output: Path, n_train: int, n_hold: int,
     cfg = dict(version=2, seed=seed, n_train=n_train, n_hold=n_hold,
                excluded_map_count=len(forbidden),
                excluded_sha256=hashlib.sha256("\n".join(sorted(forbidden)).encode()).hexdigest())
+    if axis_labels:
+        cfg["axis_labels"] = True
     output.mkdir(parents=True, exist_ok=True)
     data = output / "data"
     if data.is_dir():
@@ -111,7 +115,7 @@ def make_splits(project: Path, output: Path, n_train: int, n_hold: int,
                 families.append(dict(family_id=family_id, map_sha256=hashes))
                 split_hashes.extend(hashes.values())
                 for v in variants:
-                    row = _row(root, family_id, v, scenes[v], start, actions, choices)
+                    row = _row(root, family_id, v, scenes[v], start, actions, choices, axis_labels)
                     splits[split].append(row)
                     counts[v]["ABCD"[row["answer_index"]]] += 1
                 if len(families) == n:
@@ -125,6 +129,11 @@ def make_splits(project: Path, output: Path, n_train: int, n_hold: int,
             path.write_text("".join(json.dumps(row) + "\n" for row in splits[split]))
             info["manifest_sha256"][split] = hashlib.sha256(path.read_bytes()).hexdigest()
         (root / "metadata.json").write_text(json.dumps(info, indent=2) + "\n")
+        if axis_labels:
+            official = project / "data/pilot-dev-v0"
+            rows = load_records(official / "inputs.jsonl").values()
+            render_labeled_views(official, root / "official_h4",
+                                 ((r["family_id"], r["variant"], r["image"]) for r in rows if r["horizon"] == 4))
         root.rename(data)
     return data, splits, info
 
@@ -132,8 +141,9 @@ def make_splits(project: Path, output: Path, n_train: int, n_hold: int,
 class SpatialTargets:
     """Per-cell differences of projected unit features from a frozen Qwen tower."""
 
-    def __init__(self, vision, image_processor, data_root, seed=7739, width=32):
+    def __init__(self, vision, image_processor, data_root, seed=7739, width=32, axis_labels=False):
         self.vision, self.processor = vision, image_processor
+        self.axis_labels = axis_labels
         self.root, self.width = Path(data_root), width
         d = vision.config.out_hidden_size
         if not 1 <= width <= d:
@@ -155,11 +165,15 @@ class SpatialTargets:
         result = self.vision(packed["pixel_values"].to(param), grid_thw=grid)
         merged = result if isinstance(result, torch.Tensor) else result.pooler_output
         side = self.vision.spatial_merge_size
-        if any(t != 1 or h != 12 * side or w != 12 * side for t, h, w in grid.tolist()):
-            raise ValueError(f"Expected a 12x12 post-merger token grid: {grid.tolist()}")
+        tokens = 13 if self.axis_labels else 12
+        if any(t != 1 or h != tokens * side or w != tokens * side for t, h, w in grid.tolist()):
+            raise ValueError(f"Expected a {tokens}x{tokens} post-merger token grid: {grid.tolist()}")
         # Qwen restores merged tokens to raster order. The 2x2 tokens inside
         # a map cell are adjacent spatially, not four successive raster tokens.
-        cell = merged.float().reshape(len(images), 6, 2, 6, 2, -1).mean((2, 4))
+        raster = merged.float().reshape(len(images), tokens, tokens, -1)
+        # The 28-pixel top and left labels each occupy one merged token.
+        raster = raster[:, -12:, -12:, :]
+        cell = raster.reshape(len(images), 6, 2, 6, 2, -1).mean((2, 4))
         cell = F.normalize(cell.reshape(len(images), 36, -1), dim=-1)
         return (cell @ self.projection).cpu()
 
