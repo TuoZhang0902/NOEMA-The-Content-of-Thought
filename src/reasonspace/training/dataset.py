@@ -1,0 +1,147 @@
+"""Read ReasonSpace manifests and build the causal, image-first Qwen prompts."""
+import json
+from pathlib import Path
+
+from PIL import Image
+
+from src.data.grid import class_index
+
+
+SLOT_TOKENS = tuple(f"<|rs_slot_{step}|>" for step in range(1, 5))
+LETTERS = "ABCD"
+CONDITIONS = ("A_answer", "B_visual", "C_position")
+_ACTIONS = {"up", "down", "left", "right"}
+_RULES = (
+    "On this 6 by 6 grid, the ring marks the agent and brick tiles are walls. "
+    "Coordinates are (row, column), starting at (1, 1) at the top left. "
+    "Follow the moves in order. A move into a wall or off the grid consumes "
+    "the move and leaves the agent in place."
+)
+
+
+def _image_path(root, name):
+    if not isinstance(name, str):
+        raise ValueError("Expected a relative image path")
+    path = Path(name)
+    if path.is_absolute() or ".." in path.parts or path.suffix.lower() != ".png":
+        raise ValueError(f"Invalid relative PNG path: {name!r}")
+    return Path(root) / path
+
+
+def _check_input(inp, horizons):
+    actions = inp["actions"]
+    if not isinstance(actions, list) or len(actions) not in horizons or any(
+        move not in _ACTIONS for move in actions
+    ):
+        raise ValueError(f"Invalid move sequence: {actions!r}")
+    choices = inp["choices"]
+    if len(choices) != 4 or len({class_index(cell) for cell in choices}) != 4:
+        raise ValueError(f"Expected four distinct candidate cells: {choices!r}")
+
+
+def load_training_rows(data_dir, condition, limit=None):
+    """Load one complete condition, or its first limit rows in shared manifest order."""
+    if condition not in CONDITIONS:
+        raise ValueError(f"Unknown training condition: {condition}")
+    if limit is not None and limit <= 0:
+        raise ValueError("The example limit must be positive")
+    root = Path(data_dir)
+    manifest = root / f"{condition}.jsonl"
+    rows = []
+    seen = set()
+    with manifest.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            try:
+                row = json.loads(line)
+                key = row["family_id"]
+                if not isinstance(key, str) or not key or key in seen:
+                    raise ValueError(f"Invalid or duplicate family ID: {key!r}")
+                inp, target = row["input"], row["target"]
+                _check_input(inp, (4,))
+                _image_path(root, inp["image"])
+                answer = target["answer_index"]
+                if type(answer) is not int or not 0 <= answer < 4:
+                    raise ValueError(f"Invalid answer index: {answer!r}")
+                if condition == "B_visual":
+                    if len(target["frames"]) != 4:
+                        raise ValueError("Expected one visual target per move")
+                    for frame in target["frames"]:
+                        _image_path(root, frame)
+                elif condition == "C_position":
+                    positions = target["positions"]
+                    if len(positions) != 4:
+                        raise ValueError("Expected one position per move")
+                    for cell in positions:
+                        class_index(cell)
+                    if positions[-1] != inp["choices"][answer]:
+                        raise ValueError("Final position disagrees with answer index")
+            except (KeyError, TypeError, ValueError) as exc:
+                raise ValueError(f"{manifest}, row {line_number}: {exc}") from exc
+            seen.add(key)
+            rows.append(row)
+            if len(rows) == limit:
+                break
+    if not rows:
+        raise ValueError(f"Empty training manifest: {manifest}")
+    return rows
+
+
+def render_prompt(processor, inp):
+    """Use only inference fields. A step's slot precedes all later moves and choices."""
+    _check_input(inp, (1, 4))
+    lines = [_RULES]
+    for i, (action, slot) in enumerate(zip(inp["actions"], SLOT_TOKENS), 1):
+        lines.append(f"Move {i}: {action} {slot}")
+    lines.append("Where does the agent finish?")
+    for letter, (row, col) in zip(LETTERS, inp["choices"]):
+        lines.append(f"{letter}. ({row}, {col})")
+    lines.append("Answer with one letter.")
+    message = {"role": "user", "content": [
+        {"type": "image"}, {"type": "text", "text": "\n".join(lines)}
+    ]}
+    return processor.apply_chat_template([message], tokenize=False, add_generation_prompt=True)
+
+
+def prepare_processor(processor):
+    """Register external slot IDs and verify all answer letters at the actual assistant cue."""
+    tokenizer = processor.tokenizer
+    tokenizer.padding_side = "right"
+    if tokenizer.pad_token_id is None:
+        if tokenizer.eos_token_id is None:
+            raise ValueError("The tokenizer needs a padding or EOS token")
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.add_tokens(list(SLOT_TOKENS), special_tokens=True)
+    slot_ids = [tokenizer.convert_tokens_to_ids(token) for token in SLOT_TOKENS]
+    probe = render_prompt(processor, {
+        "actions": ["up", "left", "down", "right"],
+        "choices": [[1, 4], [2, 3], [3, 2], [4, 1]],
+    })
+    prefix = tokenizer.encode(probe, add_special_tokens=False)
+    if len(set(slot_ids)) != 4 or [i for i in prefix if i in slot_ids] != slot_ids:
+        raise ValueError("Expected four distinct ordered slot tokens in the rendered prompt")
+    answer_ids = []
+    for letter in LETTERS:
+        encoded = tokenizer.encode(probe + letter, add_special_tokens=False)
+        if len(encoded) != len(prefix) + 1 or encoded[:-1] != prefix:
+            raise ValueError(f"{letter!r} is not one token after this chat template's answer cue")
+        answer_ids.append(encoded[-1])
+    if len(set(answer_ids)) != 4 or set(answer_ids).intersection(slot_ids):
+        raise ValueError("Expected four distinct answer tokens, separate from the slots")
+    return slot_ids, answer_ids
+
+
+def collate_inputs(processor, data_dir, rows):
+    """Return Qwen multimodal tensors; target frames and positions never enter the prompt."""
+    if not rows:
+        raise ValueError("Cannot collate an empty batch")
+    images, prompts = [], []
+    for row in rows:
+        # Training rows nest inputs. The development inputs.jsonl stores them directly.
+        inp = row.get("input", row)
+        with Image.open(_image_path(data_dir, inp["image"])) as image:
+            images.append(image.convert("RGB"))
+        prompts.append(render_prompt(processor, inp))
+    batch = processor(
+        text=prompts, images=images, padding=True, add_special_tokens=False, return_tensors="pt"
+    )
+    return dict(batch)
