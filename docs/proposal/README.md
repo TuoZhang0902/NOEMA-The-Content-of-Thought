@@ -2,7 +2,7 @@
 
 **Visual versus Position Supervision for Multi-Step Spatial Reasoning**
 
-Revised December 6, 2026 to reflect the agreed A/B/C visual-grid study. This is a planning proposal, not a final report and not evidence that any version has been resubmitted to Gradescope. No experiment results are claimed.
+Revised December 11, 2026 to reflect the agreed A/B/C visual-grid study. This is a planning proposal, not a final report and not evidence that any version has been resubmitted to Gradescope. No experiment results are claimed.
 
 ## Files
 
@@ -15,7 +15,9 @@ The editable files are kept directly in this directory. Create a source ZIP only
 
 ## Scope
 
-A/B/C share a VLM and four slots; losses are answer-only, visual frame-feature alignment, and position classification. WM-VLM is a visual reference, not a claimed full reproduction. CODI is background rather than the implemented architecture. D/map supervision, video, and robots are outside the core. The backbone revision, actual training settings, and dataset sizes await a development pilot.
+The current core compares A/B/C on original maps only. A learns final answers, B aligns slot states with pooled intermediate-frame features, and C classifies intermediate agent positions. A is diagnosed first, then all objectives use matched original data and budgets. Critical-wall, irrelevant-wall, and appearance changes are optional extensions. Earlier paired runs remain exploratory evidence. No accuracy improvement is assumed or claimed.
+
+The supplied course handout's analysis category requires at least two implemented/analyzed deep-learning methods. A-only debugging does not complete that requirement. The report must explain the contribution relative to prior work and include evidence, equations or an algorithm, reproducible code, and actual member contributions. See the [current experiment plan](../experiment_plan.md) for the rubric mapping.
 
 ## Rebuild
 
