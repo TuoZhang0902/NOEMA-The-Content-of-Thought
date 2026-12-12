@@ -1,12 +1,10 @@
-# Data tools and the planned Qwen visual-grid experiment.
-# Data validation is CPU-compatible; training dependencies need GPU-environment validation.
-# These are dependency ranges, not a tested environment lockfile.
-torch
-transformers>=4.49,<5
-peft
-accelerate
-safetensors
-pillow
+# Python 3.11+; install the matching CUDA PyTorch build first on GPU hosts.
+torch==2.6.0
+transformers==5.6.0
+peft==0.19.1
+accelerate==1.13.0
+safetensors>=0.6.2,<1
+Pillow>=10.2,<13
 numpy
 pandas
 matplotlib
