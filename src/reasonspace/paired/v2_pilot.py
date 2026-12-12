@@ -1,5 +1,4 @@
 """Matched A/B/C pilot with paired training maps and spatial-delta targets."""
-import argparse
 import gc
 import hashlib
 import json
@@ -18,6 +17,7 @@ from ..training.train import (
     DEFAULT_MODEL, DEFAULT_REVISION, build_model, dump_json, own_output,
     replace_file, restore_weights, trainable_parameters, file_hash, identify_base,
 )
+from .cli import parse_args
 from .v2_data import SpatialTargets, make_splits, slot_errors
 
 
@@ -177,7 +177,7 @@ def save_rows(path, rows):
     replace_file(path,lambda p:p.write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in rows)))
 
 
-def input_fingerprint(project, root, splits):
+def input_fingerprint(project, root, splits, axis_labels=False):
     """Bind all groups and resumes to the same manifests and PNG bytes."""
     from src.data.validate import load_records
     digest = hashlib.sha256()
@@ -197,6 +197,8 @@ def input_fingerprint(project, root, splits):
     official = project / "data/pilot-dev-v0"
     rows = load_records(official / "inputs.jsonl").values()
     add(official, ["inputs.jsonl", "targets.jsonl", *[r["image"] for r in rows if r["horizon"] == 4]], "official")
+    if axis_labels:
+        add(root / "official_h4", [r["image"] for r in rows if r["horizon"] == 4], "official_labeled")
     return digest.hexdigest()
 
 
@@ -217,7 +219,8 @@ def train_group(spec, args, out, root, splits, progress, device):
     inputs = {k:Inputs(proc,root,rows,device,args.batch_size) for k,rows in splits.items()}
     targets, rms = {}, None
     if condition == "B_visual":
-        encoder = SpatialTargets(model.visual,proc.image_processor,root,seed=args.seed,width=args.width)
+        encoder = SpatialTargets(model.visual,proc.image_processor,root,seed=args.seed,width=args.width,
+                                 axis_labels=args.axis_labels)
         raw, mask = encoder.build(splits["train"])
         rms = float(slot_errors(torch.zeros_like(raw),raw,mask).mean().sqrt())
         if not math.isfinite(rms) or rms <= 0:
@@ -302,7 +305,7 @@ def train_group(spec, args, out, root, splits, progress, device):
         g[split] = metric
     official = args.project/"data/pilot-dev-v0"
     examples = load_dev_examples(official,horizon=4)
-    records, verified = evaluate(model,proc,official,examples,1,device)
+    records, verified = evaluate(model,proc,root / "official_h4" if args.axis_labels else official,examples,1,device)
     if verified["nonfinite_candidate_rows"]:
         raise ValueError("Nonfinite logits in official evaluation")
     save_rows(dest/"official-h4-predictions.jsonl",records)
@@ -320,6 +323,11 @@ def run(args):
     if device.type == "cpu" and not args.allow_cpu:
         raise RuntimeError("No GPU available; --allow-cpu is for integration checks")
     base = base_spec(args.project)
+    base["rank"] = args.rank
+    if args.lora_targets != ["q_proj", "v_proj"]:
+        base["lora_targets"] = args.lora_targets
+    else:
+        base.pop("lora_targets", None)
     if args.model:
         base = dict(base, base=identify_base(args.model, args.revision))
     # Validate a local checkpoint identity even when every condition is complete.
@@ -337,6 +345,8 @@ def run(args):
                     extra_hashes=sorted(extra_hashes(args.exclude_metadata)),
                     resume_format=1, base=base, dtype=dtype,
                     gradient_checkpointing=args.gradient_checkpointing)
+        if args.axis_labels:
+            conf["axis_labels"] = True
         conditions = CONDITIONS if args.condition == "all" else (args.condition,)
         if args.condition != "all":
             conf["condition"] = args.condition
@@ -348,8 +358,8 @@ def run(args):
         elif args.resume:
             raise FileNotFoundError("No paired run to resume")
         # Reopen the canonical generated manifests and validate their checksums.
-        root,splits,info = make_splits(args.project,out,args.n_train,args.n_hold,args.seed,set(conf["extra_hashes"]))
-        fingerprint = input_fingerprint(args.project, root, splits)
+        root,splits,info = make_splits(args.project,out,args.n_train,args.n_hold,args.seed,set(conf["extra_hashes"]), args.axis_labels)
+        fingerprint = input_fingerprint(args.project, root, splits, args.axis_labels)
         if progress is not None:
             snapshot = json.loads((out/"split-rows.json").read_text())
             if (progress.get("input_sha256") != fingerprint or progress["data"] != info
@@ -388,30 +398,7 @@ def run(args):
 
 
 def main(*, default_condition="A_answer", default_project=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", type=Path, default=default_project or Path("."),
-                        help="Directory containing data/ (default: %(default)s)")
-    parser.add_argument("--condition", choices=("all", *CONDITIONS), default=default_condition,
-                        help="Train one condition or all three in the historical order (default: %(default)s).")
-    parser.add_argument("--output","--out",required=True,type=Path)
-    parser.add_argument("--n-train",type=int,default=128)
-    parser.add_argument("--n-hold",type=int,default=64)
-    parser.add_argument("--seed",type=int,default=120789)
-    parser.add_argument("--width",type=int,default=32)
-    parser.add_argument("--epochs",type=int,default=4)
-    parser.add_argument("--batch-size",type=int,default=4)
-    parser.add_argument("--lr",type=float,default=2e-4)
-    parser.add_argument("--aux-weight",type=float,default=1.)
-    parser.add_argument("--exclude-metadata","--prior-hashes",action="append",type=Path,default=[])
-    parser.add_argument("--model", help="Override the pretrained model (also supports local CPU test fixtures)")
-    parser.add_argument("--revision", help="Immutable Hub revision for --model")
-    parser.add_argument("--dtype", choices=("auto", "float32", "bfloat16"), default="auto")
-    parser.add_argument("--gradient-checkpointing", action="store_true")
-    parser.add_argument("--resume",action="store_true", help="Restore the last completed epoch, optimizer, and RNG state")
-    parser.add_argument("--allow-cpu",action="store_true")
-    args = parser.parse_args()
-    if min(args.n_train,args.n_hold,args.epochs,args.batch_size,args.width)<1 or args.lr<=0 or args.aux_weight<=0 or not all(math.isfinite(x) for x in (args.lr,args.aux_weight)):
-        parser.error("Counts and optimization settings must be positive")
+    args = parse_args(default_condition=default_condition, default_project=default_project)
     run(args)
 
 

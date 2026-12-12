@@ -9,6 +9,7 @@ import random
 from tempfile import TemporaryDirectory
 
 from src.data.grid import CELLS, simulate
+from src.data.render_views import render_labeled_views
 from src.data.validate import load_records
 from ..training.dataset import LETTERS, _RULES, collate_prompts
 
@@ -118,12 +119,13 @@ def evaluate_cases(model, processor, root, cases, batch_size, device):
     return records
 
 
-def data_signature(root, cases):
+def data_signature(root, cases, image_root=None):
     digest = hashlib.sha256(json.dumps(cases, sort_keys=True).encode())
     for name in ["inputs.jsonl", "targets.jsonl", *sorted({c["image"] for c in cases})]:
         path = Path(name)
-        resolved = (root / path).resolve()
-        if path.is_absolute() or not resolved.is_relative_to(root.resolve()):
+        base = root if name in ("inputs.jsonl", "targets.jsonl") else (image_root or root)
+        resolved = (base / path).resolve()
+        if path.is_absolute() or not resolved.is_relative_to(base.resolve()):
             raise ValueError("Diagnostic image outside dataset")
         digest.update(name.encode() + b"\0" + hashlib.sha256(resolved.read_bytes()).digest())
     return digest.hexdigest()
@@ -139,6 +141,7 @@ def main():
     source.add_argument("--paired-checkpoint", type=Path, help="Paired A weights.pt")
     parser.add_argument("--model", default="Qwen/Qwen2.5-VL-3B-Instruct")
     parser.add_argument("--revision")
+    parser.add_argument("--axis-labels", action="store_true")
     parser.add_argument("--prepare-only", action="store_true", help="Write labeled probes without loading torch or a model")
     parser.add_argument("--families", type=int, default=30)
     parser.add_argument("--seed", type=int, default=4776)
@@ -154,7 +157,7 @@ def main():
         parser.error("Select --base, --run-dir, or --paired-checkpoint")
     cases = build_cases(args.data_dir, args.families, args.seed, args.horizon, args.variant)
     metadata = dict(seed=args.seed, families=args.families, horizon=args.horizon, variant=args.variant,
-                    data_sha256=data_signature(args.data_dir, cases), prompt_format="four-choice diagnostic without slots",
+                    prompt_format="four-choice diagnostic without slots",
                     scope="Development-only diagnostic; not an official A/B/C score", prepared_only=args.prepare_only)
     records = None
     if not args.prepare_only:
@@ -180,11 +183,19 @@ def main():
             raise ValueError("This diagnostic compares the pretrained model with A checkpoints only")
         metadata.update(device=str(device), scoring="argmax of the four answer-letter logits",
                         versions={name: package_metadata.version(name) for name in ("torch", "transformers", "peft", "pillow")})
-        records = evaluate_cases(model, processor, args.data_dir, cases, args.batch_size, device)
     args.output_dir.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=args.output_dir.parent) as tmp:
         out = Path(tmp) / "diagnostics"
         out.mkdir()
+        image_root = args.data_dir
+        if args.axis_labels:
+            image_root = out
+            render_labeled_views(args.data_dir, out, ((c["family_id"], c["variant"], c["image"]) for c in cases))
+        metadata["data_sha256"] = data_signature(args.data_dir, cases, image_root)
+        if args.axis_labels:
+            metadata["axis_labels"] = True
+        if not args.prepare_only:
+            records = evaluate_cases(model, processor, image_root, cases, args.batch_size, device)
         def write_rows(name, rows):
             (out / name).write_text("".join(json.dumps(r, allow_nan=False) + "\n" for r in rows))
         write_rows("cases.jsonl", cases)

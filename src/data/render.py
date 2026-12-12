@@ -2,7 +2,7 @@
 
 from collections.abc import Iterable
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from .grid import Cell, class_index
 
@@ -20,6 +20,7 @@ def render_grid(
     position: Cell,
     style: str = "original",
     cell_size: int = 56,
+    axis_labels: bool = False,
 ) -> Image.Image:
     """Draw the initial or intermediate state. Coordinates are (row, column), from 1."""
     if style not in _PALETTES:
@@ -61,4 +62,15 @@ def render_grid(
     hole = max(1, cell_size // 8)
     draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=agent_color)
     draw.ellipse((x - hole, y - hole, x + hole, y + hole), fill=background)
+    if axis_labels:
+        border = max(12, cell_size // 2)
+        labeled = Image.new("RGB", (side + border, side + border), "white")
+        labeled.paste(image, (border, border))
+        draw = ImageDraw.Draw(labeled)
+        font = ImageFont.load_default(size=max(10, border * 3 // 4))
+        for index in range(6):
+            center = border + index * cell_size + cell_size // 2
+            for point in ((center, border // 2), (border // 2, center)):
+                draw.text(point, str(index + 1), font=font, anchor="mm", fill="black")
+        return labeled
     return image
