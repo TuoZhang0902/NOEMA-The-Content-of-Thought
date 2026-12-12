@@ -2,7 +2,7 @@ import unittest
 
 from PIL import Image, ImageChops
 
-from src.data.render import render_grid
+from src.data_tool.grid import render_grid
 
 
 class RenderTests(unittest.TestCase):
@@ -17,7 +17,12 @@ class RenderTests(unittest.TestCase):
                 changed = set()
                 for row in range(6):
                     for column in range(6):
-                        bounds = (column * size, row * size, (column + 1) * size, (row + 1) * size)
+                        bounds = (
+                            column * size,
+                            row * size,
+                            (column + 1) * size,
+                            (row + 1) * size,
+                        )
                         if delta.crop(bounds).getbbox():
                             changed.add((row + 1, column + 1))
                 self.assertEqual(changed, {(2, 5), (5, 2)})
@@ -49,7 +54,9 @@ class RenderTests(unittest.TestCase):
         walls = [(6, 1), (2, 3), (1, 1)]
         image = render_grid(walls, (3, 1))
         self.assertIsInstance(image, Image.Image)
-        self.assertEqual(image.tobytes(), render_grid(reversed(walls), (3, 1)).tobytes())
+        self.assertEqual(
+            image.tobytes(), render_grid(reversed(walls), (3, 1)).tobytes()
+        )
 
     def test_rejects_invalid_scene(self):
         with self.assertRaises(ValueError):

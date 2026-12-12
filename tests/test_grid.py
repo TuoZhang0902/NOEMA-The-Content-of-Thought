@@ -1,6 +1,7 @@
 import unittest
 
-from src.data.grid import CELLS, class_index, simulate
+from src.coords import CELLS, class_index
+from src.data_tool.grid import simulate
 
 
 class GridTests(unittest.TestCase):
@@ -15,10 +16,14 @@ class GridTests(unittest.TestCase):
         self.assertEqual(irrelevant, original)
 
     def test_blocked_boundaries_and_legal_moves_away(self):
-        self.assertEqual(simulate((1, 1), ["up", "left", "down", "right"], []),
-                         ((1, 1), (1, 1), (2, 1), (2, 2)))
-        self.assertEqual(simulate((6, 6), ["down", "right", "up", "left"], []),
-                         ((6, 6), (6, 6), (5, 6), (5, 5)))
+        self.assertEqual(
+            simulate((1, 1), ["up", "left", "down", "right"], []),
+            ((1, 1), (1, 1), (2, 1), (2, 2)),
+        )
+        self.assertEqual(
+            simulate((6, 6), ["down", "right", "up", "left"], []),
+            ((6, 6), (6, 6), (5, 6), (5, 5)),
+        )
 
     def test_single_and_empty_trajectories(self):
         self.assertEqual(simulate([2, 2], ["up"], [[1, 2]]), ((2, 2),))

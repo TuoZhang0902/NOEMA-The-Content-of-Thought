@@ -1,4 +1,5 @@
 """Create a small, randomly initialized Qwen2.5-VL checkpoint for offline CPU tests."""
+
 import argparse
 from pathlib import Path
 
@@ -6,11 +7,10 @@ import torch
 from tokenizers import Tokenizer, decoders, models, pre_tokenizers
 from transformers import (
     PreTrainedTokenizerFast,
-    Qwen2VLImageProcessorPil,
     Qwen2_5_VLConfig,
     Qwen2_5_VLForConditionalGeneration,
+    Qwen2VLImageProcessorPil,
 )
-
 
 CHAT_TEMPLATE = (
     "{% for message in messages %}{% if loop.first and message.role != 'system' %}"
@@ -31,34 +31,65 @@ def create_fixture(destination):
     backend = Tokenizer(models.BPE({ch: i for i, ch in enumerate(alphabet)}, []))
     backend.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     backend.decoder = decoders.ByteLevel()
-    special = ["<|endoftext|>", "<|im_start|>", "<|im_end|>", "<|vision_start|>",
-               "<|vision_end|>", "<|image_pad|>", "<|video_pad|>"]
+    special = [
+        "<|endoftext|>",
+        "<|im_start|>",
+        "<|im_end|>",
+        "<|vision_start|>",
+        "<|vision_end|>",
+        "<|image_pad|>",
+        "<|video_pad|>",
+    ]
     backend.add_special_tokens(special)
     tokenizer = PreTrainedTokenizerFast(
-        tokenizer_object=backend, pad_token=special[0], eos_token=special[2],
-        model_input_names=["input_ids", "attention_mask"], model_max_length=2048,
+        tokenizer_object=backend,
+        pad_token=special[0],
+        eos_token=special[2],
+        model_input_names=["input_ids", "attention_mask"],
+        model_max_length=2048,
         chat_template=CHAT_TEMPLATE,
     )
     tokenizer.save_pretrained(destination)
     # Standard per-component checkpoint files are also accepted by AutoProcessor.
     # Saving the image processor separately keeps fixture creation image-only.
-    image_processor = Qwen2VLImageProcessorPil(size={"shortest_edge": 56**2, "longest_edge": 56**2})
+    image_processor = Qwen2VLImageProcessorPil(
+        size={"shortest_edge": 56**2, "longest_edge": 56**2}
+    )
     image_processor.save_pretrained(destination)
     config = Qwen2_5_VLConfig(
         text_config={
-            "vocab_size": len(tokenizer), "hidden_size": 32, "intermediate_size": 64,
-            "num_hidden_layers": 4, "num_attention_heads": 2, "num_key_value_heads": 1,
-            "max_position_embeddings": 2048, "pad_token_id": tokenizer.pad_token_id,
-            "eos_token_id": tokenizer.eos_token_id, "bos_token_id": tokenizer.pad_token_id,
-            "rope_parameters": {"rope_type": "default", "rope_theta": 10000., "mrope_section": [2, 3, 3]},
+            "vocab_size": len(tokenizer),
+            "hidden_size": 32,
+            "intermediate_size": 64,
+            "num_hidden_layers": 4,
+            "num_attention_heads": 2,
+            "num_key_value_heads": 1,
+            "max_position_embeddings": 2048,
+            "pad_token_id": tokenizer.pad_token_id,
+            "eos_token_id": tokenizer.eos_token_id,
+            "bos_token_id": tokenizer.pad_token_id,
+            "rope_parameters": {
+                "rope_type": "default",
+                "rope_theta": 10000.0,
+                "mrope_section": [2, 3, 3],
+            },
         },
         vision_config={
-            "depth": 2, "hidden_size": 32, "intermediate_size": 64, "num_heads": 4,
-            "out_hidden_size": 32, "patch_size": 14, "spatial_merge_size": 2,
-            "temporal_patch_size": 2, "window_size": 112, "fullatt_block_indexes": [1],
+            "depth": 2,
+            "hidden_size": 32,
+            "intermediate_size": 64,
+            "num_heads": 4,
+            "out_hidden_size": 32,
+            "patch_size": 14,
+            "spatial_merge_size": 2,
+            "temporal_patch_size": 2,
+            "window_size": 112,
+            "fullatt_block_indexes": [1],
         },
-        vision_start_token_id=backend.token_to_id(special[3]), vision_end_token_id=backend.token_to_id(special[4]),
-        image_token_id=backend.token_to_id(special[5]), video_token_id=backend.token_to_id(special[6]),
+        vision_start_token_id=backend.token_to_id(special[3]),
+        vision_end_token_id=backend.token_to_id(special[4]),
+        image_token_id=backend.token_to_id(special[5]),
+        video_token_id=backend.token_to_id(special[6]),
     )
     with torch.random.fork_rng(devices=[]):
         torch.manual_seed(49)

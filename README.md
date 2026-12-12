@@ -4,69 +4,186 @@
 
 Columbia University · COMS W4776: Neural Networks and Deep Learning
 
-Should an intermediate representation learn the visual appearance of a future scene, or only the agent position needed for the task? We compared three training objectives on a deterministic visual grid task. The input is an initial grid image and four movement instructions; the output is the final cell.
+We compare answer-only training (A), intermediate visual supervision (B), and intermediate position supervision (C) on four-step visual grid tasks. All conditions use Qwen2.5-VL-3B-Instruct, decoder LoRA, and the same four learned action slots. Intermediate labels are training targets, never additional inference inputs.
 
-## Agreed course experiment
+This is a controlled adaptation of visual-state supervision motivated by WM-VLM, with CODI as background. It is not a full reproduction of either system. Jev is historical motivation, not the training backend. The core scope is image-based reasoning.
 
-All conditions use the same VLM, four interleaved learned slots, training examples, adapter initialization, and update budget. Only the auxiliary supervision changes.
+## Current status
 
-| Condition | Training objective |
-| --- | --- |
-| **A — Answer only** | Final-answer cross-entropy. |
-| **B — Visual intermediate supervision** | Answer loss plus alignment to frozen embeddings of the four intermediate simulator frames. |
-| **C — Position intermediate supervision** | Answer loss plus classification of the agent's cell after each move. |
+Historical A/B/C runs and their negative results are preserved in [experiments/abc/](experiments/abc/grid-training-results/README.md). The current core uses original maps only. First diagnose A, then compare A/B/C on the same original examples. Critical-wall, irrelevant-wall, and appearance variants are deferred extensions. Passing CPU tests does not establish full-model GPU accuracy.
 
-Only the initial image and movement instructions are available at inference, together with the shared answer choices. Ground-truth intermediate frames and positions are training targets, never extra inference inputs. The primary comparison is **C versus B**; A anchors whether either auxiliary objective helps.
+Training and scoring default to **`--variants original`**. Saved extension records are retained but not selected. B's intermediate-frame targets are states along an original route, not appearance/wall augmentation variants.
 
-We measured final accuracy, joint correctness after a relevant wall edit, joint correctness after an irrelevant edit, and robustness to appearance changes that preserve the map and route. These results compare supervision choices; they do not establish which information is strictly necessary inside a model.
+The code has **one fixed-data training loop**. Generate data first, then train, then evaluate. Training never generates or rerenders maps. This refactor replaces the old `src.reasonspace.*` commands and the separate `paired/` runner. Use a new training output directory; historical round-one and paired checkpoints remain readable for inference, but their optimizer histories are not migrated into the new runner.
 
-## Relationship to existing work
-
-- **Jev** motivates interest in decisions without long generated explanations. Its API is not the implementation backend for this experiment, and its internal reasoning mechanism is not assumed.
-- **[CODI](https://arxiv.org/abs/2502.21074)** provides background on continuous latent reasoning. This project does not implement CODI self-distillation.
-- **[WM-VLM](https://arxiv.org/abs/2609.34826)** is the main visual-state reference. B is a simplified representation-alignment adaptation on grids, not an exact reproduction of WM-VLM's world-model architecture, training stages, or published results.
-- Visual intermediate supervision has prior art. Our course contribution is the implementation and controlled comparison of supervision targets and their robustness, not a first-ever claim.
-
-**Core scope: image-based reasoning.** Video and robotic simulation are future work. The optional fourth position-plus-map condition is not part of the agreed three-condition deliverable.
-
-## Status and materials
-
-**December 7 training results.** Both four-step training rounds and their evaluations are complete. On 64 new original/edited map pairs in round 2, A, B and C got both endpoints right on 2, 0 and 2 pairs, respectively. The report includes the original development scores and the archived checkpoints. [Two-round results](experiments/abc/grid-training-results/README.md) · [Pilot data and commands](docs/data_pilot.md)
-
-- [Revised two-page proposal](docs/proposal/reasonspace_proposal.pdf)
-- [Editable proposal and build instructions](docs/proposal/README.md)
-- [Detailed experiment plan](docs/experiment_plan.md)
-- [Final-report outline and figure/table plan](docs/final/outline.md)
-- [Draft experiment protocol](configs/visual_grid_protocol.json)
-
-The final report is a separate deliverable: recommended 4–6 pages plus references, with reproducible code and actual team contributions. The supplied handout gives a December 14, 2:00 pm deadline. The revised proposal is a planning document, not a final report or a claim that the original submission has been replaced on Gradescope.
-
-## Training implementation
-
-Both rounds used Qwen2.5-VL-3B-Instruct with a frozen vision encoder and merger, LoRA adapters on the language decoder, and four learned input slots. The shared evaluator scores the four answer choices at the final prompt position. [Model implementation](src/reasonspace/models/vlm.py)
-
-Start with the [Task A training and evaluation guide](src/reasonspace/README.md) to reproduce the answer-only baseline. The [source guide](src/README.md) maps the simulator, model, training loop and evaluation code. The [experiment requirements](src/reasonspace/requirements.txt) specify the training stack.
-
-**Team:** Charles Gao, Tuo Zhang, and Jiahao Zhang. Actual completed contributions must be recorded in the final report.
-
-## Repository layout
+## Files
 
 ```text
-docs/
-  proposal/             Current proposal PDF and editable sources
-  final/                Final-report outline; report sources and figures when ready
-  experiment_plan.md    Current experimental design
-  data_pilot.md         Data generation, schema, and validation guide
 src/
-  data/                 Implemented simulator, renderer, generator, and validator
-  reasonspace/          Model, training, evaluation, and second-round paired experiments
-  README.md             Source guide and data commands
-tests/                  Automated checks
-configs/                Experiment protocol and future executable run configurations
-data/                   Local datasets (existing tracked pilot retained)
-experiments/            Compact experiment records, metrics, and analysis
-outputs/                Local checkpoints, feature caches, and logs (Git-ignored)
-requirements.txt        Data tools and original pilot dependency ranges
+  data_tool/     Optional offline tools; not imported by training/evaluation
+    generate.py  Create new dataset versions (current train-v2 already exists)
+    validate.py  Audit saved labels, images, hashes and split separation
+    grid.py      Offline movement simulation and image rendering
+  coords.py      Pure coordinate checks and 0..35 position encoding
+  dataset.py     Read fixed manifests/PNGs and build model inputs
+  model.py       Frozen Qwen backbone + decoder LoRA + learned slots + B/C heads
+  targets.py     B-only target features; optional spatial objective retained
+  train.py       Shared fixed-data optimizer loop and checkpoint/log writing
+  evaluate.py    Held-out scoring and optional perception diagnostics
+data/            Fixed input images and labels
+outputs/         Checkpoints, caches, logs, and predictions; Git-ignored
+tests/           Data, model, resume, diagnostics, and coordinate-label tests
+docs/            Proposal, experiment plan, data schema, and report outline
+experiments/     Historical reports, metrics, and release checksums
+requirements.txt One dependency specification
 ```
 
-The proposal describes the plan; `docs/final/` is for the eventual report of actual results. Keep the current experimental design in `docs/experiment_plan.md`. Create report sources, figures, and run folders when they contain real work. Store large new datasets and model artifacts outside Git; document their version, checksum, and retrieval location with each run.
+The pretrained backbone is `TrainingModel.backbone` in `model.py`; it is not a
+separate model that needs another script. Original Qwen weights and the vision
+tower are frozen. Decoder LoRA and four learned input slots train in A/B/C;
+B/C also train an intermediate-state projection head. A never builds B targets.
+Module/function docstrings explain inputs, outputs, trainable components, and
+where training labels are kept outside the prompt.
+
+The current workflow starts with the existing dataset:
+
+```text
+data/train-v2/train.jsonl + images/
+          -> dataset.py (load + prompt + collate)
+          -> model.py (Qwen backbone + adapters/slots)
+          -> train.py (loss + updates + checkpoints)
+          -> evaluate.py (val.jsonl, then final test.jsonl)
+```
+
+`data_tool/generate.py` is retained for reproducibility; skip generation when
+using the prepared dataset. Neither generation nor validation runs as part of
+training. The loader uses `coords.py` for coordinate checks; simulation and
+rendering stay in `data_tool/grid.py` and load only for offline tools or optional
+development diagnostics. Package `__init__.py` files contain documentation only.
+
+## Environment on GCP
+
+Use the branch containing this refactor (or main after it is merged), and run commands from the repository root. On a Linux GPU VM with a compatible NVIDIA driver, install Python 3.11 and the stack used by the archived experiments:
+
+```sh
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cu124
+python -m pip install -r requirements.txt
+nvidia-smi
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+The archived model revision is pinned to `66285546d2b821cf421d4f5eb2576359d3770cd3`. The historical GPU was an A100 40 GB. Other hardware and batch sizes need their own memory check. CPU data tools only require Pillow; the offline model tests use a tiny randomly initialized Qwen and do not download the pretrained 3B model.
+
+```sh
+python -m pytest -q tests
+```
+
+## 1. Obtain or generate fixed data
+
+The core dataset is `data/train-v2/`: 2,000 original training tasks, 200 validation
+tasks, and 200 final-test tasks. This is a new export, not the historical release.
+All three splits have disjoint wall layouts and exclude the old extension maps.
+Answer letters and wall-critical endpoints are balanced. The prepared export
+uses coordinate labels on every initial and intermediate image.
+
+The prepared dataset is already generated. To audit it, run only the validate
+command below. Generate again only for an intentional new dataset version, using
+a new output path (Pillow is sufficient; no GPU is needed):
+
+```sh
+python -m src.data_tool.generate core --output data/train-v2 \
+  --extension-set data/extension_set --axis-labels
+python -m src.data_tool.validate data/train-v2
+```
+
+The output must not already exist. Do not regenerate data between A/B/C runs.
+`train.jsonl` contains all labels; A uses answers, B also uses intermediate
+frames, and C also uses intermediate positions. All three use the same inputs.
+Use `val.jsonl` for model selection, and reserve `test.jsonl` for final scoring.
+
+For teammate transfer, send the prepared `reasonspace-train-v2.tar.gz` and its
+SHA-256 file separately from Git. From the repository root on the GPU machine:
+
+```sh
+sha256sum -c reasonspace-train-v2.tar.gz.sha256
+tar -xzf reasonspace-train-v2.tar.gz
+python -m src.data_tool.validate data/train-v2
+```
+
+The archive extracts to `data/train-v2/`. Dataset files and transfer archives are
+Git-ignored; push the code/docs, and send the archive separately. The old data
+is now `data/extension_set/` with its original images and labels preserved locally.
+This extension directory is also Git-ignored; only `data/.gitkeep` is tracked. It
+is optional extension/development material, not current training or a fresh
+final test. Its metadata is used only to exclude already exposed maps during
+generation. See the [data schema](docs/data_pilot.md).
+
+## 2. Fit A on eight fixed original examples
+
+```sh
+python -m src.train --condition A_answer --data-dir data/train-v2 \
+  --variants original --limit 8 --output-dir outputs/A-eight-originals \
+  --epochs 50 --seed 4776 \
+  --batch-size 1 --grad-accum 1 --learning-rate 0.0002 \
+  --dtype bfloat16 --gradient-checkpointing
+```
+
+This is an engineering fitting test, not a claimed accuracy improvement. Only scale up after checking the training loss and whether the eight original examples can be fitted. Keep held-out data separate from final confirmation data. Explicit `--rank`, `--alpha`, and `--lora-targets q_proj,k_proj,v_proj,o_proj` options control adapters; no settings are silently inherited from old output directories.
+
+The loader selects `train.jsonl` for this dataset. A/B/C use the same rows and
+training loop. `--limit 8` selects eight fixed training examples for debugging;
+it does not create a separate dataset. Switch to a new output directory for
+full training. B defaults to pooled cosine targets.
+
+Outputs include `run.json` (resolved settings and data fingerprint), `metrics.jsonl` (per-update loss and gradients), `progress.json` (post-epoch training accuracy and predicted-letter counts; pair scores appear only when explicitly requested), `train-predictions.jsonl`, `metrics.json`, and `last.pt` (weights, optimizer, history, and random states).
+
+Repeat the identical command with `--resume` to restore the last saved optimizer update. A checkpoint is written at every completed epoch and at `--save-every` update intervals. Changed manifests, targets, model settings, or training images are rejected. Resume does not regenerate data. To retain terminal output as well, append `2>&1 | tee training.log`.
+
+## 3. Evaluate the saved model
+
+```sh
+python -m src.evaluate score --checkpoint outputs/A-eight-originals \
+  --data-dir data/train-v2 --manifest val.jsonl --variants original \
+  --output-dir outputs/A-eight-originals/development --device cuda
+```
+
+The evaluator writes predictions, accuracy, invalid counts, and predicted-letter
+counts. Select settings on `val.jsonl`; after freezing settings, replace it with
+`test.jsonl` and use a new output directory for final scoring. A/B/C must share
+the same split and matched budget. Do not tune on the final test.
+
+For the independent perception and one-step probes:
+
+```sh
+python -m src.evaluate diagnose --base --data-dir data/extension_set \
+  --families 30 --seed 4776 --device cuda --dtype bfloat16 \
+  --output-dir outputs/diagnostics/base
+
+python -m src.evaluate diagnose --run-dir outputs/A-eight-originals \
+  --data-dir data/extension_set --families 30 --seed 4776 \
+  --device cuda --output-dir outputs/diagnostics/A-originals
+```
+
+These are 30 starting-position, 30 wall-identification, and 120 one-step questions. No-slot probe prompts are identical across models and differ from the official four-slot task. Compare `metadata.json` data fingerprints before comparing scores. Use `--prepare-only` without a model source for a CPU-only question export. Missing transition categories are not silently reported as measured.
+
+Historical checkpoints remain readable, but their metrics belong to the old
+data and cannot be compared directly to this new export. See the archived
+[experiment results](experiments/abc/grid-training-results/README.md) for release
+locations and reproduction details.
+
+## Deferred extensions (do not run during the original-only core)
+
+The generation and scoring helpers retain critical-wall, irrelevant-wall, and appearance support for future work and old-result inspection. Explicit `--variants original,relevant` or `--variants all` re-enables these views; merely selecting A/B/C never enables them. All three objectives default to originals. A sample limit is applied after variant filtering, and the selected variants and actual count are saved in `run.json`.
+
+If extensions are revisited, generate them as a separate fixed dataset with `python -m src.data_tool.generate paired --project . --output data/extension-v1 --n-train 8 --n-hold 64`. This is optional, not the next step. Prior data files and historical results are not deleted or relabeled. The [experiment plan](docs/experiment_plan.md) and [revised proposal](docs/proposal/reasonspace_proposal.pdf) describe the new core and why A-only debugging is insufficient for the final course comparison.
+
+## Course materials
+
+- [Proposal PDF](docs/proposal/reasonspace_proposal.pdf) and [editable source](docs/proposal/README.md)
+- [Experiment design](docs/experiment_plan.md)
+- [Final-report outline](docs/final/outline.md)
+- [Historical results](experiments/abc/grid-training-results/README.md)
+
+The final report is separate from the proposal: 4–6 main pages plus references, reproducible code, actual contributions, and limitations. The supplied handout gives December 14, 2:00 pm as the deadline. Team: Charles Gao, Tuo Zhang, and Jiahao Zhang.

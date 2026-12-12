@@ -18,14 +18,14 @@ Each round used one shared training seed across groups (4776 in round 1 and 1207
 
 ## Reviewing the answer-only baseline
 
-On the original development set, round 1 A scored 32/60 on one-step original maps and 116/240 across all one-step views. On four-step maps it scored 23/60 on originals and 95/240 across all views. Round 2 A scored 117/256 across the new four-step held-out views. Even on its own training pairs it answered 123/256 views correctly and got both endpoints right on 3/128 pairs. The [Task A run guide](../../../src/reasonspace/README.md) shows how to inspect the model, load the archived checkpoint, repeat training, and score each horizon separately.
+On the original development set, round 1 A scored 32/60 on one-step original maps and 116/240 across all one-step views. On four-step maps it scored 23/60 on originals and 95/240 across all views. Round 2 A scored 117/256 across the new four-step held-out views. Even on its own training pairs it answered 123/256 views correctly and got both endpoints right on 3/128 pairs. The [Task A run guide](../../../README.md) shows how to inspect the model, load the archived checkpoint, repeat training, and score each horizon separately.
 
 ## Saved files
 
 [Download the complete training archive from the GitHub release](https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought/releases/download/grid-training-2026-12-07/all-experiments.tar).
 
 - `results-summary.json` records the second run's final metrics. The official four-step development set and the new held-out set are reported separately.
-- The [model and training modules](../../../src/reasonspace/) cover both rounds. The [paired runner](../../../src/reasonspace/paired/v2_pilot.py), [map generator](../../../src/reasonspace/paired/v2_data.py) and [preflight checks](../../../src/reasonspace/paired/preflight.py) implement the second round. The old script paths in this results directory forward to those modules. The release preserves the original scripts and launcher.
+- The current [model](../../../src/model.py), [trainer](../../../src/train.py), [fixed-data generator](../../../src/generate.py), and [evaluator](../../../src/evaluate.py) replace the historical nested module paths. The release preserves the exact old scripts for provenance; current commands are in the [root guide](../../../README.md).
 - `all-experiments.tar` holds the first-round pilot and full checkpoints, intermediate diagnostic checkpoints, and second-round checkpoints for all three groups. It also includes predictions, scores, generated maps and labels, and training code. The pretrained base model is obtained separately.
 
 The full archive is 283,064,320 bytes. Its SHA-256 is `a85ed66a69bbd4420f23be89db13b930e7f7db9c8ffbb0b00cec4547e41709b3`. To unpack and verify its contents, run:
