@@ -4,8 +4,8 @@ Pipeline: parse_args -> load_training_rows -> build_model -> optimizer updates
 -> checkpoint/log writing -> training-set fit diagnostics. The Qwen backbone
 is frozen except for injected decoder LoRA; learned slots and B/C heads train.
 A uses final-answer CE, B adds visual targets, C adds position targets.
-Original views are the default. Validation/test scoring is a separate command;
-post-epoch train accuracy measures fitting, not held-out generalization.
+Original views are the default. Optional epoch validation uses val.jsonl.
+Final test scoring is a separate command.
 Entry point: python -m src.train --data-dir data/train-v2 --condition A_answer ..."""
 
 import argparse
@@ -23,7 +23,7 @@ from pathlib import Path
 
 import torch
 from torch.nn import functional as F
-from transformers import Qwen2_5_VLConfig, Qwen2_5_VLForConditionalGeneration
+
 
 from .dataset import (
     CONDITIONS,
@@ -31,12 +31,6 @@ from .dataset import (
     load_training_rows,
     parse_variants,
     prepare_processor,
-)
-from .model import TrainingModel, load_image_processor
-from .targets import (
-    SpatialTargets,
-    load_or_build_targets,
-    slot_errors,
 )
 
 DEFAULT_MODEL = "Qwen/Qwen2.5-VL-3B-Instruct"
@@ -83,6 +77,8 @@ def identify_base(model, revision):
             digest.update(f"{path.name}\0{file_hash(path)}\n".encode())
         return {"model": str(folder), "revision": None, "identity": digest.hexdigest()}
     requested = revision or (DEFAULT_REVISION if model == DEFAULT_MODEL else "main")
+    from transformers import Qwen2_5_VLConfig
+
     config = Qwen2_5_VLConfig.from_pretrained(model, revision=requested)
     resolved = getattr(config, "_commit_hash", None)
     if not resolved:
@@ -102,6 +98,9 @@ def resolve_device(name):
 
 def build_model(spec, device):
     """Load the Qwen backbone/processor and attach the configured LoRA, slots and heads."""
+    from transformers import Qwen2_5_VLForConditionalGeneration
+    from .model import TrainingModel, load_image_processor
+
     torch.manual_seed(spec["seed"])
     base = spec["base"]
     path = base["model"]
@@ -285,14 +284,38 @@ def dataset_fingerprint(root, rows):
     return digest.hexdigest()
 
 
+def learning_rate_at(step, total, peak, warmup, minimum):
+    """One-based optimizer step. The last warmup update uses the peak LR."""
+    if step <= warmup:
+        return peak * step / warmup
+    first_peak = max(1, warmup)
+    fraction = (step - first_peak) / max(1, total - first_peak)
+    return minimum + (peak - minimum) * (1 + math.cos(math.pi * fraction)) / 2
+
+
+def answer_loss(records):
+    """Mean final-answer cross entropy, comparable across all three objectives."""
+    if any(row["choice_logits"] is None for row in records):
+        raise ValueError("Nonfinite answer logits during epoch scoring")
+    logits = torch.tensor([row["choice_logits"] for row in records], dtype=torch.float64)
+    labels = torch.tensor([row["answer_index"] for row in records])
+    return F.cross_entropy(logits, labels).item()
+
+
+def save_best(directory, model, spec, row):
+    checkpoint = dict(spec=spec, epoch=row["epoch"], val_loss=row["val_loss"],
+                      val_accuracy=row["val_accuracy"],
+                      weights={k: v.detach().cpu() for k, v in trainable_parameters(model).items()})
+    replace_file(directory / "best.pt", lambda path: torch.save(checkpoint, path))
+
+
 # Fixed-data training pipeline
 def train(args):
     """Run the fixed-data optimizer loop and persist progress.
 
     Load and fingerprint data, construct the Qwen backbone plus adapters,
     optionally prepare B targets, resume compatible state, then optimize the
-    chosen objective. Epoch scores use training examples only; use evaluate
-    separately for held-out validation/test accuracy."""
+    chosen objective. Optionally score the fixed validation set after each epoch."""
     from .evaluate import score_rows
 
     # 1. Resolve runtime and load the existing selected manifest
@@ -345,6 +368,23 @@ def train(args):
         axis_labels=axis_labels,
         runner="fixed-data-v1",
     )
+    update_size = args.batch_size * args.grad_accum
+    per_epoch = math.ceil(len(rows) / update_size)
+    planned_steps = per_epoch * args.epochs
+    if args.lr_schedule == "cosine":
+        warmup = min(planned_steps - 1, round(planned_steps * args.warmup_ratio))
+        spec.update(lr_schedule="cosine", planned_steps=planned_steps,
+                    warmup_steps=warmup, min_lr=args.min_lr)
+    validation = None
+    if args.validate_each_epoch:
+        validation = load_training_rows(args.data_dir, "A_answer", manifest="val.jsonl",
+                                        variants=args.variants)
+        train_ids = {row["family_id"] for row in rows}
+        if any(row["family_id"] in train_ids for row in validation):
+            raise ValueError("Training and validation families overlap")
+        spec.update(val_sha256=dataset_fingerprint(args.data_dir, validation),
+                    val_manifest_sha256=file_hash(args.data_dir / "val.jsonl"),
+                    val_examples=len(validation))
     directory = args.output_dir
     with own_output(directory):
         saved = None
@@ -375,9 +415,16 @@ def train(args):
             epochs = list(saved.get("epoch_history", []))
             if len(history) != saved["step"]:
                 raise ValueError("Checkpoint history disagrees with saved step")
-        update_size = args.batch_size * args.grad_accum
-        per_epoch = math.ceil(len(rows) / update_size)
-        total_steps = per_epoch * args.epochs
+        total_steps = planned_steps
+        best_loss = math.inf
+        if validation and epochs:
+            best = min(epochs, key=lambda row: row["val_loss"])
+            best_loss = best["val_loss"]
+            # Recover a best checkpoint interrupted just after last.pt was published.
+            if best["updates"] == len(history):
+                save_best(directory, model, spec, best)
+            elif not (directory / "best.pt").is_file():
+                raise FileNotFoundError("Missing best.pt from an earlier validation epoch")
         if args.max_steps:
             total_steps = min(total_steps, args.max_steps)
         if len(history) > total_steps:
@@ -387,6 +434,8 @@ def train(args):
         visual = None
         focus = None
         if args.condition == "B_visual":
+            from .targets import SpatialTargets, load_or_build_targets, slot_errors
+
             if args.visual_target == "pooled":
                 visual = load_or_build_targets(
                     model.backbone,
@@ -508,11 +557,17 @@ def train(args):
             norm = torch.nn.utils.clip_grad_norm_(
                 params.values(), 1.0, error_if_nonfinite=True
             )
+            if args.lr_schedule == "cosine":
+                lr = learning_rate_at(update + 1, planned_steps, args.learning_rate,
+                                      warmup, args.min_lr)
+                for param_group in optimizer.param_groups:
+                    param_group["lr"] = lr
             optimizer.step()
             entry = dict(
                 step=update + 1,
                 epoch=epoch + 1,
                 examples=len(ids),
+                lr=optimizer.param_groups[0]["lr"],
                 **sums,
                 accuracy=hits / len(ids),
                 gradient_norm=float(norm),
@@ -534,6 +589,15 @@ def train(args):
                     train_pairs_total=pair["total"] if pair else None,
                     prediction_counts=metrics["prediction_counts"],
                 )
+                if validation:
+                    val_predictions, val_metrics = score_rows(
+                        model, processor, args.data_dir, validation, args.batch_size, device
+                    )
+                    row.update(train_loss=answer_loss(predictions),
+                               val_loss=answer_loss(val_predictions),
+                               val_accuracy=val_metrics["overall"]["accuracy"],
+                               val_prediction_counts=val_metrics["prediction_counts"])
+                    print(json.dumps(row), flush=True)
                 epochs.append(row)
                 dump_json(
                     directory / "progress.json",
@@ -547,6 +611,9 @@ def train(args):
                 or update + 1 == total_steps
             ):
                 save_state(directory, model, optimizer, spec, history, device, epochs)
+                if full_epoch and validation and row["val_loss"] < best_loss:
+                    save_best(directory, model, spec, row)
+                    best_loss = row["val_loss"]
         predictions, metrics = score_rows(
             model, processor, args.data_dir, rows, args.batch_size, device
         )
@@ -602,6 +669,11 @@ def parse_args(argv=None):
     parser.add_argument("--alpha", type=int, default=16)
     parser.add_argument("--lora-targets", default="q_proj,v_proj")
     parser.add_argument("--learning-rate", "--lr", type=float, default=2e-4)
+    parser.add_argument("--lr-schedule", choices=("constant", "cosine"), default="constant")
+    parser.add_argument("--warmup-ratio", type=float, default=0.0)
+    parser.add_argument("--min-lr", type=float, default=0.0)
+    parser.add_argument("--validate-each-epoch", action="store_true",
+                        help="Score val.jsonl and save best.pt by lowest validation answer loss")
     parser.add_argument("--weight-decay", type=float, default=0.01)
     parser.add_argument("--aux-weight", type=float, default=0.1)
     parser.add_argument(
@@ -648,6 +720,10 @@ def parse_args(argv=None):
         or min(args.weight_decay, args.aux_weight) < 0
     ):
         parser.error("Invalid optimizer or loss settings")
+    if not 0 <= args.warmup_ratio < 1 or not 0 <= args.min_lr <= args.learning_rate:
+        parser.error("Require 0 <= warmup ratio < 1 and 0 <= min LR <= learning rate")
+    if args.lr_schedule == "constant" and (args.warmup_ratio or args.min_lr):
+        parser.error("Warmup and minimum LR require --lr-schedule cosine")
     return args
 
 
