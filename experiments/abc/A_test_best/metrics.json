@@ -1,0 +1,27 @@
+{
+  "views": 200,
+  "families": 200,
+  "overall": {
+    "correct": 159,
+    "total": 200,
+    "accuracy": 0.795
+  },
+  "accuracy_by_variant": {
+    "original": {
+      "correct": 159,
+      "total": 200,
+      "accuracy": 0.795
+    }
+  },
+  "nonfinite_candidate_rows": 0,
+  "prediction_counts": {
+    "A": 50,
+    "B": 51,
+    "C": 43,
+    "D": 56
+  },
+  "changes_from_original": {},
+  "variants": [
+    "original"
+  ]
+}
