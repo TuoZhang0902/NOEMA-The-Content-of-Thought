@@ -1,0 +1,138 @@
+{
+  "archive_sha256": "6142b19b19c7ffb5a5ae5412c41bcdffa09b0c72a189205be2ad0eb32409362d",
+  "first_divergence": [
+    55,
+    25,
+    40,
+    0
+  ],
+  "2": {
+    "correct_by_view": [
+      70,
+      52,
+      71,
+      65
+    ],
+    "new_answer_gain_pp": 5.530622905385233,
+    "correct_positions_of_1920": 67,
+    "critical_correct_of_240": 10,
+    "critical_both_by_step": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "final_and_critical_both": 1
+  },
+  "5": {
+    "correct_by_view": [
+      66,
+      55,
+      69,
+      64
+    ],
+    "new_answer_gain_pp": 7.041907447912572,
+    "correct_positions_of_1920": 393,
+    "critical_correct_of_240": 49,
+    "critical_both_by_step": [
+      4,
+      0,
+      0,
+      0
+    ],
+    "final_and_critical_both": 1
+  },
+  "paired": {
+    "both": {
+      "before": 9,
+      "after": 11,
+      "gained": 7,
+      "lost": 5,
+      "delta_pp": 1.6666666666666667,
+      "ci95_pp": [
+        -4.166666666666666,
+        7.5
+      ],
+      "mcnemar_exact": 0.7744140625
+    },
+    "critical_both": {
+      "before": 1,
+      "after": 4,
+      "gained": 4,
+      "lost": 1,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        -0.8333333333333334,
+        6.666666666666667
+      ],
+      "mcnemar_exact": 0.375
+    },
+    "critical_switch": {
+      "before": 12,
+      "after": 46,
+      "gained": 42,
+      "lost": 8,
+      "delta_pp": 28.333333333333332,
+      "ci95_pp": [
+        17.5,
+        38.333333333333336
+      ],
+      "mcnemar_exact": 1.163555804595262e-06
+    },
+    "relevant": {
+      "before": 16,
+      "after": 19,
+      "gained": 12,
+      "lost": 9,
+      "delta_pp": 2.5,
+      "ci95_pp": [
+        -5.0,
+        10.0
+      ],
+      "mcnemar_exact": 0.6636238098144531
+    },
+    "irrelevant": {
+      "before": 8,
+      "after": 18,
+      "gained": 15,
+      "lost": 5,
+      "delta_pp": 8.333333333333332,
+      "ci95_pp": [
+        1.6666666666666667,
+        15.833333333333332
+      ],
+      "mcnemar_exact": 0.04138946533203125
+    },
+    "appearance": {
+      "before": 11,
+      "after": 21,
+      "gained": 15,
+      "lost": 5,
+      "delta_pp": 8.333333333333332,
+      "ci95_pp": [
+        1.6666666666666667,
+        15.833333333333332
+      ],
+      "mcnemar_exact": 0.04138946533203125
+    }
+  },
+  "gain_delta_ci95_pp": [
+    -2.6257354365949954,
+    5.829403884326573
+  ],
+  "mps_to_cuda": {
+    "changed_views": 12,
+    "both": {
+      "before": 9,
+      "after": 9,
+      "gained": 2,
+      "lost": 2,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -3.3333333333333335,
+        3.3333333333333335
+      ],
+      "mcnemar_exact": 1.0
+    }
+  }
+}
