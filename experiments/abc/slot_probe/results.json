@@ -1,0 +1,407 @@
+{
+  "manifest": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8",
+  "seed": 4776,
+  "torch": "2.10.0",
+  "A": {
+    "checkpoint": "28b074caaa62e4af5abd63908f79d218867f3125468e44b780e52b2607bf5ed8",
+    "current": {
+      "correct": [
+        1170,
+        8000
+      ],
+      "steps": [
+        [
+          500,
+          2000
+        ],
+        [
+          393,
+          2000
+        ],
+        [
+          84,
+          2000
+        ],
+        [
+          193,
+          2000
+        ]
+      ],
+      "all_four": [
+        4,
+        2000
+      ],
+      "moved": [
+        631,
+        5180
+      ],
+      "stayed": [
+        539,
+        2820
+      ],
+      "away_from_start": [
+        695,
+        5795
+      ],
+      "wall_dependent": [
+        262,
+        2814
+      ],
+      "predicts_start": [
+        1053,
+        8000
+      ]
+    },
+    "start_correct": 1945,
+    "start_steps": [
+      848,
+      685,
+      85,
+      327
+    ],
+    "start_away": 1271,
+    "shuffled_current": 216,
+    "shuffled_start": 213,
+    "separate_steps": {
+      "correct": [
+        1981,
+        8000
+      ],
+      "steps": [
+        [
+          861,
+          2000
+        ],
+        [
+          543,
+          2000
+        ],
+        [
+          243,
+          2000
+        ],
+        [
+          334,
+          2000
+        ]
+      ],
+      "all_four": [
+        36,
+        2000
+      ],
+      "moved": [
+        1010,
+        5180
+      ],
+      "stayed": [
+        971,
+        2820
+      ],
+      "away_from_start": [
+        1041,
+        5795
+      ],
+      "wall_dependent": [
+        542,
+        2814
+      ],
+      "predicts_start": [
+        2318,
+        8000
+      ]
+    },
+    "ridge_sensitivity_correct": {
+      "0.1": 1575,
+      "10.0": 693
+    }
+  },
+  "B": {
+    "checkpoint": "c5b4ef8c69637471607769c82de0fbf3bd73770412bfe4cb7edd4cdb0e2f4508",
+    "current": {
+      "correct": [
+        1303,
+        8000
+      ],
+      "steps": [
+        [
+          548,
+          2000
+        ],
+        [
+          275,
+          2000
+        ],
+        [
+          277,
+          2000
+        ],
+        [
+          203,
+          2000
+        ]
+      ],
+      "all_four": [
+        10,
+        2000
+      ],
+      "moved": [
+        720,
+        5180
+      ],
+      "stayed": [
+        583,
+        2820
+      ],
+      "away_from_start": [
+        815,
+        5795
+      ],
+      "wall_dependent": [
+        271,
+        2814
+      ],
+      "predicts_start": [
+        1073,
+        8000
+      ]
+    },
+    "start_correct": 2325,
+    "start_steps": [
+      1091,
+      470,
+      436,
+      328
+    ],
+    "start_away": 1578,
+    "shuffled_current": 200,
+    "shuffled_start": 208,
+    "separate_steps": {
+      "correct": [
+        2093,
+        8000
+      ],
+      "steps": [
+        [
+          882,
+          2000
+        ],
+        [
+          483,
+          2000
+        ],
+        [
+          410,
+          2000
+        ],
+        [
+          318,
+          2000
+        ]
+      ],
+      "all_four": [
+        47,
+        2000
+      ],
+      "moved": [
+        1058,
+        5180
+      ],
+      "stayed": [
+        1035,
+        2820
+      ],
+      "away_from_start": [
+        1133,
+        5795
+      ],
+      "wall_dependent": [
+        596,
+        2814
+      ],
+      "predicts_start": [
+        2401,
+        8000
+      ]
+    },
+    "ridge_sensitivity_correct": {
+      "0.1": 1869,
+      "10.0": 678
+    }
+  },
+  "C": {
+    "checkpoint": "b146e34fcebed4e70bd898db220836568ae044c4dd61098bb2acf2010682c955",
+    "current": {
+      "correct": [
+        1567,
+        8000
+      ],
+      "steps": [
+        [
+          532,
+          2000
+        ],
+        [
+          412,
+          2000
+        ],
+        [
+          362,
+          2000
+        ],
+        [
+          261,
+          2000
+        ]
+      ],
+      "all_four": [
+        24,
+        2000
+      ],
+      "moved": [
+        860,
+        5180
+      ],
+      "stayed": [
+        707,
+        2820
+      ],
+      "away_from_start": [
+        939,
+        5795
+      ],
+      "wall_dependent": [
+        386,
+        2814
+      ],
+      "predicts_start": [
+        1408,
+        8000
+      ]
+    },
+    "start_correct": 2898,
+    "start_steps": [
+      1045,
+      774,
+      605,
+      474
+    ],
+    "start_away": 1965,
+    "shuffled_current": 204,
+    "shuffled_start": 216,
+    "native_head": {
+      "correct": [
+        350,
+        8000
+      ],
+      "steps": [
+        [
+          84,
+          2000
+        ],
+        [
+          89,
+          2000
+        ],
+        [
+          83,
+          2000
+        ],
+        [
+          94,
+          2000
+        ]
+      ],
+      "all_four": [
+        2,
+        2000
+      ],
+      "moved": [
+        176,
+        5180
+      ],
+      "stayed": [
+        174,
+        2820
+      ],
+      "away_from_start": [
+        211,
+        5795
+      ],
+      "wall_dependent": [
+        88,
+        2814
+      ],
+      "predicts_start": [
+        296,
+        8000
+      ]
+    },
+    "separate_steps": {
+      "correct": [
+        2123,
+        8000
+      ],
+      "steps": [
+        [
+          868,
+          2000
+        ],
+        [
+          532,
+          2000
+        ],
+        [
+          401,
+          2000
+        ],
+        [
+          322,
+          2000
+        ]
+      ],
+      "all_four": [
+        53,
+        2000
+      ],
+      "moved": [
+        1078,
+        5180
+      ],
+      "stayed": [
+        1045,
+        2820
+      ],
+      "away_from_start": [
+        1130,
+        5795
+      ],
+      "wall_dependent": [
+        613,
+        2814
+      ],
+      "predicts_start": [
+        2530,
+        8000
+      ]
+    },
+    "ridge_sensitivity_correct": {
+      "0.1": 1939,
+      "10.0": 928
+    }
+  },
+  "B-A_pp": [
+    1.6625,
+    1.05,
+    2.2625
+  ],
+  "C-A_pp": [
+    4.9625,
+    4.3,
+    5.625
+  ],
+  "C-B_pp": [
+    3.3,
+    2.6875,
+    3.9125
+  ]
+}

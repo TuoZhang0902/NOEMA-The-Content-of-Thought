@@ -1,0 +1,156 @@
+{
+  "2": {
+    "checkpoint": "b146e34fcebed4e70bd898db220836568ae044c4dd61098bb2acf2010682c955",
+    "answer_val": 0.775,
+    "answer_val_ce": 0.614460991673946,
+    "train": {
+      "native": {
+        "correct": 350,
+        "total": 8000,
+        "steps": [
+          84,
+          89,
+          83,
+          94
+        ],
+        "trajectories": 2
+      },
+      "native_ce": 3.5866856575012207,
+      "shared": {
+        "correct": 1567,
+        "total": 8000,
+        "steps": [
+          532,
+          412,
+          362,
+          261
+        ],
+        "trajectories": 24
+      },
+      "separate": {
+        "correct": 2123,
+        "total": 8000,
+        "steps": [
+          868,
+          532,
+          401,
+          322
+        ],
+        "trajectories": 53
+      }
+    },
+    "val": {
+      "native": {
+        "correct": 28,
+        "total": 800,
+        "steps": [
+          5,
+          7,
+          9,
+          7
+        ],
+        "trajectories": 0
+      },
+      "native_ce": 3.6012940406799316,
+      "shared": {
+        "correct": 175,
+        "total": 800,
+        "steps": [
+          65,
+          47,
+          38,
+          25
+        ],
+        "trajectories": 4
+      },
+      "separate": {
+        "correct": 231,
+        "total": 800,
+        "steps": [
+          102,
+          50,
+          41,
+          38
+        ],
+        "trajectories": 5
+      }
+    }
+  },
+  "5": {
+    "checkpoint": "88109d0cb5a58c76c3af582523f674ca963cf5d2588f7f465c6782e67bd71cf1",
+    "answer_val": 0.81,
+    "answer_val_ce": 0.8344036097205657,
+    "train": {
+      "native": {
+        "correct": 2034,
+        "total": 8000,
+        "steps": [
+          667,
+          509,
+          433,
+          425
+        ],
+        "trajectories": 60
+      },
+      "native_ce": 2.4598565101623535,
+      "shared": {
+        "correct": 2250,
+        "total": 8000,
+        "steps": [
+          792,
+          571,
+          462,
+          425
+        ],
+        "trajectories": 102
+      },
+      "separate": {
+        "correct": 2455,
+        "total": 8000,
+        "steps": [
+          945,
+          641,
+          463,
+          406
+        ],
+        "trajectories": 86
+      }
+    },
+    "val": {
+      "native": {
+        "correct": 202,
+        "total": 800,
+        "steps": [
+          58,
+          58,
+          41,
+          45
+        ],
+        "trajectories": 6
+      },
+      "native_ce": 2.463273048400879,
+      "shared": {
+        "correct": 256,
+        "total": 800,
+        "steps": [
+          90,
+          71,
+          46,
+          49
+        ],
+        "trajectories": 13
+      },
+      "separate": {
+        "correct": 277,
+        "total": 800,
+        "steps": [
+          109,
+          72,
+          49,
+          47
+        ],
+        "trajectories": 12
+      }
+    }
+  }
+}

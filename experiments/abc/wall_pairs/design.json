@@ -1,0 +1,14 @@
+{
+  "seed": 47761213,
+  "manifest": "dd588d401c6d7f6a7ed9f58467cdef3d8781e6b80852b3cd90bdff4f287100ff",
+  "families": 120,
+  "attempts": 547,
+  "unique_layouts": 360,
+  "no_wall_correct": {
+    "original": 60,
+    "relevant": 60,
+    "irrelevant": 60,
+    "appearance": 60
+  },
+  "no_wall_both": 0
+}

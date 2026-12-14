@@ -1,0 +1,415 @@
+{
+  "manifest": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8",
+  "cache": "dfdc42507cc505b8bb7d5d6fc24fdf76705b621f8c1fb0d13429e39ca0de18b3",
+  "torch": "2.10.0",
+  "checkpoint": "c5b4ef8c69637471607769c82de0fbf3bd73770412bfe4cb7edd4cdb0e2f4508",
+  "device": "mps",
+  "batch": 8,
+  "mean_cosine_loss": 0.010740228231882365,
+  "constant_loss": 0.007783278284081541,
+  "steps_cosine_loss": [
+    0.010918130649196667,
+    0.011183849137880508,
+    0.01029005506639824,
+    0.01056887807405471
+  ],
+  "target": {
+    "correct": [
+      7854,
+      8000
+    ],
+    "steps": [
+      [
+        1971,
+        2000
+      ],
+      [
+        1959,
+        2000
+      ],
+      [
+        1962,
+        2000
+      ],
+      [
+        1962,
+        2000
+      ]
+    ],
+    "all_four": [
+      1908,
+      2000
+    ],
+    "moved": [
+      5086,
+      5180
+    ],
+    "stayed": [
+      2768,
+      2820
+    ],
+    "away_from_start": [
+      5689,
+      5795
+    ],
+    "wall_dependent": [
+      2742,
+      2814
+    ],
+    "predicts_start": [
+      2171,
+      8000
+    ],
+    "shuffled_correct": 217
+  },
+  "target_to_prediction": {
+    "correct": [
+      418,
+      8000
+    ],
+    "steps": [
+      [
+        172,
+        2000
+      ],
+      [
+        83,
+        2000
+      ],
+      [
+        95,
+        2000
+      ],
+      [
+        68,
+        2000
+      ]
+    ],
+    "all_four": [
+      0,
+      2000
+    ],
+    "moved": [
+      199,
+      5180
+    ],
+    "stayed": [
+      219,
+      2820
+    ],
+    "away_from_start": [
+      254,
+      5795
+    ],
+    "wall_dependent": [
+      117,
+      2814
+    ],
+    "predicts_start": [
+      390,
+      8000
+    ]
+  },
+  "prediction": {
+    "correct": [
+      1980,
+      8000
+    ],
+    "steps": [
+      [
+        805,
+        2000
+      ],
+      [
+        455,
+        2000
+      ],
+      [
+        382,
+        2000
+      ],
+      [
+        338,
+        2000
+      ]
+    ],
+    "all_four": [
+      52,
+      2000
+    ],
+    "moved": [
+      1013,
+      5180
+    ],
+    "stayed": [
+      967,
+      2820
+    ],
+    "away_from_start": [
+      1069,
+      5795
+    ],
+    "wall_dependent": [
+      553,
+      2814
+    ],
+    "predicts_start": [
+      2302,
+      8000
+    ],
+    "shuffled_correct": 210,
+    "exploratory": {
+      "ridge_x0.1_correct": 2221,
+      "ridge_x10.0_correct": 1605,
+      "separate_step_probes": {
+        "correct": [
+          2225,
+          8000
+        ],
+        "steps": [
+          [
+            990,
+            2000
+          ],
+          [
+            508,
+            2000
+          ],
+          [
+            415,
+            2000
+          ],
+          [
+            312,
+            2000
+          ]
+        ],
+        "all_four": [
+          51,
+          2000
+        ],
+        "moved": [
+          1158,
+          5180
+        ],
+        "stayed": [
+          1067,
+          2820
+        ],
+        "away_from_start": [
+          1209,
+          5795
+        ],
+        "wall_dependent": [
+          599,
+          2814
+        ],
+        "predicts_start": [
+          2536,
+          8000
+        ]
+      },
+      "start_label_correct": 5432,
+      "start_label_away_correct": 3809
+    }
+  },
+  "slot": {
+    "correct": [
+      1303,
+      8000
+    ],
+    "steps": [
+      [
+        548,
+        2000
+      ],
+      [
+        275,
+        2000
+      ],
+      [
+        277,
+        2000
+      ],
+      [
+        203,
+        2000
+      ]
+    ],
+    "all_four": [
+      10,
+      2000
+    ],
+    "moved": [
+      720,
+      5180
+    ],
+    "stayed": [
+      583,
+      2820
+    ],
+    "away_from_start": [
+      815,
+      5795
+    ],
+    "wall_dependent": [
+      271,
+      2814
+    ],
+    "predicts_start": [
+      1073,
+      8000
+    ],
+    "shuffled_correct": 200,
+    "exploratory": {
+      "ridge_x0.1_correct": 1869,
+      "ridge_x10.0_correct": 678,
+      "separate_step_probes": {
+        "correct": [
+          2093,
+          8000
+        ],
+        "steps": [
+          [
+            882,
+            2000
+          ],
+          [
+            483,
+            2000
+          ],
+          [
+            410,
+            2000
+          ],
+          [
+            318,
+            2000
+          ]
+        ],
+        "all_four": [
+          47,
+          2000
+        ],
+        "moved": [
+          1058,
+          5180
+        ],
+        "stayed": [
+          1035,
+          2820
+        ],
+        "away_from_start": [
+          1133,
+          5795
+        ],
+        "wall_dependent": [
+          596,
+          2814
+        ],
+        "predicts_start": [
+          2401,
+          8000
+        ]
+      },
+      "start_label_correct": 2325,
+      "start_label_away_correct": 1578
+    }
+  },
+  "start": {
+    "correct": [
+      2205,
+      8000
+    ],
+    "steps": [
+      [
+        717,
+        2000
+      ],
+      [
+        633,
+        2000
+      ],
+      [
+        437,
+        2000
+      ],
+      [
+        418,
+        2000
+      ]
+    ],
+    "all_four": [
+      108,
+      2000
+    ],
+    "moved": [
+      672,
+      5180
+    ],
+    "stayed": [
+      1533,
+      2820
+    ],
+    "away_from_start": [
+      0,
+      5795
+    ],
+    "wall_dependent": [
+      1087,
+      2814
+    ],
+    "predicts_start": [
+      8000,
+      8000
+    ]
+  },
+  "ignore_walls": {
+    "correct": [
+      5186,
+      8000
+    ],
+    "steps": [
+      [
+        1613,
+        2000
+      ],
+      [
+        1382,
+        2000
+      ],
+      [
+        1191,
+        2000
+      ],
+      [
+        1000,
+        2000
+      ]
+    ],
+    "all_four": [
+      954,
+      2000
+    ],
+    "moved": [
+      4081,
+      5180
+    ],
+    "stayed": [
+      1105,
+      2820
+    ],
+    "away_from_start": [
+      4068,
+      5795
+    ],
+    "wall_dependent": [
+      0,
+      2814
+    ],
+    "predicts_start": [
+      1284,
+      8000
+    ]
+  }
+}
