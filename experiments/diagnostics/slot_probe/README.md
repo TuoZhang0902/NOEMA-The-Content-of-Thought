@@ -19,8 +19,8 @@ C's original head on raw slots recovered 350/8,000 cells (4.375%). An independen
 Use the [1B local setup](../predicted_probe/README.md), including its cached B blocks and snapshot variable. From the repository root run
 
 ```sh
-HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.abc.slot_probe.extract "$snapshot"
-python -B -m experiments.abc.slot_probe.score
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.diagnostics.slot_probe.extract "$snapshot"
+python -B -m experiments.diagnostics.slot_probe.score
 ```
 
 The shared extractor restores each checkpoint and retains the first 18 decoder layers. A and C save raw slots under outputs/1c in 40-map blocks. All runs used local MPS, bfloat16 backbone and batch 8. Both first-map single/batch checks passed. The scorer verifies checkpoint hashes, manifest and family order, then reuses the [1B decoder](../predicted_probe/score.py) with five map folds and seed 4776. B counts match 1B. The B comparison here uses hidden states before visual projection.

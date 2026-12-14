@@ -7,8 +7,8 @@ import tarfile
 
 import torch
 from torch.nn.functional import linear, normalize
-from experiments.abc.target_probe.probe import ARCHIVE, ROOT, SEED
-from experiments.abc.predicted_probe.score import decode, metrics
+from experiments.diagnostics.target_probe.probe import ARCHIVE, ROOT, SEED
+from experiments.diagnostics.predicted_probe.score import decode, metrics
 
 
 def load_features(group, ids, manifest):
@@ -63,7 +63,7 @@ def main(groups):
                      shuffled_current=int((control==y).sum()),
                      shuffled_start=int((init_control==start).sum()))
         if group == 'B':
-            ref = json.loads((ROOT/'experiments/abc/predicted_probe/results.json').read_text())['slot']
+            ref = json.loads((ROOT/'experiments/diagnostics/predicted_probe/results.json').read_text())['slot']
             assert all(ref[k]==v for k,v in entry['current'].items())
             assert entry['start_correct']==ref['exploratory']['start_label_correct']
         if group == 'C':

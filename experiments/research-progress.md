@@ -4,7 +4,7 @@ December 14, 2026 · Experiments 1A–3 complete
 
 **Does supervising intermediate states help a vision-language model follow a sequence of moves?** We expected step-by-step supervision to help the model keep track of the agent when walls block a move. So far, position prediction has improved more clearly than final answers. In our most direct comparison, C improved from 10 to 49 correct positions out of 240 at the first step affected by a wall edit. It solved both versions of only 9, then 11, of 120 map pairs.
 
-[Original results](train-v2-results.md) · [Diagnostic index](diagnostics.md) · [Latest completed comparison](coordinate/RESULTS.md)
+[Original results](core/train-v2-results.md) · [Diagnostic index](diagnostics/diagnostics.md) · [Latest completed comparison](core/coordinate/RESULTS.md)
 
 ## The original comparison
 
@@ -16,7 +16,7 @@ Each example starts with a 6 × 6 grid, four ordered moves and four possible end
 | B | Final answer and a pooled visual embedding after each move | 151/200 (75.5%) |
 | C | Final answer and the agent’s cell after each move | 154/200 (77.0%) |
 
-We trained Qwen2.5-VL-3B-Instruct with LoRA on 2,000 maps for five epochs. The lowest validation answer loss on 200 separate maps selected epoch 2 for all three. A had the highest observed test accuracy. With one seed and 200 shared test maps, the [paired comparisons](train-v2-results.md) establish neither a reliable ranking nor equivalence.
+We trained Qwen2.5-VL-3B-Instruct with LoRA on 2,000 maps for five epochs. The lowest validation answer loss on 200 separate maps selected epoch 2 for all three. A had the highest observed test accuracy. With one seed and 200 shared test maps, the [paired comparisons](core/train-v2-results.md) establish neither a reliable ranking nor equivalence.
 
 ## Why we questioned the multiple-choice score
 
@@ -28,20 +28,20 @@ The choices can reward an approximate endpoint even when the simulated trajector
 
 | Experiment | Main finding | Interpretation |
 | --- | --- | --- |
-| [1A · Visual targets](target_probe/README.md) | A linear classifier decoded 98.18% of the 8,000 post-move cells from the target embeddings. | Pooling retained substantial position information on these grids. |
-| [1B · B’s predictions](predicted_probe/README.md) | The classifier trained on true targets scored 5.23% on B’s predictions. Refitting it on predictions raised accuracy to 24.75%. | B’s predicted vectors carry some position information, but the same classifier transfers poorly. |
-| [1C · Layer 18](slot_probe/README.md) | A shared classifier decoded current cells at 14.63% for A, 16.29% for B and 19.59% for C. Separate classifiers per step narrowed the gaps. | The apparent advantage depends partly on how we read the slots. |
-| [1D · Checkpoint timing](epoch_probe/README.md) | C’s own position head improved from 28/800 to 202/800 validation positions between epochs 2 and 5. At epoch 5 it tracked all four steps correctly on 6/200 maps. | The selected checkpoint preceded much of the localization gain. This motivated a direct comparison on wall edits. |
+| [1A · Visual targets](diagnostics/target_probe/README.md) | A linear classifier decoded 98.18% of the 8,000 post-move cells from the target embeddings. | Pooling retained substantial position information on these grids. |
+| [1B · B’s predictions](diagnostics/predicted_probe/README.md) | The classifier trained on true targets scored 5.23% on B’s predictions. Refitting it on predictions raised accuracy to 24.75%. | B’s predicted vectors carry some position information, but the same classifier transfers poorly. |
+| [1C · Layer 18](diagnostics/slot_probe/README.md) | A shared classifier decoded current cells at 14.63% for A, 16.29% for B and 19.59% for C. Separate classifiers per step narrowed the gaps. | The apparent advantage depends partly on how we read the slots. |
+| [1D · Checkpoint timing](diagnostics/epoch_probe/README.md) | C’s own position head improved from 28/800 to 202/800 validation positions between epochs 2 and 5. At epoch 5 it tracked all four steps correctly on 6/200 maps. | The selected checkpoint preceded much of the localization gain. This motivated a direct comparison on wall edits. |
 
 In 1A–1C, each classifier was evaluated on maps held out from its own fitting procedure. The underlying models had trained on those maps. Decoding a cell from a representation does not show that the final answer depends on that cell.
 
 ## Does the answer change when the wall matters?
 
-[Experiment 2](wall_pairs/README.md) used 120 new map families. Each family held the start, actions and choices fixed across four independently presented images. Moving one relevant wall changed the correct endpoint. Moving an irrelevant wall preserved the trajectory. A palette change preserved the entire layout.
+[Experiment 2](diagnostics/wall_pairs/README.md) used 120 new map families. Each family held the start, actions and choices fixed across four independently presented images. Moving one relevant wall changed the correct endpoint. Moving an irrelevant wall preserved the trajectory. A palette change preserved the entire layout.
 
 The primary score counts families where the model gets **both the original and the relevant edit correct**. An answer that never changes cannot score a pair. A solved 8/120, B solved 12/120 and C solved 9/120. The small differences do not establish a winner.
 
-[Experiment 2B](wall_2b/README.md) compared C at two checkpoints on the same GPU. The critical step is the first move where the two true trajectories diverge.
+[Experiment 2B](diagnostics/wall_2b/README.md) compared C at two checkpoints on the same GPU. The critical step is the first move where the two true trajectories diverge.
 
 | Measure | Epoch 2 | Epoch 5 |
 | --- | ---: | ---: |
@@ -67,4 +67,4 @@ C trailed A by one pair in both formats. The primary interaction was 0 percentag
 
 All three coordinate models solved more pairs but also changed answers more often under recoloring. C switched on 38 of 120 palette edits versus 18 with multiple choice. We still need to explain when recoverable position information influences the final answer. The comparison changes the output space and loss together and covers one seed and four moves.
 
-[Full results, controls and checkpoint instructions](coordinate/RESULTS.md)
+[Full results, controls and checkpoint instructions](core/coordinate/RESULTS.md)

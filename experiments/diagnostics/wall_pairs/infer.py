@@ -8,7 +8,7 @@ import time
 import torch
 from src.dataset import load_training_rows
 from src.evaluate import score_rows
-from experiments.abc.predicted_probe.extract import setup
+from experiments.diagnostics.predicted_probe.extract import setup
 from .build import DEST
 
 DESIGN = json.loads(Path(__file__).with_name('design.json').read_text())

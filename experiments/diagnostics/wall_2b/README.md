@@ -23,8 +23,8 @@ Archived epoch-2 MPS predictions differed from CUDA on 12/480 views. Both device
 From the repository root, run the following with Python 3.11+ and NumPy. Keep the private VM archive at outputs/wall_2b/NOEMA-2B-results.tar.gz and the original pairs.jsonl and C blocks under outputs/wall_pairs/. The scorer reads the archive in memory and checks batch metadata, hashes against the frozen references, view order and value ranges.
 
 ```sh
-python -B -m experiments.abc.wall_2b.score > /tmp/noema-2b.json
-diff -u experiments/abc/wall_2b/results.json /tmp/noema-2b.json
+python -B -m experiments.diagnostics.wall_2b.score > /tmp/noema-2b.json
+diff -u experiments/diagnostics/wall_2b/results.json /tmp/noema-2b.json
 ```
 
 [Full results](results.json) use 10,000 paired family resamples with seed 47761213. Secondary tests are unadjusted. View order is original, relevant, irrelevant, appearance. Position class IDs follow src/coords.py. Independent Python counts matched the primary, position and switch totals.
@@ -34,7 +34,7 @@ diff -u experiments/abc/wall_2b/results.json /tmp/noema-2b.json
 Use the [1B setup](../predicted_probe/README.md) with the original archive, train-v2, and the pinned Qwen snapshot under outputs/1b/direct. Recreate the [Experiment 2 inputs and archived C predictions](../wall_pairs/README.md) before scoring. The recorded GPU run used PyTorch 2.6.0+cu124. Start with an empty outputs/wall_2b/cuda directory. To keep the downloaded archive intact, run these commands in a separate checkout.
 
 ```sh
-python -B -m experiments.abc.wall_2b.infer cuda
+python -B -m experiments.diagnostics.wall_2b.infer cuda
 tar -czf outputs/wall_2b/NOEMA-2B-results.tar.gz outputs/wall_2b/cuda
 ```
 

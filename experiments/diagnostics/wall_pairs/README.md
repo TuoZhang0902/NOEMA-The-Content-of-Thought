@@ -30,9 +30,9 @@ The filter selects a special set of maps. Single-view accuracy is not directly c
 Use the [local 1B environment and snapshot](../predicted_probe/README.md). Run from the repository root. Use a clean outputs/wall_pairs directory when changing design. The original run used all 36 blocks, local MPS, bfloat16 and batch 8. No retraining.
 
 ```sh
-python -B -m experiments.abc.wall_pairs.build
-HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.abc.wall_pairs.infer "$snapshot"
-python -B -m experiments.abc.wall_pairs.score
+python -B -m experiments.diagnostics.wall_pairs.build
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.diagnostics.wall_pairs.infer "$snapshot"
+python -B -m experiments.diagnostics.wall_pairs.score
 ```
 
 The generated manifest must match design.json. Per-family records and images are local under outputs/wall_pairs. All 480 trajectories were independently replayed, images checked against rendering, model hashes matched to 1C, and the first four images had identical single/batch logits for each group. See [results](results.json) for counts, controls and exploratory no-wall comparisons.

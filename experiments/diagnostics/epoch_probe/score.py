@@ -6,8 +6,8 @@ import tarfile
 
 import torch
 from torch.nn.functional import cross_entropy, linear, normalize, one_hot
-from experiments.abc.target_probe.probe import ROOT, ARCHIVE
-from experiments.abc.predicted_probe.score import decode
+from experiments.diagnostics.target_probe.probe import ROOT, ARCHIVE
+from experiments.diagnostics.predicted_probe.score import decode
 
 
 def read(split, epoch, ck, digest):
@@ -53,7 +53,7 @@ def validation(x,y,v):
 def main():
     torch.set_num_threads(4)
     results = {}
-    history = json.loads((ROOT/'experiments/abc/C_n2000_e5_cosine/progress.json').read_text())['epochs']
+    history = json.loads((ROOT/'experiments/core/C_n2000_e5_cosine/progress.json').read_text())['epochs']
     with tarfile.open(ARCHIVE) as archive:
         for epoch,name in [(2,'best'),(5,'last')]:
             raw = archive.extractfile(f'experiments/C_n2000_e5_cosine/{name}.pt').read()

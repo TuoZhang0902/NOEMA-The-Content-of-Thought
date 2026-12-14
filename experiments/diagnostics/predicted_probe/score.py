@@ -3,7 +3,7 @@ import json
 
 import torch
 from torch.nn.functional import normalize, one_hot
-from experiments.abc.target_probe.probe import ROOT, SEED, load
+from experiments.diagnostics.target_probe.probe import ROOT, SEED, load
 
 
 def decode(x, y, transfer=None, ridge_scale=1.0):

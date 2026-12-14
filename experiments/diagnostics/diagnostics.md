@@ -1,6 +1,6 @@
 # NOEMA · Position decoding and wall edits
 
-December 13, 2026 · [Original train-v2 comparison](train-v2-results.md)
+December 13, 2026 · [Original train-v2 comparison](../core/train-v2-results.md)
 
 We asked two questions. Can a small classifier read the agent’s position from the model? Does the model change its answer when a wall changes the outcome?
 

@@ -7,8 +7,8 @@ import time
 
 import torch
 from src.dataset import collate_inputs, load_training_rows
-from experiments.abc.predicted_probe.extract import setup, DEFAULT_REVISION
-from experiments.abc.wall_pairs.build import DEST
+from experiments.diagnostics.predicted_probe.extract import setup, DEFAULT_REVISION
+from experiments.diagnostics.wall_pairs.build import DEST
 
 HERE = Path(__file__).resolve().parent
 DESIGN = json.loads((HERE.parent/'wall_pairs/design.json').read_text())

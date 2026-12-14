@@ -11,7 +11,7 @@ from transformers import Qwen2_5_VLForConditionalGeneration
 from src.dataset import load_training_rows, collate_inputs, prepare_processor
 from src.model import TrainingModel, load_image_processor
 from src.train import restore_weights, DEFAULT_REVISION
-from experiments.abc.target_probe.probe import ARCHIVE, ROOT
+from experiments.diagnostics.target_probe.probe import ARCHIVE, ROOT
 
 DATA = ROOT / 'data/train-v2'
 OUT = ROOT / 'outputs/1b'

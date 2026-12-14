@@ -9,7 +9,7 @@ The frozen image encoder's pooled targets preserve position on this grid style. 
 Run from the repository root with Python 3.10+ and PyTorch (tested with 2.10.0). Keep the original archive at `~/Downloads/NOEMA_ABC_final.tar.gz` and manifest at `data/train-v2/train.jsonl`.
 
 ```sh
-python3 -B experiments/abc/target_probe/probe.py
+python3 -B experiments/diagnostics/target_probe/probe.py
 ```
 
 The script reads B's visual-targets.pt in memory, checks the manifest hash against run.json, verifies distinct families and layouts, and checks consecutive repeated positions against identical cached vectors. The original validation and test splits stay unused.

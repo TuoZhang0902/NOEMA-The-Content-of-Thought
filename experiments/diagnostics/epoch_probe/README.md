@@ -22,8 +22,8 @@ The original head improved on both splits. Exact tracking remains limited. For s
 Use [1B setup](../predicted_probe/README.md) and the original [1C epoch-2 C cache](../slot_probe/README.md). Run from repository root with the same snapshot variable and environment.
 
 ```sh
-HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.abc.epoch_probe.extract "$snapshot"
-python -B -m experiments.abc.epoch_probe.score
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.diagnostics.epoch_probe.extract "$snapshot"
+python -B -m experiments.diagnostics.epoch_probe.score
 ```
 
 Layer 18, MPS, batch 8, CPU float32 native head. Training probe metrics use the same five map folds as 1C. Validation probes fit only training maps, using the same normalized ridge rule. Native head consumes raw states. The scorer checks manifest and checkpoint hashes, family order and the three epoch-2 reference counts. [Full results](results.json). Cached features stay in outputs/1d.

@@ -28,8 +28,8 @@ Use the [Experiment 1 archive and manifest](../target_probe/README.md). From rep
 ```sh
 source .venv-1b/bin/activate
 snapshot=$(python -c 'from huggingface_hub import snapshot_download; print(snapshot_download("Qwen/Qwen2.5-VL-3B-Instruct", revision="66285546d2b821cf421d4f5eb2576359d3770cd3", cache_dir="outputs/1b/direct", allow_patterns=["*.json","*.txt","*.jinja","*.safetensors"]))')
-HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.abc.predicted_probe.extract "$snapshot" --batch 8
-python -B -m experiments.abc.predicted_probe.score
+HF_HUB_OFFLINE=1 PYTORCH_ENABLE_MPS_FALLBACK=1 python -B -m experiments.diagnostics.predicted_probe.extract "$snapshot" --batch 8
+python -B -m experiments.diagnostics.predicted_probe.score
 ```
 
 The extractor restores the full checkpoint before dropping decoder blocks after the layer-18 hook. Only causal slot residuals and head outputs are used. No final logits are scored. The first four maps matched exactly at batch sizes 4 and 8. Reapplying the saved head to the first block reproduced its predictions exactly. Extraction resumes from existing 40-map blocks in ignored outputs/1b/features. Use a clean output location if changing configurations. The scorer checks all IDs in manifest order, consistent checkpoint/device/batch, and the original 7,854-hit reference. [Full results](results.json).

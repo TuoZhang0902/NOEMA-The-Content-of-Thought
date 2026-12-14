@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 
 import torch
-from experiments.abc.slot_probe.extract import run
+from experiments.diagnostics.slot_probe.extract import run
 
 if __name__ == '__main__':
     torch.set_num_threads(4)

@@ -4,7 +4,7 @@ import sys
 import time
 
 import torch
-from experiments.abc.predicted_probe.extract import setup, encode, load_training_rows, DATA, ROOT
+from experiments.diagnostics.predicted_probe.extract import setup, encode, load_training_rows, DATA, ROOT
 
 OUT = ROOT / 'outputs/1c'
 

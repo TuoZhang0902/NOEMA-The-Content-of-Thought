@@ -25,7 +25,7 @@ On the original development set, round 1 A scored 32/60 on one-step original map
 [Download the complete training archive from the GitHub release](https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought/releases/download/grid-training-2026-12-07/all-experiments.tar).
 
 - `results-summary.json` records the second run's final metrics. The official four-step development set and the new held-out set are reported separately.
-- The current [model](../../../src/model.py), [trainer](../../../src/train.py), [fixed-data generator](../../../src/generate.py), and [evaluator](../../../src/evaluate.py) replace the historical nested module paths. The release preserves the exact old scripts for provenance; current commands are in the [root guide](../../../README.md).
+- The current [model](../../../src/model.py), [trainer](../../../src/train.py), [fixed-data generator](../../../src/data_tool/generate.py), and [evaluator](../../../src/evaluate.py) replace the historical nested module paths. The release preserves the exact old scripts for provenance; current commands are in the [root guide](../../../README.md).
 - `all-experiments.tar` holds the first-round pilot and full checkpoints, intermediate diagnostic checkpoints, and second-round checkpoints for all three groups. It also includes predictions, scores, generated maps and labels, and training code. The pretrained base model is obtained separately.
 
 The full archive is 283,064,320 bytes. Its SHA-256 is `a85ed66a69bbd4420f23be89db13b930e7f7db9c8ffbb0b00cec4547e41709b3`. To unpack and verify its contents, run:
