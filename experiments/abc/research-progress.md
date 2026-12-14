@@ -1,10 +1,10 @@
 # NOEMA research progress
 
-December 13, 2026 · Experiments 1A–2B complete · Experiment 3 training started
+December 14, 2026 · Experiments 1A–3 complete
 
 **Does supervising intermediate states help a vision-language model follow a sequence of moves?** We expected step-by-step supervision to help the model keep track of the agent when walls block a move. So far, position prediction has improved more clearly than final answers. In our most direct comparison, C improved from 10 to 49 correct positions out of 240 at the first step affected by a wall edit. It solved both versions of only 9, then 11, of 120 map pairs.
 
-[Original results](train-v2-results.md) · [Diagnostic index](diagnostics.md) · [Latest completed comparison](wall_2b/README.md)
+[Original results](train-v2-results.md) · [Diagnostic index](diagnostics.md) · [Latest completed comparison](coordinate/RESULTS.md)
 
 ## The original comparison
 
@@ -56,10 +56,15 @@ Epoch 5 solved seven previously missed pairs and lost five previously solved pai
 
 ## Experiment 3 · Does the answer format change the benefit of supervision?
 
-**In progress.** All three GPU smoke tests passed. The full run started with A. We have no completed six-model comparison yet.
+**Completed December 14, 2026.** We rescored the original multiple-choice models and three new coordinate models on the same 120 fresh families. Each success requires solving both the original map and a wall edit that changes the endpoint.
 
-We are training new A, B and C models on the same maps and moves, with the same five-epoch budget. The prompt omits all options. The model predicts two digits from 1 through 6, first the row and then the column conditioned on its own predicted row. For example, 34 means row 3, column 4. We select checkpoints by validation digit loss and score exact endpoints.
+| Answer format | A · Endpoint | B · Visual features | C · Positions |
+|---|---:|---:|---:|
+| Multiple choice | 13/120 | 14/120 | 12/120 |
+| Row and column | 20/120 | 23/120 | 19/120 |
 
-We will evaluate the three original multiple-choice checkpoints and three coordinate checkpoints on the same **120 fresh families (480 images)**, held out from training and selection. The primary comparison asks whether C’s advantage over A in paired accuracy grows when the choices disappear. We will also compare B against A and C against B, resampling entire families together across all six models.
+C trailed A by one pair in both formats. The primary interaction was 0 percentage points (95% interval −10 to +10). B led A by three coordinate pairs, with an interval spanning zero. Removing choices did not reveal a clear extra benefit from intermediate supervision in this run.
 
-A larger advantage on coordinates, alongside stable answers under irrelevant edits and palette changes, would support the hypothesis that answer format matters. Removing the choices also changes the output space and loss, so this experiment alone cannot attribute a difference to the choices. Whether supervision helps on longer trajectories remains open. Every experiment here uses four moves.
+All three coordinate models solved more pairs but also changed answers more often under recoloring. C switched on 38 of 120 palette edits versus 18 with multiple choice. We still need to explain when recoverable position information influences the final answer. The comparison changes the output space and loss together and covers one seed and four moves.
+
+[Full results, controls and checkpoint instructions](coordinate/RESULTS.md)

@@ -1,0 +1,247 @@
+--- a/src/dataset.py
++++ b/src/dataset.py
+@@ -171,9 +171,12 @@
+     for i, (action, slot) in enumerate(zip(inp["actions"], SLOT_TOKENS), 1):
+         lines.append(f"Move {i}: {action} {slot}")
+     lines.append("Where does the agent finish?")
+-    for letter, (row, col) in zip(LETTERS, inp["choices"]):
+-        lines.append(f"{letter}. ({row}, {col})")
+-    lines.append("Answer with one letter.")
++    if getattr(processor, "coordinate_mode", False):
++        lines.append("Answer with two digits, row then column, without spaces.")
++    else:
++        for letter, (row, col) in zip(LETTERS, inp["choices"]):
++            lines.append(f"{letter}. ({row}, {col})")
++        lines.append("Answer with one letter.")
+     message = {
+         "role": "user",
+         "content": [{"type": "image"}, {"type": "text", "text": "\n".join(lines)}],
+@@ -206,17 +209,23 @@
+             "Expected four distinct ordered slot tokens in the rendered prompt"
+         )
+     answer_ids = []
+-    for letter in LETTERS:
++    symbols = "123456" if getattr(processor, "coordinate_mode", False) else LETTERS
++    for letter in symbols:
+         encoded = tokenizer.encode(probe + letter, add_special_tokens=False)
+         if len(encoded) != len(prefix) + 1 or encoded[:-1] != prefix:
+             raise ValueError(
+                 f"{letter!r} is not one token after this chat template's answer cue"
+             )
+         answer_ids.append(encoded[-1])
+-    if len(set(answer_ids)) != 4 or set(answer_ids).intersection(slot_ids):
++    if len(set(answer_ids)) != len(symbols) or set(answer_ids).intersection(slot_ids):
+         raise ValueError(
+             "Expected four distinct answer tokens, separate from the slots"
+         )
++    if len(symbols) == 6:
++        for i, r in enumerate(symbols):
++            for j, c in enumerate(symbols):
++                if tokenizer.encode(probe+r+c, add_special_tokens=False) != prefix+[answer_ids[i], answer_ids[j]]:
++                    raise ValueError("Expected two separate digit tokens")
+     return slot_ids, answer_ids
+ 
+ 
+--- a/src/model.py
++++ b/src/model.py
+@@ -85,8 +85,8 @@
+             raise ValueError(f"Unknown training condition: {condition}")
+         if len(slot_ids) != 4 or len(set(map(int, slot_ids))) != 4:
+             raise ValueError("Four distinct slot token IDs are required")
+-        if len(answer_ids) != 4 or len(set(map(int, answer_ids))) != 4:
+-            raise ValueError("Four distinct answer token IDs are required")
++        if len(answer_ids) not in (4, 6) or len(set(map(int, answer_ids))) != len(answer_ids):
++            raise ValueError("Distinct letter or digit token IDs are required")
+         if min(answer_ids) < 0 or max(answer_ids) >= backbone.lm_head.out_features:
+             raise ValueError(
+                 "Answer tokens must be in the pretrained output vocabulary"
+@@ -170,6 +170,18 @@
+             raise ValueError("Action slots must appear in order")
+         return positions
+ 
++    def append_row(self, inputs, row_index):
++        """Append a zero-based row as one digit after each right-padded prompt."""
++        values = dict(inputs)
++        length = inputs["attention_mask"].sum(1).long()
++        rows = torch.arange(len(length), device=length.device)
++        for name in ("input_ids", "attention_mask", "mm_token_type_ids", "token_type_ids"):
++            if name in inputs:
++                values[name] = F.pad(inputs[name], (0, 1))
++        values["input_ids"][rows, length] = self.answer_ids[row_index]
++        values["attention_mask"][rows, length] = 1
++        return values
++
+     def forward(
+         self,
+         model_inputs: dict[str, Tensor],
+@@ -190,6 +202,10 @@
+         Returns:
+             logits [batch, 4], optional slot_states, and loss/answer_loss/aux_loss
+             when answer labels are provided. Only logits are needed at test time."""
++        # The true row is only appended during teacher-forced loss computation.
++        digits = self.answer_ids.numel() == 6 and answer_index is not None
++        if digits:
++            model_inputs = self.append_row(model_inputs, answer_index // 6)
+         # 1. Replace external slot IDs with learned input embeddings
+         ids = model_inputs["input_ids"]
+         mask = model_inputs["attention_mask"].bool()
+@@ -238,6 +254,8 @@
+         token_positions = torch.arange(ids.shape[1], device=ids.device)
+         last = token_positions.expand_as(ids).masked_fill(~mask, -1).amax(dim=1)
+         final = outputs.last_hidden_state[rows, last]
++        if digits:
++            final = torch.stack((outputs.last_hidden_state[rows, last-1], final), dim=1)
+         head = self.backbone.lm_head
+         bias = None if head.bias is None else head.bias.index_select(0, self.answer_ids)
+         logits = F.linear(
+@@ -252,7 +270,11 @@
+             return result
+ 
+         # 3. Compute the selected objective: final answer plus optional auxiliary loss
+-        answer_loss = F.cross_entropy(logits, answer_index)
++        if digits:
++            labels = torch.stack((answer_index // 6, answer_index % 6), dim=1)
++            answer_loss = F.cross_entropy(logits.flatten(0,1), labels.flatten())
++        else:
++            answer_loss = F.cross_entropy(logits, answer_index)
+         aux_loss = logits.new_zeros(())
+         if self.aux_head is not None:
+             if auxiliary is None:
+--- a/src/train.py
++++ b/src/train.py
+@@ -113,6 +113,7 @@
+         )
+     kwargs = {"revision": base["revision"]} if base["revision"] else {}
+     processor = load_image_processor(path, **kwargs)
++    processor.coordinate_mode = spec.get("answer_format") == "digits"
+     slot_ids, answer_ids = prepare_processor(processor)
+     dtype = getattr(torch, spec["dtype"]) if device.type == "cuda" else torch.float32
+     raw = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+@@ -295,6 +296,8 @@
+ 
+ def answer_loss(records):
+     """Mean final-answer cross entropy, comparable across all three objectives."""
++    if "digit_ce" in records[0]:
++        return math.fsum(r["digit_ce"] for r in records) / len(records)
+     if any(row["choice_logits"] is None for row in records):
+         raise ValueError("Nonfinite answer logits during epoch scoring")
+     logits = torch.tensor([row["choice_logits"] for row in records], dtype=torch.float64)
+@@ -368,6 +371,10 @@
+         axis_labels=axis_labels,
+         runner="fixed-data-v1",
+     )
++    spec["answer_format"] = "digits"
++    spec["axis_labels"] = metadata_data.get("axis_labels", axis_labels)
++    if args.visual_target != "pooled":
++        raise ValueError("Experiment 3 uses the historical pooled target only")
+     update_size = args.batch_size * args.grad_accum
+     per_epoch = math.ceil(len(rows) / update_size)
+     planned_steps = per_epoch * args.epochs
+@@ -385,6 +392,11 @@
+         spec.update(val_sha256=dataset_fingerprint(args.data_dir, validation),
+                     val_manifest_sha256=file_hash(args.data_dir / "val.jsonl"),
+                     val_examples=len(validation))
++    from .coords import class_index
++    for row in rows + (validation or []):
++        target = row["target"]
++        if target["positions"][-1] != row["input"]["choices"][target["answer_index"]]:
++            raise ValueError("Endpoint label mismatch")
+     directory = args.output_dir
+     with own_output(directory):
+         saved = None
+@@ -521,7 +533,7 @@
+                     for k, v in collate_inputs(processor, args.data_dir, batch).items()
+                 }
+                 answers = torch.tensor(
+-                    [r["target"]["answer_index"] for r in batch], device=device
++                    [class_index(r["target"]["positions"][-1]) for r in batch], device=device
+                 )
+                 if args.condition == "B_visual" and args.visual_target == "spatial":
+                     out = model(inputs, return_slot_states=True)
+@@ -553,7 +565,8 @@
+                 (out["loss"] * weight).backward()
+                 for key in sums:
+                     sums[key] += float(out[key].detach()) * weight
+-                hits += int((out["logits"].detach().argmax(-1) == answers).sum())
++                digits = out["logits"].detach().argmax(-1)
++                hits += int((digits[:,0]*6 + digits[:,1] == answers).sum())
+             norm = torch.nn.utils.clip_grad_norm_(
+                 params.values(), 1.0, error_if_nonfinite=True
+             )
+@@ -569,7 +582,7 @@
+                 examples=len(ids),
+                 lr=optimizer.param_groups[0]["lr"],
+                 **sums,
+-                accuracy=hits / len(ids),
++                teacher_forced_accuracy=hits / len(ids),
+                 gradient_norm=float(norm),
+                 seconds=time.perf_counter() - started,
+             )
+@@ -578,7 +591,7 @@
+             full_epoch = group + 1 == per_epoch
+             if full_epoch:
+                 predictions, metrics = score_rows(
+-                    model, processor, args.data_dir, rows, args.batch_size, device
++                    model, processor, args.data_dir, rows, 8, device
+                 )
+                 pair = metrics.get("primary_original_and_relevant")
+                 row = dict(
+@@ -615,7 +628,7 @@
+                     save_best(directory, model, spec, row)
+                     best_loss = row["val_loss"]
+         predictions, metrics = score_rows(
+-            model, processor, args.data_dir, rows, args.batch_size, device
++            model, processor, args.data_dir, rows, 8, device
+         )
+         (directory / "train-predictions.jsonl").write_text(
+             "".join(json.dumps(r, allow_nan=False) + "\n" for r in predictions)
+--- a/src/evaluate.py
++++ b/src/evaluate.py
+@@ -524,7 +524,47 @@
+     return metrics
+ 
+ 
++def coordinate_scores(model, processor, root, rows, batch_size, device, compute_loss):
++    """Greedy exact-match inference never receives a label. CE uses a separate pass."""
++    import torch
++    from .coords import class_index
++    from .dataset import collate_inputs
++    records = []
++    model.eval()
++    with torch.inference_mode():
++        for start in range(0, len(rows), batch_size):
++            batch = rows[start:start+batch_size]
++            inputs = {k:v.to(device) for k,v in collate_inputs(processor,root,batch).items()}
++            row_logits = model(inputs)["logits"]
++            first = row_logits.argmax(-1)
++            col_logits = model(model.append_row(inputs, first))["logits"]
++            if not (row_logits.isfinite().all() and col_logits.isfinite().all()):
++                raise ValueError("Nonfinite digit logits")
++            pred = (first*6 + col_logits.argmax(-1)).tolist()
++            gold = [class_index(r["target"]["positions"][-1]) for r in batch]
++            if compute_loss:
++                labels = torch.tensor(gold, device=device)
++                teacher = model(model.append_row(inputs, labels//6))["logits"]
++                ce = torch.nn.functional.cross_entropy
++                losses = (ce(row_logits, labels//6, reduction="none") +
++                          ce(teacher, labels%6, reduction="none")) / 2
++                if not losses.isfinite().all():
++                    raise ValueError("Nonfinite coordinate loss")
++            for i,r in enumerate(batch):
++                record = dict(family_id=r["family_id"], variant=r["variant"],
++                              prediction_index=pred[i], answer_index=gold[i],
++                              prediction_cell=CELLS[pred[i]], correct=pred[i]==gold[i])
++                if compute_loss:
++                    record["digit_ce"] = losses[i].item()
++                records.append(record)
++    metrics = summarize_predictions(records)
++    metrics["prediction_counts"] = dict(Counter(str(r["prediction_cell"]) for r in records))
++    return records, metrics
++
++
+ def score_rows(model, processor, root, rows, batch_size, device):
++    if getattr(processor, "coordinate_mode", False):
++        return coordinate_scores(model,processor,root,rows,batch_size,device,True)
+     """Return per-example predictions and summary metrics without updating weights."""
+     import torch
+ 
