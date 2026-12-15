@@ -1,0 +1,69 @@
+{
+  "per_step": [
+    {
+      "correct": 37,
+      "total": 200,
+      "accuracy": 0.185
+    },
+    {
+      "correct": 35,
+      "total": 200,
+      "accuracy": 0.175
+    },
+    {
+      "correct": 28,
+      "total": 200,
+      "accuracy": 0.14
+    },
+    {
+      "correct": 28,
+      "total": 200,
+      "accuracy": 0.14
+    }
+  ],
+  "all_positions": {
+    "correct": 128,
+    "total": 800,
+    "accuracy": 0.16
+  },
+  "all_four": {
+    "correct": 4,
+    "total": 200,
+    "accuracy": 0.02
+  },
+  "final_answer": {
+    "correct": 109,
+    "total": 200,
+    "accuracy": 0.545
+  },
+  "fourth_step_vs_answer": {
+    "both_correct": 20,
+    "head_only": 8,
+    "answer_only": 89,
+    "neither": 83
+  },
+  "all_four_vs_answer": {
+    "both_correct": 3,
+    "head_only": 1,
+    "answer_only": 106,
+    "neither": 90
+  },
+  "same_endpoint_count": 27,
+  "by_move": {
+    "move": {
+      "correct": 72,
+      "total": 531,
+      "accuracy": 0.13559322033898305
+    },
+    "wall": {
+      "correct": 22,
+      "total": 150,
+      "accuracy": 0.14666666666666667
+    },
+    "boundary": {
+      "correct": 34,
+      "total": 119,
+      "accuracy": 0.2857142857142857
+    }
+  }
+}

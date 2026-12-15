@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "epoch": 5,
+  "aux_weight": 0.5,
+  "seed": 4776,
+  "samples": 200,
+  "layer": 14,
+  "validation_sha256": "dff8320db646fb8070bf0e887e46abfdc1f311ae49ef7669923db4aac0f0265c",
+  "baseline_accuracy": 0.53,
+  "slot_shuffle": {
+    "accuracy": 0.545,
+    "accuracy_drop_pp": -1.5,
+    "answers_changed": 10,
+    "correct_to_wrong": 1,
+    "wrong_to_correct": 4
+  },
+  "control_shuffle": {
+    "accuracy": 0.44,
+    "accuracy_drop_pp": 9.0,
+    "answers_changed": 46,
+    "correct_to_wrong": 23,
+    "wrong_to_correct": 5
+  }
+}
