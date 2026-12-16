@@ -10,7 +10,13 @@ This is a controlled adaptation of visual-state supervision motivated by WM-VLM,
 
 ## Current status
 
-Historical A/B/C runs and their negative results are preserved in [experiments/abc/](experiments/abc/grid-training-results/README.md). The current core uses original maps only. First diagnose A, then compare A/B/C on the same original examples. Critical-wall, irrelevant-wall, and appearance variants are deferred extensions. Passing CPU tests does not establish full-model GPU accuracy.
+The [A/B/C comparison](experiments/core/train-v2-results.md) is complete. On 200 original multiple-choice test maps, A scored 79.5%, B 75.5% and C 77.0%. The [diagnostics](experiments/diagnostics/diagnostics.md) examine intermediate positions, wall edits and palette sensitivity.
+
+[Experiment 3](experiments/core/coordinate/RESULTS.md) compared multiple choice with direct coordinates on the same 120 fresh map families. All three coordinate models solved more pairs. The results do not establish a reliable extra benefit from intermediate supervision. See the [research summary](experiments/research-progress.md) and [experiment index](experiments/README.md).
+
+[Position supervision and slot interventions](experiments/ablations/README.md) compare 3B and 7B coordinate models on 200 validation maps. Increasing the 3B auxiliary weight improved position accuracy from 26.88% to 51.75%. Final accuracy moved from 54% to 49.5%.
+
+The root training code implements multiple choice. The coordinate experiment uses the patched source in the [Experiment 3 release](https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought/releases/tag/noema-exp3).
 
 Training and scoring default to **`--variants original`**. Saved extension records are retained but not selected. B's intermediate-frame targets are states along an original route, not appearance/wall augmentation variants.
 
@@ -34,7 +40,7 @@ data/            Fixed input images and labels
 outputs/         Checkpoints, caches, logs, and predictions; Git-ignored
 tests/           Data, model, resume, diagnostics, and coordinate-label tests
 docs/            Proposal, experiment plan, data schema, and report outline
-experiments/     Historical reports, metrics, and release checksums
+experiments/     Core results, diagnostics, historical reports and release checksums
 requirements.txt One dependency specification
 ```
 
@@ -170,20 +176,18 @@ These are 30 starting-position, 30 wall-identification, and 120 one-step questio
 
 Historical checkpoints remain readable, but their metrics belong to the old
 data and cannot be compared directly to this new export. See the archived
-[experiment results](experiments/abc/grid-training-results/README.md) for release
+[experiment results](experiments/historical/grid-training-results/README.md) for release
 locations and reproduction details.
 
-## Deferred extensions (do not run during the original-only core)
+## Wall and appearance diagnostics
 
-The generation and scoring helpers retain critical-wall, irrelevant-wall, and appearance support for future work and old-result inspection. Explicit `--variants original,relevant` or `--variants all` re-enables these views; merely selecting A/B/C never enables them. All three objectives default to originals. A sample limit is applied after variant filtering, and the selected variants and actual count are saved in `run.json`.
-
-If extensions are revisited, generate them as a separate fixed dataset with `python -m src.data_tool.generate paired --project . --output data/extension-v1 --n-train 8 --n-hold 64`. This is optional, not the next step. Prior data files and historical results are not deleted or relabeled. The [experiment plan](docs/experiment_plan.md) and [revised proposal](docs/proposal/reasonspace_proposal.pdf) describe the new core and why A-only debugging is insufficient for the final course comparison.
+Training used original maps. The [wall-pair evaluation](experiments/diagnostics/wall_pairs/README.md) and [checkpoint comparison](experiments/diagnostics/wall_2b/README.md) examined held-out variants. The [coordinate protocol](experiments/core/coordinate/README.md) describes a separate set of fresh families. For manifests containing variants, use `--variants all` to include every view. See the [data guide](docs/data_pilot.md) for the optional paired training generator.
 
 ## Course materials
 
 - [Proposal PDF](docs/proposal/reasonspace_proposal.pdf) and [editable source](docs/proposal/README.md)
 - [Experiment design](docs/experiment_plan.md)
 - [Final-report outline](docs/final/outline.md)
-- [Historical results](experiments/abc/grid-training-results/README.md)
+- [Historical results](experiments/historical/grid-training-results/README.md)
 
 The final report is separate from the proposal: 4–6 main pages plus references, reproducible code, actual contributions, and limitations. The supplied handout gives December 14, 2:00 pm as the deadline. Team: Charles Gao, Tuo Zhang, and Jiahao Zhang.

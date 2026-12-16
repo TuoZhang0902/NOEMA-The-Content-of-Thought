@@ -1,0 +1,85 @@
+{
+  "samples": 200,
+  "steps_1_to_4": {
+    "groups": {
+      "improved": {
+        "total": 129,
+        "wrong_to_correct": 4,
+        "correct_to_wrong": 13,
+        "both_correct": 63,
+        "both_wrong": 49,
+        "net_gain": -9,
+        "C_accuracy": 0.5891,
+        "C2_accuracy": 0.5194
+      },
+      "unchanged": {
+        "total": 49,
+        "wrong_to_correct": 3,
+        "correct_to_wrong": 6,
+        "both_correct": 19,
+        "both_wrong": 21,
+        "net_gain": -3,
+        "C_accuracy": 0.5102,
+        "C2_accuracy": 0.449
+      },
+      "worsened": {
+        "total": 22,
+        "wrong_to_correct": 4,
+        "correct_to_wrong": 1,
+        "both_correct": 6,
+        "both_wrong": 11,
+        "net_gain": 3,
+        "C_accuracy": 0.3182,
+        "C2_accuracy": 0.4545
+      }
+    },
+    "final_transitions": {
+      "both_correct": 88,
+      "both_wrong": 81,
+      "wrong_to_correct": 11,
+      "correct_to_wrong": 20
+    },
+    "mcnemar_exact_p": 0.149613
+  },
+  "steps_1_to_3": {
+    "groups": {
+      "improved": {
+        "total": 127,
+        "wrong_to_correct": 4,
+        "correct_to_wrong": 13,
+        "both_correct": 61,
+        "both_wrong": 49,
+        "net_gain": -9,
+        "C_accuracy": 0.5827,
+        "C2_accuracy": 0.5118
+      },
+      "unchanged": {
+        "total": 57,
+        "wrong_to_correct": 5,
+        "correct_to_wrong": 6,
+        "both_correct": 23,
+        "both_wrong": 23,
+        "net_gain": -1,
+        "C_accuracy": 0.5088,
+        "C2_accuracy": 0.4912
+      },
+      "worsened": {
+        "total": 16,
+        "wrong_to_correct": 2,
+        "correct_to_wrong": 1,
+        "both_correct": 4,
+        "both_wrong": 9,
+        "net_gain": 1,
+        "C_accuracy": 0.3125,
+        "C2_accuracy": 0.375
+      }
+    },
+    "final_transitions": {
+      "both_correct": 88,
+      "both_wrong": 81,
+      "wrong_to_correct": 11,
+      "correct_to_wrong": 20
+    },
+    "mcnemar_exact_p": 0.149613
+  }
+}

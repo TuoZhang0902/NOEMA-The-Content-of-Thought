@@ -49,7 +49,7 @@ python -m src.data_tool.generate paired --project . --output data/paired-v1 \
   --n-train 8 --n-hold 64 --seed 120789 --axis-labels
 ```
 
-This excludes layouts recorded in `data/train-v1/split_layouts.json`; obtain that historical manifest from the archived release first (see experiments/abc/grid-training-results/README.md). Additional past layouts can be supplied with `--exclude-metadata`. The generator saves `train.jsonl`, `hold.jsonl`, PNGs, and checksums under exactly `data/paired-v1/`. It does not load a model or start training. Reopening that directory requires the same generation settings; existing data is not silently replaced.
+This excludes layouts recorded in `data/train-v1/split_layouts.json`; obtain that historical manifest from the archived release first (see experiments/historical/grid-training-results/README.md). Additional past layouts can be supplied with `--exclude-metadata`. The generator saves `train.jsonl`, `hold.jsonl`, PNGs, and checksums under exactly `data/paired-v1/`. It does not load a model or start training. Reopening that directory requires the same generation settings; existing data is not silently replaced.
 
 This export stores original/relevant pairs and four held-out variants for optional extensions. The current trainer and scorer default to original rows only; the additional rows are not used unless explicitly enabled. Each flat record stores `family_id`, `variant`, `image`, `actions`, `choices`, `answer_index`, `positions`, `frames`, `start`, and `walls`. The loader passes only image/actions/choices into the prompt. Training condition A ignores the auxiliary targets, B learns visual features, and C learns position classes.
 

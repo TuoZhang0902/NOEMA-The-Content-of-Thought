@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "base": {
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "identity": "cc594898137f460bfe9f0759e9844b3ce807cfb5"
+    },
+    "condition": "C_position",
+    "dtype": "bfloat16",
+    "seed": 4776,
+    "rank": 8,
+    "alpha": 16,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "aux_weight": 0.5,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "grad_accum": 4,
+    "n_examples": 2000,
+    "variants": [
+      "original"
+    ],
+    "manifest_sha256": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8",
+    "dataset_sha256": "e5fd131b79d6ff17dbaa4f3f442acba421c9a3bfbd58347dab0e24351e141c69",
+    "visual_target": "pooled",
+    "spatial_width": 32,
+    "axis_labels": true,
+    "runner": "fixed-data-v1",
+    "answer_format": "digits",
+    "lr_schedule": "cosine",
+    "planned_steps": 2500,
+    "warmup_steps": 250,
+    "min_lr": 1e-05,
+    "val_sha256": "dff8320db646fb8070bf0e887e46abfdc1f311ae49ef7669923db4aac0f0265c",
+    "val_manifest_sha256": "b6fcc8a6775e4c066fdcee187c9c899be461d01ad4ce31c35829fc132dbb4623",
+    "val_examples": 200
+  },
+  "trainable_parameters": 2666532,
+  "aux_head_parameters": 129060,
+  "versions": {
+    "torch": "2.6.0+cu124",
+    "transformers": "5.6.0",
+    "peft": "0.19.1",
+    "pillow": "12.3.0"
+  },
+  "middle_block_one_based": 14,
+  "requested_updates": 2500,
+  "epochs": 5,
+  "data_dir": "data/train-v2",
+  "manifest": "train.jsonl"
+}
