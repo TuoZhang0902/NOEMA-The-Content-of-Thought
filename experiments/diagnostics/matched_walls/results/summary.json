@@ -1,0 +1,653 @@
+{
+  "manifest_sha256": "1120f1a40bc9f878898fb2b3f47afac29f15b6951623b1a820f4d3f06e5b9655",
+  "families": 800,
+  "definitions": "Counts use each group's family denominator. Position compares the head at the assigned contact step on both maps. Move scores use absolute time. Steps 1 to 3 exclude endpoint supervision at step 4.",
+  "models": {
+    "C1": {
+      "source": {
+        "predictions_sha256": "acf1516987f1943298903fae6ad144751bf50e1fa2c7eb45c1db49c7d454bf35",
+        "checkpoint_sha256": "dd32b645d626c7c7d2020094657a8a7e9476daeb55428f74d6fbeabbab563616",
+        "condition": "C_position",
+        "epoch": 5,
+        "aux_weight": 0.1,
+        "images_sha256": "589fe0eaab3303c4c7afa4d7e863e041cac5c73b6361e696b1801c40d7a7be62",
+        "batch_size": 8,
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "seed": 4776
+      },
+      "counts": {
+        "all": {
+          "families": 800,
+          "final_control": 478,
+          "final_blocked": 270,
+          "both_final_correct": 123,
+          "blocked_answer_at_no_wall_endpoint": 310,
+          "same_answer": 475,
+          "position_control": 63,
+          "move_1_control": 140,
+          "move_2_control": 108,
+          "move_3_control": 64,
+          "move_4_control": 53,
+          "position_blocked": 140,
+          "move_1_blocked": 161,
+          "move_2_blocked": 111,
+          "move_3_blocked": 101,
+          "move_4_blocked": 69
+        },
+        "steps_1_to_3": {
+          "families": 600,
+          "final_control": 367,
+          "final_blocked": 211,
+          "both_final_correct": 108,
+          "blocked_answer_at_no_wall_endpoint": 239,
+          "same_answer": 347,
+          "position_control": 57,
+          "move_1_control": 100,
+          "move_2_control": 65,
+          "move_3_control": 46,
+          "move_4_control": 47,
+          "position_blocked": 131,
+          "move_1_blocked": 129,
+          "move_2_blocked": 67,
+          "move_3_blocked": 90,
+          "move_4_blocked": 60
+        },
+        "step_1": {
+          "families": 200,
+          "final_control": 135,
+          "final_blocked": 83,
+          "both_final_correct": 56,
+          "blocked_answer_at_no_wall_endpoint": 82,
+          "same_answer": 98,
+          "position_control": 36,
+          "move_1_control": 36,
+          "move_2_control": 36,
+          "move_3_control": 21,
+          "move_4_control": 15,
+          "position_blocked": 90,
+          "move_1_blocked": 90,
+          "move_2_blocked": 33,
+          "move_3_blocked": 20,
+          "move_4_blocked": 20
+        },
+        "step_2": {
+          "families": 200,
+          "final_control": 114,
+          "final_blocked": 68,
+          "both_final_correct": 23,
+          "blocked_answer_at_no_wall_endpoint": 77,
+          "same_answer": 133,
+          "position_control": 5,
+          "move_1_control": 32,
+          "move_2_control": 5,
+          "move_3_control": 9,
+          "move_4_control": 21,
+          "position_blocked": 11,
+          "move_1_blocked": 17,
+          "move_2_blocked": 11,
+          "move_3_blocked": 40,
+          "move_4_blocked": 20
+        },
+        "step_3": {
+          "families": 200,
+          "final_control": 118,
+          "final_blocked": 60,
+          "both_final_correct": 29,
+          "blocked_answer_at_no_wall_endpoint": 80,
+          "same_answer": 116,
+          "position_control": 16,
+          "move_1_control": 32,
+          "move_2_control": 24,
+          "move_3_control": 16,
+          "move_4_control": 11,
+          "position_blocked": 30,
+          "move_1_blocked": 22,
+          "move_2_blocked": 23,
+          "move_3_blocked": 30,
+          "move_4_blocked": 20
+        },
+        "step_4": {
+          "families": 200,
+          "final_control": 111,
+          "final_blocked": 59,
+          "both_final_correct": 15,
+          "blocked_answer_at_no_wall_endpoint": 71,
+          "same_answer": 128,
+          "position_control": 6,
+          "move_1_control": 40,
+          "move_2_control": 43,
+          "move_3_control": 18,
+          "move_4_control": 6,
+          "position_blocked": 9,
+          "move_1_blocked": 32,
+          "move_2_blocked": 44,
+          "move_3_blocked": 11,
+          "move_4_blocked": 9
+        }
+      }
+    },
+    "C2": {
+      "source": {
+        "predictions_sha256": "534b5915f8f90375002a0436c2f34997a2ba6e598a35f836031c3f7d0d8f0ffa",
+        "checkpoint_sha256": "ed81cc2ad41bac46f34123eeafe43a669e82ee172a82cb236c11d17370efd757",
+        "condition": "C_position",
+        "epoch": 5,
+        "aux_weight": 0.5,
+        "images_sha256": "589fe0eaab3303c4c7afa4d7e863e041cac5c73b6361e696b1801c40d7a7be62",
+        "batch_size": 8,
+        "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+        "seed": 4776
+      },
+      "counts": {
+        "all": {
+          "families": 800,
+          "final_control": 466,
+          "final_blocked": 263,
+          "both_final_correct": 115,
+          "blocked_answer_at_no_wall_endpoint": 337,
+          "same_answer": 517,
+          "position_control": 311,
+          "move_1_control": 534,
+          "move_2_control": 409,
+          "move_3_control": 274,
+          "move_4_control": 180,
+          "position_blocked": 239,
+          "move_1_blocked": 489,
+          "move_2_blocked": 347,
+          "move_3_blocked": 231,
+          "move_4_blocked": 165
+        },
+        "steps_1_to_3": {
+          "families": 600,
+          "final_control": 355,
+          "final_blocked": 205,
+          "both_final_correct": 98,
+          "blocked_answer_at_no_wall_endpoint": 254,
+          "same_answer": 372,
+          "position_control": 274,
+          "move_1_control": 400,
+          "move_2_control": 291,
+          "move_3_control": 200,
+          "move_4_control": 143,
+          "position_blocked": 208,
+          "move_1_blocked": 349,
+          "move_2_blocked": 238,
+          "move_3_blocked": 166,
+          "move_4_blocked": 134
+        },
+        "step_1": {
+          "families": 200,
+          "final_control": 133,
+          "final_blocked": 78,
+          "both_final_correct": 52,
+          "blocked_answer_at_no_wall_endpoint": 88,
+          "same_answer": 112,
+          "position_control": 126,
+          "move_1_control": 126,
+          "move_2_control": 114,
+          "move_3_control": 80,
+          "move_4_control": 45,
+          "position_blocked": 91,
+          "move_1_blocked": 91,
+          "move_2_blocked": 86,
+          "move_3_blocked": 54,
+          "move_4_blocked": 38
+        },
+        "step_2": {
+          "families": 200,
+          "final_control": 110,
+          "final_blocked": 64,
+          "both_final_correct": 16,
+          "blocked_answer_at_no_wall_endpoint": 88,
+          "same_answer": 142,
+          "position_control": 83,
+          "move_1_control": 139,
+          "move_2_control": 83,
+          "move_3_control": 55,
+          "move_4_control": 57,
+          "position_blocked": 68,
+          "move_1_blocked": 118,
+          "move_2_blocked": 68,
+          "move_3_blocked": 63,
+          "move_4_blocked": 47
+        },
+        "step_3": {
+          "families": 200,
+          "final_control": 112,
+          "final_blocked": 63,
+          "both_final_correct": 30,
+          "blocked_answer_at_no_wall_endpoint": 78,
+          "same_answer": 118,
+          "position_control": 65,
+          "move_1_control": 135,
+          "move_2_control": 94,
+          "move_3_control": 65,
+          "move_4_control": 41,
+          "position_blocked": 49,
+          "move_1_blocked": 140,
+          "move_2_blocked": 84,
+          "move_3_blocked": 49,
+          "move_4_blocked": 49
+        },
+        "step_4": {
+          "families": 200,
+          "final_control": 111,
+          "final_blocked": 58,
+          "both_final_correct": 17,
+          "blocked_answer_at_no_wall_endpoint": 83,
+          "same_answer": 145,
+          "position_control": 37,
+          "move_1_control": 134,
+          "move_2_control": 118,
+          "move_3_control": 74,
+          "move_4_control": 37,
+          "position_blocked": 31,
+          "move_1_blocked": 140,
+          "move_2_blocked": 109,
+          "move_3_blocked": 65,
+          "move_4_blocked": 31
+        }
+      }
+    }
+  },
+  "comparison": {
+    "change": "C2 minus C1 in percentage points",
+    "other_recorded_differences": [],
+    "did": "Change on blocked maps minus change on controls. Primary position_did uses steps_1_to_3 when both runs have position heads. Step 4 is separate.",
+    "uncertainty": "Paired percentile bootstrap of families stratified by collision step. Conditions on the checkpoints, excluding training-seed variation.",
+    "seed": 47761216,
+    "draws": 10000,
+    "results": {
+      "step_1": {
+        "final_control": {
+          "pp": -1.0,
+          "ci95_pp": [
+            -7.0,
+            5.0
+          ]
+        },
+        "final_blocked": {
+          "pp": -2.5,
+          "ci95_pp": [
+            -8.5,
+            3.5
+          ]
+        },
+        "both_final_correct": {
+          "pp": -2.0,
+          "ci95_pp": [
+            -8.5,
+            4.5
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": 3.0,
+          "ci95_pp": [
+            -3.0,
+            9.5
+          ]
+        },
+        "same_answer": {
+          "pp": 7.0,
+          "ci95_pp": [
+            -0.5,
+            14.5
+          ]
+        },
+        "position_control": {
+          "pp": 45.0,
+          "ci95_pp": [
+            38.0,
+            52.0
+          ]
+        },
+        "position_blocked": {
+          "pp": 0.5,
+          "ci95_pp": [
+            -9.0,
+            10.0
+          ]
+        },
+        "position_did": {
+          "pp": -44.5,
+          "ci95_pp": [
+            -58.0,
+            -31.5
+          ]
+        },
+        "final_did": {
+          "pp": -1.5,
+          "ci95_pp": [
+            -9.5,
+            6.5
+          ]
+        }
+      },
+      "step_2": {
+        "final_control": {
+          "pp": -2.0,
+          "ci95_pp": [
+            -8.0,
+            4.0
+          ]
+        },
+        "final_blocked": {
+          "pp": -2.0,
+          "ci95_pp": [
+            -7.5,
+            3.5
+          ]
+        },
+        "both_final_correct": {
+          "pp": -3.5,
+          "ci95_pp": [
+            -8.5,
+            1.5
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": 5.5,
+          "ci95_pp": [
+            -0.5,
+            11.5
+          ]
+        },
+        "same_answer": {
+          "pp": 4.5,
+          "ci95_pp": [
+            -3.0,
+            12.0
+          ]
+        },
+        "position_control": {
+          "pp": 39.0,
+          "ci95_pp": [
+            32.0,
+            46.0
+          ]
+        },
+        "position_blocked": {
+          "pp": 28.5,
+          "ci95_pp": [
+            21.5,
+            36.0
+          ]
+        },
+        "position_did": {
+          "pp": -10.5,
+          "ci95_pp": [
+            -22.0,
+            1.0
+          ]
+        },
+        "final_did": {
+          "pp": 0.0,
+          "ci95_pp": [
+            -8.5,
+            8.5
+          ]
+        }
+      },
+      "step_3": {
+        "final_control": {
+          "pp": -3.0,
+          "ci95_pp": [
+            -9.5,
+            3.0
+          ]
+        },
+        "final_blocked": {
+          "pp": 1.5,
+          "ci95_pp": [
+            -4.0,
+            7.0
+          ]
+        },
+        "both_final_correct": {
+          "pp": 0.5,
+          "ci95_pp": [
+            -3.5,
+            4.5
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": -1.0,
+          "ci95_pp": [
+            -7.0,
+            5.0
+          ]
+        },
+        "same_answer": {
+          "pp": 1.0,
+          "ci95_pp": [
+            -6.5,
+            8.5
+          ]
+        },
+        "position_control": {
+          "pp": 24.5,
+          "ci95_pp": [
+            18.5,
+            31.0
+          ]
+        },
+        "position_blocked": {
+          "pp": 9.5,
+          "ci95_pp": [
+            2.5,
+            16.5
+          ]
+        },
+        "position_did": {
+          "pp": -15.0,
+          "ci95_pp": [
+            -25.5,
+            -4.5
+          ]
+        },
+        "final_did": {
+          "pp": 4.5,
+          "ci95_pp": [
+            -4.0125,
+            13.0
+          ]
+        }
+      },
+      "step_4": {
+        "final_control": {
+          "pp": 0.0,
+          "ci95_pp": [
+            -6.0,
+            6.0
+          ]
+        },
+        "final_blocked": {
+          "pp": -0.5,
+          "ci95_pp": [
+            -6.0,
+            5.0
+          ]
+        },
+        "both_final_correct": {
+          "pp": 1.0,
+          "ci95_pp": [
+            -3.0,
+            5.0
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": 6.0,
+          "ci95_pp": [
+            0.0,
+            12.0
+          ]
+        },
+        "same_answer": {
+          "pp": 8.5,
+          "ci95_pp": [
+            1.5,
+            15.5
+          ]
+        },
+        "position_control": {
+          "pp": 15.5,
+          "ci95_pp": [
+            10.5,
+            21.0
+          ]
+        },
+        "position_blocked": {
+          "pp": 11.0,
+          "ci95_pp": [
+            5.5,
+            16.5
+          ]
+        },
+        "position_did": {
+          "pp": -4.5,
+          "ci95_pp": [
+            -12.5,
+            3.5
+          ]
+        },
+        "final_did": {
+          "pp": -0.5,
+          "ci95_pp": [
+            -9.5,
+            8.5
+          ]
+        }
+      },
+      "steps_1_to_3": {
+        "final_control": {
+          "pp": -2.0,
+          "ci95_pp": [
+            -5.5,
+            1.6667
+          ]
+        },
+        "final_blocked": {
+          "pp": -1.0,
+          "ci95_pp": [
+            -4.1667,
+            2.1667
+          ]
+        },
+        "both_final_correct": {
+          "pp": -1.6667,
+          "ci95_pp": [
+            -4.6667,
+            1.3333
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": 2.5,
+          "ci95_pp": [
+            -1.0,
+            6.0
+          ]
+        },
+        "same_answer": {
+          "pp": 4.1667,
+          "ci95_pp": [
+            -0.1667,
+            8.3375
+          ]
+        },
+        "position_control": {
+          "pp": 36.1667,
+          "ci95_pp": [
+            32.3333,
+            40.1667
+          ]
+        },
+        "position_blocked": {
+          "pp": 12.8333,
+          "ci95_pp": [
+            8.3333,
+            17.5
+          ]
+        },
+        "position_did": {
+          "pp": -23.3333,
+          "ci95_pp": [
+            -30.1667,
+            -16.5
+          ]
+        },
+        "final_did": {
+          "pp": 1.0,
+          "ci95_pp": [
+            -4.0,
+            5.8333
+          ]
+        }
+      },
+      "all": {
+        "final_control": {
+          "pp": -1.5,
+          "ci95_pp": [
+            -4.625,
+            1.625
+          ]
+        },
+        "final_blocked": {
+          "pp": -0.875,
+          "ci95_pp": [
+            -3.625,
+            2.0
+          ]
+        },
+        "both_final_correct": {
+          "pp": -1.0,
+          "ci95_pp": [
+            -3.5,
+            1.5
+          ]
+        },
+        "blocked_answer_at_no_wall_endpoint": {
+          "pp": 3.375,
+          "ci95_pp": [
+            0.375,
+            6.375
+          ]
+        },
+        "same_answer": {
+          "pp": 5.25,
+          "ci95_pp": [
+            1.5,
+            8.875
+          ]
+        },
+        "position_control": {
+          "pp": 31.0,
+          "ci95_pp": [
+            27.75,
+            34.25
+          ]
+        },
+        "position_blocked": {
+          "pp": 12.375,
+          "ci95_pp": [
+            8.625,
+            16.125
+          ]
+        },
+        "position_did": {
+          "pp": -18.625,
+          "ci95_pp": [
+            -24.125,
+            -13.125
+          ]
+        },
+        "final_did": {
+          "pp": 0.625,
+          "ci95_pp": [
+            -3.75,
+            5.0
+          ]
+        }
+      }
+    }
+  }
+}

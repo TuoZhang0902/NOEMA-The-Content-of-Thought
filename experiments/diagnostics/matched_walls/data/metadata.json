@@ -1,0 +1,13 @@
+{
+  "seed": 47761216,
+  "pairs": 800,
+  "pairs_per_step": 200,
+  "pairs_per_step_direction": 50,
+  "layouts": 1600,
+  "excluded_layouts": 3480,
+  "axis_labels": true,
+  "cell_size": 56,
+  "excluded_sha256": "7ef5af9b54107cbea12a4c95a1b8b60d175b64e9f20ab1ac0bca8f4864410769",
+  "manifest_sha256": "1120f1a40bc9f878898fb2b3f47afac29f15b6951623b1a820f4d3f06e5b9655",
+  "rgb_sha256": "c316d810eca5f8f8107940d977e5fee626c101eb6dfa56b50d4b3626802af843"
+}

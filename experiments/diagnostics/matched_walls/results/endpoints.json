@@ -1,0 +1,11 @@
+{
+  "C1_correct": 748,
+  "C2_correct": 729,
+  "views": 1600,
+  "C2_minus_C1_pp": -1.1875,
+  "ci95_pp": [
+    -3.1875,
+    0.875
+  ],
+  "method": "Secondary pooled final accuracy. Paired stratified bootstrap, 10000 draws, seed 47761216."
+}

@@ -16,6 +16,8 @@ The [A/B/C comparison](experiments/core/train-v2-results.md) is complete. On 200
 
 [Position supervision and slot interventions](experiments/ablations/README.md) compare 3B and 7B coordinate models on 200 validation maps. Increasing the 3B auxiliary weight improved position accuracy from 26.88% to 51.75%. Final accuracy moved from 54% to 49.5%.
 
+[What happens when a wall blocks a move?](experiments/diagnostics/matched_walls/README.md) On 600 new map pairs, stronger position supervision improved tracking by 36.2 percentage points on free moves and 12.8 points on blocked moves. Final answers showed no clear improvement.
+
 The root training code implements multiple choice. The coordinate experiment uses the patched source in the [Experiment 3 release](https://github.com/TuoZhang0902/NOEMA-The-Content-of-Thought/releases/tag/noema-exp3).
 
 Training and scoring default to **`--variants original`**. Saved extension records are retained but not selected. B's intermediate-frame targets are states along an original route, not appearance/wall augmentation variants.

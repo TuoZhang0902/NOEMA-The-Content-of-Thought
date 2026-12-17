@@ -5,7 +5,7 @@ Start with the [research summary](research-progress.md) for the question, result
 | Directory | Contents | Where to start |
 | --- | --- | --- |
 | core | A/B/C training histories, selected-checkpoint scores and the coordinate experiment | [Multiple-choice results](core/train-v2-results.md) · [Coordinate results](core/coordinate/RESULTS.md) |
-| diagnostics | Position probes, wall edits and checkpoint comparisons | [Diagnostic index](diagnostics/diagnostics.md) |
+| diagnostics | Position probes, wall edits and checkpoint comparisons | [Diagnostic index](diagnostics/diagnostics.md) · [Matched wall experiment](diagnostics/matched_walls/README.md) |
 | ablations | Coordinate checkpoints, supervision weights, model size and slot interventions | [Results and reproduction](ablations/README.md) |
 | historical | Earlier grid experiments and release checksums | [Archived report](historical/grid-training-report.md) · [Release notes](historical/grid-training-results/README.md) |
 

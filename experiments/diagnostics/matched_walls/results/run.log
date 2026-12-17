@@ -1,0 +1,48 @@
+data/pairs.jsonl: OK
+{"checkpoint_sha256": "dd32b645d626c7c7d2020094657a8a7e9476daeb55428f74d6fbeabbab563616", "manifest_sha256": "1120f1a40bc9f878898fb2b3f47afac29f15b6951623b1a820f4d3f06e5b9655", "images_sha256": "589fe0eaab3303c4c7afa4d7e863e041cac5c73b6361e696b1801c40d7a7be62", "n": 1600, "epoch": 5, "condition": "C_position", "aux_weight": 0.1, "spec": {"base": {"model": "Qwen/Qwen2.5-VL-3B-Instruct", "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3", "identity": "66285546d2b821cf421d4f5eb2576359d3770cd3"}, "condition": "C_position", "dtype": "bfloat16", "seed": 4776, "rank": 8, "alpha": 16, "lora_targets": ["q_proj", "v_proj"], "aux_weight": 0.1, "gradient_checkpointing": true, "learning_rate": 0.0001, "weight_decay": 0.01, "batch_size": 1, "grad_accum": 4, "n_examples": 2000, "variants": ["original"], "manifest_sha256": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8", "dataset_sha256": "e5fd131b79d6ff17dbaa4f3f442acba421c9a3bfbd58347dab0e24351e141c69", "visual_target": "pooled", "spatial_width": 32, "axis_labels": true, "runner": "fixed-data-v1", "answer_format": "digits", "lr_schedule": "cosine", "planned_steps": 2500, "warmup_steps": 250, "min_lr": 1e-05, "val_sha256": "dff8320db646fb8070bf0e887e46abfdc1f311ae49ef7669923db4aac0f0265c", "val_manifest_sha256": "b6fcc8a6775e4c066fdcee187c9c899be461d01ad4ce31c35829fc132dbb4623", "val_examples": 200}, "device": "cuda", "batch_size": 8, "torch": "2.6.0+cu124"}
+8/1600 views, 2.9s
+88/1600 views, 10.7s
+168/1600 views, 18.5s
+248/1600 views, 26.3s
+328/1600 views, 34.1s
+408/1600 views, 41.9s
+488/1600 views, 49.7s
+568/1600 views, 57.5s
+648/1600 views, 65.3s
+728/1600 views, 73.2s
+808/1600 views, 81.0s
+888/1600 views, 88.9s
+968/1600 views, 96.7s
+1048/1600 views, 104.6s
+1128/1600 views, 112.5s
+1208/1600 views, 120.4s
+1288/1600 views, 128.3s
+1368/1600 views, 136.3s
+1448/1600 views, 144.3s
+1528/1600 views, 152.3s
+1600/1600 views, 159.4s
+Complete: 748/1600 final answers correct
+{"checkpoint_sha256": "ed81cc2ad41bac46f34123eeafe43a669e82ee172a82cb236c11d17370efd757", "manifest_sha256": "1120f1a40bc9f878898fb2b3f47afac29f15b6951623b1a820f4d3f06e5b9655", "images_sha256": "589fe0eaab3303c4c7afa4d7e863e041cac5c73b6361e696b1801c40d7a7be62", "n": 1600, "epoch": 5, "condition": "C_position", "aux_weight": 0.5, "spec": {"base": {"model": "Qwen/Qwen2.5-VL-3B-Instruct", "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3", "identity": "66285546d2b821cf421d4f5eb2576359d3770cd3"}, "condition": "C_position", "dtype": "bfloat16", "seed": 4776, "rank": 8, "alpha": 16, "lora_targets": ["q_proj", "v_proj"], "aux_weight": 0.5, "gradient_checkpointing": true, "learning_rate": 0.0001, "weight_decay": 0.01, "batch_size": 1, "grad_accum": 4, "n_examples": 2000, "variants": ["original"], "manifest_sha256": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8", "dataset_sha256": "e5fd131b79d6ff17dbaa4f3f442acba421c9a3bfbd58347dab0e24351e141c69", "visual_target": "pooled", "spatial_width": 32, "axis_labels": true, "runner": "fixed-data-v1", "answer_format": "digits", "lr_schedule": "cosine", "planned_steps": 2500, "warmup_steps": 250, "min_lr": 1e-05, "val_sha256": "dff8320db646fb8070bf0e887e46abfdc1f311ae49ef7669923db4aac0f0265c", "val_manifest_sha256": "b6fcc8a6775e4c066fdcee187c9c899be461d01ad4ce31c35829fc132dbb4623", "val_examples": 200}, "device": "cuda", "batch_size": 8, "torch": "2.6.0+cu124"}
+8/1600 views, 1.8s
+88/1600 views, 9.6s
+168/1600 views, 17.5s
+248/1600 views, 25.3s
+328/1600 views, 33.1s
+408/1600 views, 41.0s
+488/1600 views, 48.8s
+568/1600 views, 56.6s
+648/1600 views, 64.5s
+728/1600 views, 72.3s
+808/1600 views, 80.2s
+888/1600 views, 88.0s
+968/1600 views, 95.9s
+1048/1600 views, 103.8s
+1128/1600 views, 111.7s
+1208/1600 views, 119.6s
+1288/1600 views, 127.5s
+1368/1600 views, 135.4s
+1448/1600 views, 143.4s
+1528/1600 views, 151.3s
+1600/1600 views, 158.4s
+Complete: 729/1600 final answers correct
+Verified 800 matched families for C1, C2. Saved outputs/summary.json

@@ -17,6 +17,10 @@ The first three experiments hold maps out from each probe. The VLMs trained on t
 
 Each linked directory includes commands and aggregate counts. Reproduction requires the original local archive and train-v2 data. The repository excludes weights, feature caches and generated images.
 
+## Matched wall experiment
+
+[One wall, two routes](matched_walls/README.md) compares the two epoch-five 3B coordinate models on 800 new map pairs. On the 600 pairs edited before the last step, the gain in position accuracy was 23.3 percentage points smaller when a wall blocked the move. The [report](matched_walls/REPORT.md) separates position predictions from final answers.
+
 ## Coordinate C position check
 
 [diagnose_positions.py](diagnose_positions.py) compares the selected Experiment 3 C checkpoint's native position head with its greedy two-digit answer on the original train-v2 validation split. This is an exploratory diagnostic. The validation set was used for checkpoint selection. It does not measure causal dependence on slots or provide a fresh test score.

@@ -1,0 +1,55 @@
+{
+  "checkpoint_sha256": "ed81cc2ad41bac46f34123eeafe43a669e82ee172a82cb236c11d17370efd757",
+  "manifest_sha256": "1120f1a40bc9f878898fb2b3f47afac29f15b6951623b1a820f4d3f06e5b9655",
+  "images_sha256": "589fe0eaab3303c4c7afa4d7e863e041cac5c73b6361e696b1801c40d7a7be62",
+  "n": 1600,
+  "epoch": 5,
+  "condition": "C_position",
+  "aux_weight": 0.5,
+  "spec": {
+    "base": {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "identity": "66285546d2b821cf421d4f5eb2576359d3770cd3"
+    },
+    "condition": "C_position",
+    "dtype": "bfloat16",
+    "seed": 4776,
+    "rank": 8,
+    "alpha": 16,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ],
+    "aux_weight": 0.5,
+    "gradient_checkpointing": true,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "batch_size": 1,
+    "grad_accum": 4,
+    "n_examples": 2000,
+    "variants": [
+      "original"
+    ],
+    "manifest_sha256": "a9f665d699d47613995b0d91cda6ea36a7d0d5f387db0dfe988d29881bc37ca8",
+    "dataset_sha256": "e5fd131b79d6ff17dbaa4f3f442acba421c9a3bfbd58347dab0e24351e141c69",
+    "visual_target": "pooled",
+    "spatial_width": 32,
+    "axis_labels": true,
+    "runner": "fixed-data-v1",
+    "answer_format": "digits",
+    "lr_schedule": "cosine",
+    "planned_steps": 2500,
+    "warmup_steps": 250,
+    "min_lr": 1e-05,
+    "val_sha256": "dff8320db646fb8070bf0e887e46abfdc1f311ae49ef7669923db4aac0f0265c",
+    "val_manifest_sha256": "b6fcc8a6775e4c066fdcee187c9c899be461d01ad4ce31c35829fc132dbb4623",
+    "val_examples": 200
+  },
+  "device": "cuda",
+  "batch_size": 8,
+  "torch": "2.6.0+cu124",
+  "status": "complete",
+  "predictions_sha256": "534b5915f8f90375002a0436c2f34997a2ba6e598a35f836031c3f7d0d8f0ffa",
+  "final_correct": 729
+}
