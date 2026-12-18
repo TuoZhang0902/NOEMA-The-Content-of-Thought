@@ -1,6 +1,6 @@
 # Four-step grid navigation | Paper results
 
-**Scope.** D and R were evaluated on the same 200 original validation maps at epoch 5, seed 4776. This is a descriptive, single-seed comparison. The 80-group debug evaluation, 1,600-group confirmation evaluation and 2C interventions for D/R have no results in this release. The [protocol](PROTOCOL_PHASE2.md) describes planned work as well as completed training.
+**Scope.** D and R were evaluated on the same 200 original validation maps at epoch 5, seed 4776. This is a descriptive, single-seed comparison. See [wall edits and state interventions](debug/README.md) for the 80-group debug evaluation and 60 intervention groups. The 1,600-group confirmation evaluation for D/R remains unrun. The [protocol](PROTOCOL_PHASE2.md) describes planned work as well as completed training.
 
 ## Results
 
@@ -16,7 +16,7 @@ A move beyond the board counts as a boundary event. Only a move into an occupied
 
 ![Endpoint accuracy and wall behavior across five epochs](validation.png)
 
-[Vector PDF](validation.pdf) · [Epoch 5 per-map comparison](paired.csv) · [All epoch counts](summary.json)
+[Vector PDF](validation.pdf) · [D wall loss and R behavior](wall_dynamics.pdf) · [Per-update D training loss on wall labels](wall_ce.csv) · [Epoch 5 per-map comparison](paired.csv) · [All epoch counts](summary.json)
 
 **Figure caption.** A. Free-running endpoint accuracy on 200 validation maps per epoch. B. Given the true prior position at steps 2–4, R increasingly agreed with a rule that moves one cell and clips coordinates to the board, ignoring interior walls (600 transitions). Correct stops on the 120 wall encounters fell from 35 to 11, with a small rebound from 7 at epoch 4. The same maps recur across epochs and steps.
 
