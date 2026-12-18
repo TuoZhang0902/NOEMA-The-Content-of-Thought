@@ -1,0 +1,4005 @@
+{
+  "split": "confirm",
+  "groups": 1600,
+  "labels_sha256": "53f6e77cd1443c27b12f97aa030005ce457255fc01943b423426c933605d8609",
+  "provenance": {
+    "C1": {
+      "model": "C1",
+      "checkpoint_sha256": "dd32b645d626c7c7d2020094657a8a7e9476daeb55428f74d6fbeabbab563616",
+      "manifest_sha256": "1e3e5fd1ca6d8564d6ebe9b136110f939691c53a48bf62ffc3437b4ae60daa22",
+      "run_id": "0043919eb76adff0c50e72f92f3f9a018962d056625b5fe5dee798c80b5d2549",
+      "predictions_sha256": "114ba9ac914c8087f5dc8fd9bf9258c7efc1ad0b4f0a2b782007a66600ca14f2"
+    },
+    "C2": {
+      "model": "C2",
+      "checkpoint_sha256": "ed81cc2ad41bac46f34123eeafe43a669e82ee172a82cb236c11d17370efd757",
+      "manifest_sha256": "1e3e5fd1ca6d8564d6ebe9b136110f939691c53a48bf62ffc3437b4ae60daa22",
+      "run_id": "ac06114e0501288b41171ca71037ea83a88f9b924c2940815c8da245ec68f172",
+      "predictions_sha256": "9cebd2ab6771e68db333803bcc5a08f98233d1d3fc83cc896b2885ef6736ec08"
+    },
+    "C6": {
+      "model": "C6",
+      "checkpoint_sha256": "e7c8a01943e41e1457779cd0e0c85b0e42982e47de0c4b9156c56316da88d935",
+      "manifest_sha256": "1e3e5fd1ca6d8564d6ebe9b136110f939691c53a48bf62ffc3437b4ae60daa22",
+      "run_id": "5860b07cb3e3814d7b44be6fcee38001e86ff2bd3e5d6ad8cf6886cbc912a16b",
+      "predictions_sha256": "61c33bcf62da94802bdd5c410cc379885b3cace20a393a17509631d5cf4823c3"
+    },
+    "A": {
+      "model": "A",
+      "checkpoint_sha256": "c6295639b854df7c9826687ea5036d191d7653987348ceaf05e19173d6f8606c",
+      "manifest_sha256": "1e3e5fd1ca6d8564d6ebe9b136110f939691c53a48bf62ffc3437b4ae60daa22",
+      "run_id": "925ca9a4c1e7c5760927abee277aa5612b57d8b87ac9e064d150fbef97b55340",
+      "predictions_sha256": "c131aeb08625e794790ac2e2ea6be8c1334b01db163005eebcd24bcf821fa67c"
+    }
+  },
+  "models": {
+    "C1": {
+      "overall": {
+        "n": 1600,
+        "final_pair": {
+          "n": 1600,
+          "count": 281,
+          "rate": 0.175625
+        },
+        "final_B_correct": {
+          "n": 1600,
+          "count": 572,
+          "rate": 0.3575
+        },
+        "final_O1_correct": {
+          "n": 1600,
+          "count": 965,
+          "rate": 0.603125
+        },
+        "final_B_predicts_open": {
+          "n": 1600,
+          "count": 611,
+          "rate": 0.381875
+        },
+        "final_relevant_switch": {
+          "n": 1600,
+          "count": 659,
+          "rate": 0.411875
+        },
+        "final_control_switch": {
+          "n": 1600,
+          "count": 363,
+          "rate": 0.226875
+        },
+        "final_shift": {
+          "n": 1600,
+          "mean": 1.312109375,
+          "positive_count": 1289
+        },
+        "final_control_shift": {
+          "n": 1600,
+          "mean": -0.016796875,
+          "positive_count": 738
+        },
+        "J": {
+          "n": 1600,
+          "count": 18,
+          "rate": 0.01125
+        },
+        "both_advance": {
+          "n": 1600,
+          "count": 38,
+          "rate": 0.02375
+        },
+        "open_correct_B_other": {
+          "n": 1600,
+          "count": 69,
+          "rate": 0.043125
+        },
+        "open_wrong": {
+          "n": 1600,
+          "count": 1475,
+          "rate": 0.921875
+        },
+        "B_through": {
+          "n": 1600,
+          "count": 38,
+          "rate": 0.02375
+        },
+        "B_stay": {
+          "n": 1600,
+          "count": 253,
+          "rate": 0.158125
+        },
+        "O1_pass": {
+          "n": 1600,
+          "count": 125,
+          "rate": 0.078125
+        },
+        "relevant_switch": {
+          "n": 1600,
+          "count": 506,
+          "rate": 0.31625
+        },
+        "control_switch": {
+          "n": 1600,
+          "count": 403,
+          "rate": 0.251875
+        },
+        "t_shift": {
+          "n": 1600,
+          "mean": 0.13491832546529622,
+          "positive_count": 1193
+        },
+        "t_control_shift": {
+          "n": 1600,
+          "mean": 0.004916164623136865,
+          "positive_count": 795
+        },
+        "step4_relevant_switch": {
+          "n": 1600,
+          "count": 476,
+          "rate": 0.2975
+        },
+        "step4_control_switch": {
+          "n": 1600,
+          "count": 415,
+          "rate": 0.259375
+        },
+        "step4_shift": {
+          "n": 1600,
+          "mean": 0.1183245002646072,
+          "positive_count": 1168
+        },
+        "step4_control_shift": {
+          "n": 1600,
+          "mean": 0.0033182976811076516,
+          "positive_count": 792
+        },
+        "prefix_diverged": {
+          "n": 1200,
+          "count": 596,
+          "rate": 0.49666666666666665
+        },
+        "t_error": {
+          "n": 1600,
+          "count": 1582,
+          "rate": 0.98875
+        },
+        "recovered_after_error": {
+          "n": 1182,
+          "count": 34,
+          "rate": 0.028764805414551606
+        },
+        "lost_after_success": {
+          "n": 18,
+          "count": 18,
+          "rate": 1.0
+        },
+        "step4_pair": {
+          "n": 1600,
+          "count": 10,
+          "rate": 0.00625
+        },
+        "step4_pair_final_error": {
+          "n": 1600,
+          "count": 4,
+          "rate": 0.0025
+        },
+        "final_pair_step4_error": {
+          "n": 1600,
+          "count": 275,
+          "rate": 0.171875
+        },
+        "t_shift_unchanged_argmax": {
+          "n": 1094,
+          "mean": 0.10616317071902551,
+          "positive_count": 794
+        },
+        "step4_shift_unchanged_argmax": {
+          "n": 1124,
+          "mean": 0.08924442319799333,
+          "positive_count": 803
+        },
+        "final_shift_unchanged_argmax": {
+          "n": 941,
+          "mean": 0.9183049946865037,
+          "positive_count": 725
+        },
+        "final_row_shift": {
+          "n": 800,
+          "mean": 0.95875,
+          "positive_count": 636
+        },
+        "final_column_shift": {
+          "n": 800,
+          "mean": 1.66546875,
+          "positive_count": 653
+        },
+        "final_column_same_row_shift": {
+          "n": 689,
+          "mean": 1.7169811320754718,
+          "positive_count": 568
+        },
+        "J_given_previous_correct": {
+          "n": 89,
+          "count": 2,
+          "rate": 0.02247191011235955
+        },
+        "given_previous_correct": {
+          "J": {
+            "n": 89,
+            "count": 2,
+            "rate": 0.02247191011235955
+          },
+          "both_advance": {
+            "n": 89,
+            "count": 3,
+            "rate": 0.033707865168539325
+          },
+          "open_correct_B_other": {
+            "n": 89,
+            "count": 2,
+            "rate": 0.02247191011235955
+          },
+          "open_wrong": {
+            "n": 89,
+            "count": 82,
+            "rate": 0.9213483146067416
+          },
+          "B_through": {
+            "n": 89,
+            "count": 3,
+            "rate": 0.033707865168539325
+          },
+          "B_stay": {
+            "n": 89,
+            "count": 33,
+            "rate": 0.3707865168539326
+          },
+          "O1_pass": {
+            "n": 89,
+            "count": 7,
+            "rate": 0.07865168539325842
+          },
+          "step4_pair": {
+            "n": 89,
+            "count": 1,
+            "rate": 0.011235955056179775
+          },
+          "final_pair": {
+            "n": 89,
+            "count": 20,
+            "rate": 0.2247191011235955
+          }
+        }
+      },
+      "by_t": {
+        "1": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 111,
+            "rate": 0.2775
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 177,
+            "rate": 0.4425
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 257,
+            "rate": 0.6425
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 149,
+            "rate": 0.3725
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 188,
+            "rate": 0.47
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 76,
+            "rate": 0.19
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 2.2790625,
+            "positive_count": 365
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.02875,
+            "positive_count": 186
+          },
+          "J": {
+            "n": 400,
+            "count": 13,
+            "rate": 0.0325
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 24,
+            "rate": 0.06
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 31,
+            "rate": 0.0775
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 332,
+            "rate": 0.83
+          },
+          "B_through": {
+            "n": 400,
+            "count": 24,
+            "rate": 0.06
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 167,
+            "rate": 0.4175
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 68,
+            "rate": 0.17
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 144,
+            "rate": 0.36
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 109,
+            "rate": 0.2725
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.2121813751105219,
+            "positive_count": 320
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.014446055423468352,
+            "positive_count": 209
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 140,
+            "rate": 0.35
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 113,
+            "rate": 0.2825
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.1741917745070532,
+            "positive_count": 327
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.0024813974497374146,
+            "positive_count": 194
+          },
+          "prefix_diverged": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "t_error": {
+            "n": 400,
+            "count": 387,
+            "rate": 0.9675
+          },
+          "recovered_after_error": {
+            "n": 387,
+            "count": 22,
+            "rate": 0.056847545219638244
+          },
+          "lost_after_success": {
+            "n": 13,
+            "count": 13,
+            "rate": 1.0
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 4,
+            "rate": 0.01
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 0,
+            "rate": 0.0
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 107,
+            "rate": 0.2675
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 256,
+            "mean": 0.17250622720166575,
+            "positive_count": 202
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 260,
+            "mean": 0.1375426115289044,
+            "positive_count": 212
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 212,
+            "mean": 1.5689858490566038,
+            "positive_count": 184
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.473125,
+            "positive_count": 176
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 3.085,
+            "positive_count": 189
+          },
+          "final_column_same_row_shift": {
+            "n": 186,
+            "mean": 2.9858870967741935,
+            "positive_count": 177
+          },
+          "J_given_previous_correct": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "both_advance": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_correct_B_other": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_wrong": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_through": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_stay": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "O1_pass": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "step4_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "final_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            }
+          }
+        },
+        "2": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 52,
+            "rate": 0.13
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 140,
+            "rate": 0.35
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 229,
+            "rate": 0.5725
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 165,
+            "rate": 0.4125
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 147,
+            "rate": 0.3675
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 105,
+            "rate": 0.2625
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.0875,
+            "positive_count": 326
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0346875,
+            "positive_count": 188
+          },
+          "J": {
+            "n": 400,
+            "count": 0,
+            "rate": 0.0
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 2,
+            "rate": 0.005
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 16,
+            "rate": 0.04
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 382,
+            "rate": 0.955
+          },
+          "B_through": {
+            "n": 400,
+            "count": 2,
+            "rate": 0.005
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 18,
+            "rate": 0.045
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 18,
+            "rate": 0.045
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 125,
+            "rate": 0.3125
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 94,
+            "rate": 0.235
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.14622307363897563,
+            "positive_count": 310
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.004198236640659161,
+            "positive_count": 184
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 120,
+            "rate": 0.3
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 109,
+            "rate": 0.2725
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.12352308805799112,
+            "positive_count": 298
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.011009046991821378,
+            "positive_count": 207
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 136,
+            "rate": 0.34
+          },
+          "t_error": {
+            "n": 400,
+            "count": 400,
+            "rate": 1.0
+          },
+          "recovered_after_error": {
+            "n": 400,
+            "count": 10,
+            "rate": 0.025
+          },
+          "lost_after_success": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 4,
+            "rate": 0.01
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 3,
+            "rate": 0.0075
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 51,
+            "rate": 0.1275
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 275,
+            "mean": 0.11700832281261682,
+            "positive_count": 206
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 280,
+            "mean": 0.09470802539560412,
+            "positive_count": 204
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 253,
+            "mean": 0.8285573122529645,
+            "positive_count": 197
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.880625,
+            "positive_count": 159
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.294375,
+            "positive_count": 167
+          },
+          "final_column_same_row_shift": {
+            "n": 174,
+            "mean": 1.3563218390804597,
+            "positive_count": 144
+          },
+          "J_given_previous_correct": {
+            "n": 34,
+            "count": 0,
+            "rate": 0.0
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 34,
+              "count": 0,
+              "rate": 0.0
+            },
+            "both_advance": {
+              "n": 34,
+              "count": 2,
+              "rate": 0.058823529411764705
+            },
+            "open_correct_B_other": {
+              "n": 34,
+              "count": 1,
+              "rate": 0.029411764705882353
+            },
+            "open_wrong": {
+              "n": 34,
+              "count": 31,
+              "rate": 0.9117647058823529
+            },
+            "B_through": {
+              "n": 34,
+              "count": 2,
+              "rate": 0.058823529411764705
+            },
+            "B_stay": {
+              "n": 34,
+              "count": 3,
+              "rate": 0.08823529411764706
+            },
+            "O1_pass": {
+              "n": 34,
+              "count": 3,
+              "rate": 0.08823529411764706
+            },
+            "step4_pair": {
+              "n": 34,
+              "count": 1,
+              "rate": 0.029411764705882353
+            },
+            "final_pair": {
+              "n": 34,
+              "count": 2,
+              "rate": 0.058823529411764705
+            }
+          }
+        },
+        "3": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 74,
+            "rate": 0.185
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 127,
+            "rate": 0.3175
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 263,
+            "rate": 0.6575
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 164,
+            "rate": 0.41
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 161,
+            "rate": 0.4025
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 79,
+            "rate": 0.1975
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.1365625,
+            "positive_count": 306
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.008125,
+            "positive_count": 185
+          },
+          "J": {
+            "n": 400,
+            "count": 5,
+            "rate": 0.0125
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 9,
+            "rate": 0.0225
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 15,
+            "rate": 0.0375
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 371,
+            "rate": 0.9275
+          },
+          "B_through": {
+            "n": 400,
+            "count": 9,
+            "rate": 0.0225
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 46,
+            "rate": 0.115
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 29,
+            "rate": 0.0725
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 143,
+            "rate": 0.3575
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 105,
+            "rate": 0.2625
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.10997345788870007,
+            "positive_count": 301
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.007147926513571292,
+            "positive_count": 206
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 122,
+            "rate": 0.305
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 98,
+            "rate": 0.245
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.10428774327039719,
+            "positive_count": 281
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.005910306368023157,
+            "positive_count": 195
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 205,
+            "rate": 0.5125
+          },
+          "t_error": {
+            "n": 400,
+            "count": 395,
+            "rate": 0.9875
+          },
+          "recovered_after_error": {
+            "n": 395,
+            "count": 2,
+            "rate": 0.005063291139240506
+          },
+          "lost_after_success": {
+            "n": 5,
+            "count": 5,
+            "rate": 1.0
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 2,
+            "rate": 0.005
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 1,
+            "rate": 0.0025
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 73,
+            "rate": 0.1825
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 257,
+            "mean": 0.0830962150883118,
+            "positive_count": 186
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 278,
+            "mean": 0.07044426983610975,
+            "positive_count": 187
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 239,
+            "mean": 0.7322175732217573,
+            "positive_count": 172
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.961875,
+            "positive_count": 159
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.31125,
+            "positive_count": 147
+          },
+          "final_column_same_row_shift": {
+            "n": 172,
+            "mean": 1.407703488372093,
+            "positive_count": 130
+          },
+          "J_given_previous_correct": {
+            "n": 37,
+            "count": 2,
+            "rate": 0.05405405405405406
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 37,
+              "count": 2,
+              "rate": 0.05405405405405406
+            },
+            "both_advance": {
+              "n": 37,
+              "count": 1,
+              "rate": 0.02702702702702703
+            },
+            "open_correct_B_other": {
+              "n": 37,
+              "count": 1,
+              "rate": 0.02702702702702703
+            },
+            "open_wrong": {
+              "n": 37,
+              "count": 33,
+              "rate": 0.8918918918918919
+            },
+            "B_through": {
+              "n": 37,
+              "count": 1,
+              "rate": 0.02702702702702703
+            },
+            "B_stay": {
+              "n": 37,
+              "count": 23,
+              "rate": 0.6216216216216216
+            },
+            "O1_pass": {
+              "n": 37,
+              "count": 4,
+              "rate": 0.10810810810810811
+            },
+            "step4_pair": {
+              "n": 37,
+              "count": 0,
+              "rate": 0.0
+            },
+            "final_pair": {
+              "n": 37,
+              "count": 13,
+              "rate": 0.35135135135135137
+            }
+          }
+        },
+        "4": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 44,
+            "rate": 0.11
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 128,
+            "rate": 0.32
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 216,
+            "rate": 0.54
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 133,
+            "rate": 0.3325
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 163,
+            "rate": 0.4075
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 103,
+            "rate": 0.2575
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 0.7453125,
+            "positive_count": 292
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.069375,
+            "positive_count": 179
+          },
+          "J": {
+            "n": 400,
+            "count": 0,
+            "rate": 0.0
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 3,
+            "rate": 0.0075
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 7,
+            "rate": 0.0175
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 390,
+            "rate": 0.975
+          },
+          "B_through": {
+            "n": 400,
+            "count": 3,
+            "rate": 0.0075
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 22,
+            "rate": 0.055
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 10,
+            "rate": 0.025
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 94,
+            "rate": 0.235
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 95,
+            "rate": 0.2375
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.07129539522298728,
+            "positive_count": 262
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": -0.006127560085151345,
+            "positive_count": 196
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 94,
+            "rate": 0.235
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 95,
+            "rate": 0.2375
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.07129539522298728,
+            "positive_count": 262
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": -0.006127560085151345,
+            "positive_count": 196
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 255,
+            "rate": 0.6375
+          },
+          "t_error": {
+            "n": 400,
+            "count": 400,
+            "rate": 1.0
+          },
+          "recovered_after_error": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "lost_after_success": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 0,
+            "rate": 0.0
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 0,
+            "rate": 0.0
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 44,
+            "rate": 0.11
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 306,
+            "mean": 0.06028725016935199,
+            "positive_count": 200
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 306,
+            "mean": 0.06028725016935199,
+            "positive_count": 200
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 237,
+            "mean": 0.6197257383966245,
+            "positive_count": 172
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.519375,
+            "positive_count": 142
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 0.97125,
+            "positive_count": 150
+          },
+          "final_column_same_row_shift": {
+            "n": 157,
+            "mean": 0.9522292993630573,
+            "positive_count": 117
+          },
+          "J_given_previous_correct": {
+            "n": 18,
+            "count": 0,
+            "rate": 0.0
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "both_advance": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "open_correct_B_other": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "open_wrong": {
+              "n": 18,
+              "count": 18,
+              "rate": 1.0
+            },
+            "B_through": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "B_stay": {
+              "n": 18,
+              "count": 7,
+              "rate": 0.3888888888888889
+            },
+            "O1_pass": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "step4_pair": {
+              "n": 18,
+              "count": 0,
+              "rate": 0.0
+            },
+            "final_pair": {
+              "n": 18,
+              "count": 5,
+              "rate": 0.2777777777777778
+            }
+          }
+        }
+      }
+    },
+    "C2": {
+      "overall": {
+        "n": 1600,
+        "final_pair": {
+          "n": 1600,
+          "count": 249,
+          "rate": 0.155625
+        },
+        "final_B_correct": {
+          "n": 1600,
+          "count": 557,
+          "rate": 0.348125
+        },
+        "final_O1_correct": {
+          "n": 1600,
+          "count": 924,
+          "rate": 0.5775
+        },
+        "final_B_predicts_open": {
+          "n": 1600,
+          "count": 618,
+          "rate": 0.38625
+        },
+        "final_relevant_switch": {
+          "n": 1600,
+          "count": 622,
+          "rate": 0.38875
+        },
+        "final_control_switch": {
+          "n": 1600,
+          "count": 366,
+          "rate": 0.22875
+        },
+        "final_shift": {
+          "n": 1600,
+          "mean": 1.0553125,
+          "positive_count": 1265
+        },
+        "final_control_shift": {
+          "n": 1600,
+          "mean": 0.00046875,
+          "positive_count": 739
+        },
+        "J": {
+          "n": 1600,
+          "count": 154,
+          "rate": 0.09625
+        },
+        "both_advance": {
+          "n": 1600,
+          "count": 372,
+          "rate": 0.2325
+        },
+        "open_correct_B_other": {
+          "n": 1600,
+          "count": 100,
+          "rate": 0.0625
+        },
+        "open_wrong": {
+          "n": 1600,
+          "count": 974,
+          "rate": 0.60875
+        },
+        "B_through": {
+          "n": 1600,
+          "count": 424,
+          "rate": 0.265
+        },
+        "B_stay": {
+          "n": 1600,
+          "count": 488,
+          "rate": 0.305
+        },
+        "O1_pass": {
+          "n": 1600,
+          "count": 626,
+          "rate": 0.39125
+        },
+        "relevant_switch": {
+          "n": 1600,
+          "count": 495,
+          "rate": 0.309375
+        },
+        "control_switch": {
+          "n": 1600,
+          "count": 360,
+          "rate": 0.225
+        },
+        "t_shift": {
+          "n": 1600,
+          "mean": 0.34437472505960615,
+          "positive_count": 1229
+        },
+        "t_control_shift": {
+          "n": 1600,
+          "mean": 0.012504258167464286,
+          "positive_count": 819
+        },
+        "step4_relevant_switch": {
+          "n": 1600,
+          "count": 465,
+          "rate": 0.290625
+        },
+        "step4_control_switch": {
+          "n": 1600,
+          "count": 362,
+          "rate": 0.22625
+        },
+        "step4_shift": {
+          "n": 1600,
+          "mean": 0.25347457992029376,
+          "positive_count": 1200
+        },
+        "step4_control_shift": {
+          "n": 1600,
+          "mean": 0.012980955116217956,
+          "positive_count": 827
+        },
+        "prefix_diverged": {
+          "n": 1200,
+          "count": 494,
+          "rate": 0.4116666666666667
+        },
+        "t_error": {
+          "n": 1600,
+          "count": 1446,
+          "rate": 0.90375
+        },
+        "recovered_after_error": {
+          "n": 1058,
+          "count": 117,
+          "rate": 0.11058601134215501
+        },
+        "lost_after_success": {
+          "n": 142,
+          "count": 139,
+          "rate": 0.9788732394366197
+        },
+        "step4_pair": {
+          "n": 1600,
+          "count": 64,
+          "rate": 0.04
+        },
+        "step4_pair_final_error": {
+          "n": 1600,
+          "count": 47,
+          "rate": 0.029375
+        },
+        "final_pair_step4_error": {
+          "n": 1600,
+          "count": 232,
+          "rate": 0.145
+        },
+        "t_shift_unchanged_argmax": {
+          "n": 1105,
+          "mean": 0.26768452415740057,
+          "positive_count": 816
+        },
+        "step4_shift_unchanged_argmax": {
+          "n": 1135,
+          "mean": 0.21232643371308427,
+          "positive_count": 836
+        },
+        "final_shift_unchanged_argmax": {
+          "n": 978,
+          "mean": 0.7632924335378323,
+          "positive_count": 739
+        },
+        "final_row_shift": {
+          "n": 800,
+          "mean": 0.75796875,
+          "positive_count": 616
+        },
+        "final_column_shift": {
+          "n": 800,
+          "mean": 1.35265625,
+          "positive_count": 649
+        },
+        "final_column_same_row_shift": {
+          "n": 708,
+          "mean": 1.3718220338983051,
+          "positive_count": 575
+        },
+        "J_given_previous_correct": {
+          "n": 466,
+          "count": 33,
+          "rate": 0.07081545064377683
+        },
+        "given_previous_correct": {
+          "J": {
+            "n": 466,
+            "count": 33,
+            "rate": 0.07081545064377683
+          },
+          "both_advance": {
+            "n": 466,
+            "count": 129,
+            "rate": 0.27682403433476394
+          },
+          "open_correct_B_other": {
+            "n": 466,
+            "count": 30,
+            "rate": 0.06437768240343347
+          },
+          "open_wrong": {
+            "n": 466,
+            "count": 274,
+            "rate": 0.5879828326180258
+          },
+          "B_through": {
+            "n": 466,
+            "count": 149,
+            "rate": 0.3197424892703863
+          },
+          "B_stay": {
+            "n": 466,
+            "count": 163,
+            "rate": 0.3497854077253219
+          },
+          "O1_pass": {
+            "n": 466,
+            "count": 192,
+            "rate": 0.41201716738197425
+          },
+          "step4_pair": {
+            "n": 466,
+            "count": 29,
+            "rate": 0.06223175965665236
+          },
+          "final_pair": {
+            "n": 466,
+            "count": 82,
+            "rate": 0.1759656652360515
+          }
+        }
+      },
+      "by_t": {
+        "1": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 97,
+            "rate": 0.2425
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 159,
+            "rate": 0.3975
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 252,
+            "rate": 0.63
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 159,
+            "rate": 0.3975
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 186,
+            "rate": 0.465
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 87,
+            "rate": 0.2175
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.7865625,
+            "positive_count": 364
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0040625,
+            "positive_count": 187
+          },
+          "J": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 146,
+            "rate": 0.365
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 10,
+            "rate": 0.025
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 148,
+            "rate": 0.37
+          },
+          "B_through": {
+            "n": 400,
+            "count": 170,
+            "rate": 0.425
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 195,
+            "rate": 0.4875
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 252,
+            "rate": 0.63
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 152,
+            "rate": 0.38
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 88,
+            "rate": 0.22
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.5800149071216584,
+            "positive_count": 332
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.016712466478347777,
+            "positive_count": 197
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 137,
+            "rate": 0.3425
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.3814809590438381,
+            "positive_count": 336
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.03344452288001776,
+            "positive_count": 221
+          },
+          "prefix_diverged": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "t_error": {
+            "n": 400,
+            "count": 304,
+            "rate": 0.76
+          },
+          "recovered_after_error": {
+            "n": 304,
+            "count": 63,
+            "rate": 0.20723684210526316
+          },
+          "lost_after_success": {
+            "n": 96,
+            "count": 96,
+            "rate": 1.0
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 14,
+            "rate": 0.035
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 9,
+            "rate": 0.0225
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 92,
+            "rate": 0.23
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 248,
+            "mean": 0.43846079322599596,
+            "positive_count": 194
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 263,
+            "mean": 0.3279908036267803,
+            "positive_count": 217
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 214,
+            "mean": 1.2552570093457944,
+            "positive_count": 187
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.13,
+            "positive_count": 173
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 2.443125,
+            "positive_count": 191
+          },
+          "final_column_same_row_shift": {
+            "n": 186,
+            "mean": 2.3588709677419355,
+            "positive_count": 177
+          },
+          "J_given_previous_correct": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "both_advance": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_correct_B_other": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_wrong": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_through": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_stay": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "O1_pass": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "step4_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "final_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            }
+          }
+        },
+        "2": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 44,
+            "rate": 0.11
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 139,
+            "rate": 0.3475
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 225,
+            "rate": 0.5625
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 164,
+            "rate": 0.41
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 138,
+            "rate": 0.345
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 86,
+            "rate": 0.215
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 0.88625,
+            "positive_count": 315
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0159375,
+            "positive_count": 194
+          },
+          "J": {
+            "n": 400,
+            "count": 31,
+            "rate": 0.0775
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 37,
+            "rate": 0.0925
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 236,
+            "rate": 0.59
+          },
+          "B_through": {
+            "n": 400,
+            "count": 106,
+            "rate": 0.265
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 137,
+            "rate": 0.3425
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 164,
+            "rate": 0.41
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 125,
+            "rate": 0.3125
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 92,
+            "rate": 0.23
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.35606585558503867,
+            "positive_count": 312
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.021074782051146032,
+            "positive_count": 208
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 114,
+            "rate": 0.285
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 87,
+            "rate": 0.2175
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.2523081992287189,
+            "positive_count": 308
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.00038475960958749055,
+            "positive_count": 202
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 104,
+            "rate": 0.26
+          },
+          "t_error": {
+            "n": 400,
+            "count": 369,
+            "rate": 0.9225
+          },
+          "recovered_after_error": {
+            "n": 369,
+            "count": 38,
+            "rate": 0.10298102981029811
+          },
+          "lost_after_success": {
+            "n": 31,
+            "count": 29,
+            "rate": 0.9354838709677419
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 21,
+            "rate": 0.0525
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 18,
+            "rate": 0.045
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 41,
+            "rate": 0.1025
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 275,
+            "mean": 0.2879055993665348,
+            "positive_count": 206
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 286,
+            "mean": 0.2186169964880064,
+            "positive_count": 218
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 262,
+            "mean": 0.7342557251908397,
+            "positive_count": 200
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.69375,
+            "positive_count": 153
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.07875,
+            "positive_count": 162
+          },
+          "final_column_same_row_shift": {
+            "n": 175,
+            "mean": 1.1171428571428572,
+            "positive_count": 142
+          },
+          "J_given_previous_correct": {
+            "n": 207,
+            "count": 20,
+            "rate": 0.0966183574879227
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 207,
+              "count": 20,
+              "rate": 0.0966183574879227
+            },
+            "both_advance": {
+              "n": 207,
+              "count": 61,
+              "rate": 0.2946859903381642
+            },
+            "open_correct_B_other": {
+              "n": 207,
+              "count": 14,
+              "rate": 0.06763285024154589
+            },
+            "open_wrong": {
+              "n": 207,
+              "count": 112,
+              "rate": 0.5410628019323671
+            },
+            "B_through": {
+              "n": 207,
+              "count": 70,
+              "rate": 0.33816425120772947
+            },
+            "B_stay": {
+              "n": 207,
+              "count": 78,
+              "rate": 0.37681159420289856
+            },
+            "O1_pass": {
+              "n": 207,
+              "count": 95,
+              "rate": 0.45893719806763283
+            },
+            "step4_pair": {
+              "n": 207,
+              "count": 15,
+              "rate": 0.07246376811594203
+            },
+            "final_pair": {
+              "n": 207,
+              "count": 25,
+              "rate": 0.12077294685990338
+            }
+          }
+        },
+        "3": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 66,
+            "rate": 0.165
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 127,
+            "rate": 0.3175
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 250,
+            "rate": 0.625
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 163,
+            "rate": 0.4075
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 161,
+            "rate": 0.4025
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 85,
+            "rate": 0.2125
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 0.9346875,
+            "positive_count": 306
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.0046875,
+            "positive_count": 183
+          },
+          "J": {
+            "n": 400,
+            "count": 15,
+            "rate": 0.0375
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 31,
+            "rate": 0.0775
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 258,
+            "rate": 0.645
+          },
+          "B_through": {
+            "n": 400,
+            "count": 109,
+            "rate": 0.2725
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 75,
+            "rate": 0.1875
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 142,
+            "rate": 0.355
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 112,
+            "rate": 0.28
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 84,
+            "rate": 0.21
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.26540379244834184,
+            "positive_count": 304
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.015415928103029728,
+            "positive_count": 214
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 108,
+            "rate": 0.27
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 83,
+            "rate": 0.2075
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.20409481632523238,
+            "positive_count": 275
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.021280681937932967,
+            "positive_count": 204
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 177,
+            "rate": 0.4425
+          },
+          "t_error": {
+            "n": 400,
+            "count": 385,
+            "rate": 0.9625
+          },
+          "recovered_after_error": {
+            "n": 385,
+            "count": 16,
+            "rate": 0.04155844155844156
+          },
+          "lost_after_success": {
+            "n": 15,
+            "count": 14,
+            "rate": 0.9333333333333333
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 17,
+            "rate": 0.0425
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 12,
+            "rate": 0.03
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 61,
+            "rate": 0.1525
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 288,
+            "mean": 0.22963858897694284,
+            "positive_count": 216
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 292,
+            "mean": 0.17281264004182734,
+            "positive_count": 201
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 239,
+            "mean": 0.6354602510460251,
+            "positive_count": 174
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.73625,
+            "positive_count": 156
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.133125,
+            "positive_count": 150
+          },
+          "final_column_same_row_shift": {
+            "n": 171,
+            "mean": 1.182748538011696,
+            "positive_count": 129
+          },
+          "J_given_previous_correct": {
+            "n": 162,
+            "count": 7,
+            "rate": 0.043209876543209874
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 162,
+              "count": 7,
+              "rate": 0.043209876543209874
+            },
+            "both_advance": {
+              "n": 162,
+              "count": 52,
+              "rate": 0.32098765432098764
+            },
+            "open_correct_B_other": {
+              "n": 162,
+              "count": 9,
+              "rate": 0.05555555555555555
+            },
+            "open_wrong": {
+              "n": 162,
+              "count": 94,
+              "rate": 0.5802469135802469
+            },
+            "B_through": {
+              "n": 162,
+              "count": 60,
+              "rate": 0.37037037037037035
+            },
+            "B_stay": {
+              "n": 162,
+              "count": 41,
+              "rate": 0.25308641975308643
+            },
+            "O1_pass": {
+              "n": 162,
+              "count": 68,
+              "rate": 0.41975308641975306
+            },
+            "step4_pair": {
+              "n": 162,
+              "count": 8,
+              "rate": 0.04938271604938271
+            },
+            "final_pair": {
+              "n": 162,
+              "count": 38,
+              "rate": 0.2345679012345679
+            }
+          }
+        },
+        "4": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 42,
+            "rate": 0.105
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 132,
+            "rate": 0.33
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 197,
+            "rate": 0.4925
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 132,
+            "rate": 0.33
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 137,
+            "rate": 0.3425
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 108,
+            "rate": 0.27
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 0.61375,
+            "positive_count": 280
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.0171875,
+            "positive_count": 175
+          },
+          "J": {
+            "n": 400,
+            "count": 12,
+            "rate": 0.03
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 34,
+            "rate": 0.085
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 22,
+            "rate": 0.055
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 332,
+            "rate": 0.83
+          },
+          "B_through": {
+            "n": 400,
+            "count": 39,
+            "rate": 0.0975
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 81,
+            "rate": 0.2025
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 68,
+            "rate": 0.17
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 106,
+            "rate": 0.265
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.1760143450833857,
+            "positive_count": 281
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": -0.003186143962666392,
+            "positive_count": 200
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 106,
+            "rate": 0.265
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 96,
+            "rate": 0.24
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.1760143450833857,
+            "positive_count": 281
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": -0.003186143962666392,
+            "positive_count": 200
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 213,
+            "rate": 0.5325
+          },
+          "t_error": {
+            "n": 400,
+            "count": 388,
+            "rate": 0.97
+          },
+          "recovered_after_error": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "lost_after_success": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 12,
+            "rate": 0.03
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 8,
+            "rate": 0.02
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 38,
+            "rate": 0.095
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 294,
+            "mean": 0.14198356810450352,
+            "positive_count": 200
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 294,
+            "mean": 0.14198356810450352,
+            "positive_count": 200
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 263,
+            "mean": 0.5080798479087453,
+            "positive_count": 178
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.471875,
+            "positive_count": 134
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 0.755625,
+            "positive_count": 146
+          },
+          "final_column_same_row_shift": {
+            "n": 176,
+            "mean": 0.765625,
+            "positive_count": 127
+          },
+          "J_given_previous_correct": {
+            "n": 97,
+            "count": 6,
+            "rate": 0.061855670103092786
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 97,
+              "count": 6,
+              "rate": 0.061855670103092786
+            },
+            "both_advance": {
+              "n": 97,
+              "count": 16,
+              "rate": 0.16494845360824742
+            },
+            "open_correct_B_other": {
+              "n": 97,
+              "count": 7,
+              "rate": 0.07216494845360824
+            },
+            "open_wrong": {
+              "n": 97,
+              "count": 68,
+              "rate": 0.7010309278350515
+            },
+            "B_through": {
+              "n": 97,
+              "count": 19,
+              "rate": 0.1958762886597938
+            },
+            "B_stay": {
+              "n": 97,
+              "count": 44,
+              "rate": 0.4536082474226804
+            },
+            "O1_pass": {
+              "n": 97,
+              "count": 29,
+              "rate": 0.29896907216494845
+            },
+            "step4_pair": {
+              "n": 97,
+              "count": 6,
+              "rate": 0.061855670103092786
+            },
+            "final_pair": {
+              "n": 97,
+              "count": 19,
+              "rate": 0.1958762886597938
+            }
+          }
+        }
+      }
+    },
+    "C6": {
+      "overall": {
+        "n": 1600,
+        "final_pair": {
+          "n": 1600,
+          "count": 302,
+          "rate": 0.18875
+        },
+        "final_B_correct": {
+          "n": 1600,
+          "count": 530,
+          "rate": 0.33125
+        },
+        "final_O1_correct": {
+          "n": 1600,
+          "count": 1078,
+          "rate": 0.67375
+        },
+        "final_B_predicts_open": {
+          "n": 1600,
+          "count": 685,
+          "rate": 0.428125
+        },
+        "final_relevant_switch": {
+          "n": 1600,
+          "count": 662,
+          "rate": 0.41375
+        },
+        "final_control_switch": {
+          "n": 1600,
+          "count": 319,
+          "rate": 0.199375
+        },
+        "final_shift": {
+          "n": 1600,
+          "mean": 1.743359375,
+          "positive_count": 1310
+        },
+        "final_control_shift": {
+          "n": 1600,
+          "mean": 0.0671875,
+          "positive_count": 805
+        },
+        "J": {
+          "n": 1600,
+          "count": 208,
+          "rate": 0.13
+        },
+        "both_advance": {
+          "n": 1600,
+          "count": 448,
+          "rate": 0.28
+        },
+        "open_correct_B_other": {
+          "n": 1600,
+          "count": 116,
+          "rate": 0.0725
+        },
+        "open_wrong": {
+          "n": 1600,
+          "count": 828,
+          "rate": 0.5175
+        },
+        "B_through": {
+          "n": 1600,
+          "count": 494,
+          "rate": 0.30875
+        },
+        "B_stay": {
+          "n": 1600,
+          "count": 577,
+          "rate": 0.360625
+        },
+        "O1_pass": {
+          "n": 1600,
+          "count": 772,
+          "rate": 0.4825
+        },
+        "relevant_switch": {
+          "n": 1600,
+          "count": 499,
+          "rate": 0.311875
+        },
+        "control_switch": {
+          "n": 1600,
+          "count": 316,
+          "rate": 0.1975
+        },
+        "t_shift": {
+          "n": 1600,
+          "mean": 0.5829126409441233,
+          "positive_count": 1266
+        },
+        "t_control_shift": {
+          "n": 1600,
+          "mean": 0.019913017749786377,
+          "positive_count": 820
+        },
+        "step4_relevant_switch": {
+          "n": 1600,
+          "count": 453,
+          "rate": 0.283125
+        },
+        "step4_control_switch": {
+          "n": 1600,
+          "count": 331,
+          "rate": 0.206875
+        },
+        "step4_shift": {
+          "n": 1600,
+          "mean": 0.38938627261435615,
+          "positive_count": 1245
+        },
+        "step4_control_shift": {
+          "n": 1600,
+          "mean": 0.019735395559691823,
+          "positive_count": 805
+        },
+        "prefix_diverged": {
+          "n": 1200,
+          "count": 408,
+          "rate": 0.34
+        },
+        "t_error": {
+          "n": 1600,
+          "count": 1392,
+          "rate": 0.87
+        },
+        "recovered_after_error": {
+          "n": 1015,
+          "count": 119,
+          "rate": 0.11724137931034483
+        },
+        "lost_after_success": {
+          "n": 185,
+          "count": 174,
+          "rate": 0.9405405405405406
+        },
+        "step4_pair": {
+          "n": 1600,
+          "count": 108,
+          "rate": 0.0675
+        },
+        "step4_pair_final_error": {
+          "n": 1600,
+          "count": 75,
+          "rate": 0.046875
+        },
+        "final_pair_step4_error": {
+          "n": 1600,
+          "count": 269,
+          "rate": 0.168125
+        },
+        "t_shift_unchanged_argmax": {
+          "n": 1101,
+          "mean": 0.4201859276907537,
+          "positive_count": 842
+        },
+        "step4_shift_unchanged_argmax": {
+          "n": 1147,
+          "mean": 0.30779846166865454,
+          "positive_count": 862
+        },
+        "final_shift_unchanged_argmax": {
+          "n": 938,
+          "mean": 1.26159381663113,
+          "positive_count": 753
+        },
+        "final_row_shift": {
+          "n": 800,
+          "mean": 1.1390625,
+          "positive_count": 634
+        },
+        "final_column_shift": {
+          "n": 800,
+          "mean": 2.34765625,
+          "positive_count": 676
+        },
+        "final_column_same_row_shift": {
+          "n": 705,
+          "mean": 2.3854609929078014,
+          "positive_count": 601
+        },
+        "J_given_previous_correct": {
+          "n": 611,
+          "count": 66,
+          "rate": 0.10801963993453355
+        },
+        "given_previous_correct": {
+          "J": {
+            "n": 611,
+            "count": 66,
+            "rate": 0.10801963993453355
+          },
+          "both_advance": {
+            "n": 611,
+            "count": 226,
+            "rate": 0.3698854337152209
+          },
+          "open_correct_B_other": {
+            "n": 611,
+            "count": 42,
+            "rate": 0.06873977086743044
+          },
+          "open_wrong": {
+            "n": 611,
+            "count": 277,
+            "rate": 0.4533551554828151
+          },
+          "B_through": {
+            "n": 611,
+            "count": 243,
+            "rate": 0.397708674304419
+          },
+          "B_stay": {
+            "n": 611,
+            "count": 250,
+            "rate": 0.40916530278232405
+          },
+          "O1_pass": {
+            "n": 611,
+            "count": 334,
+            "rate": 0.546644844517185
+          },
+          "step4_pair": {
+            "n": 611,
+            "count": 57,
+            "rate": 0.09328968903436989
+          },
+          "final_pair": {
+            "n": 611,
+            "count": 95,
+            "rate": 0.15548281505728315
+          }
+        }
+      },
+      "by_t": {
+        "1": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 125,
+            "rate": 0.3125
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 177,
+            "rate": 0.4425
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 290,
+            "rate": 0.725
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 166,
+            "rate": 0.415
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 205,
+            "rate": 0.5125
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 77,
+            "rate": 0.1925
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 2.820625,
+            "positive_count": 357
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.0021875,
+            "positive_count": 186
+          },
+          "J": {
+            "n": 400,
+            "count": 127,
+            "rate": 0.3175
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 163,
+            "rate": 0.4075
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 12,
+            "rate": 0.03
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 98,
+            "rate": 0.245
+          },
+          "B_through": {
+            "n": 400,
+            "count": 176,
+            "rate": 0.44
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 201,
+            "rate": 0.5025
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 302,
+            "rate": 0.755
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 160,
+            "rate": 0.4
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 67,
+            "rate": 0.1675
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 1.21345674097538,
+            "positive_count": 368
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.0616162759065628,
+            "positive_count": 210
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 155,
+            "rate": 0.3875
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 85,
+            "rate": 0.2125
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.6219491857290268,
+            "positive_count": 353
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.03279058548854664,
+            "positive_count": 197
+          },
+          "prefix_diverged": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "t_error": {
+            "n": 400,
+            "count": 273,
+            "rate": 0.6825
+          },
+          "recovered_after_error": {
+            "n": 273,
+            "count": 62,
+            "rate": 0.2271062271062271
+          },
+          "lost_after_success": {
+            "n": 127,
+            "count": 123,
+            "rate": 0.968503937007874
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 35,
+            "rate": 0.0875
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 19,
+            "rate": 0.0475
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 109,
+            "rate": 0.2725
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 240,
+            "mean": 0.8728429088989894,
+            "positive_count": 214
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 245,
+            "mean": 0.514413559315156,
+            "positive_count": 212
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 195,
+            "mean": 1.7211538461538463,
+            "positive_count": 166
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.4275,
+            "positive_count": 163
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 4.21375,
+            "positive_count": 194
+          },
+          "final_column_same_row_shift": {
+            "n": 192,
+            "mean": 4.091145833333333,
+            "positive_count": 186
+          },
+          "J_given_previous_correct": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "both_advance": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_correct_B_other": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "open_wrong": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_through": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "B_stay": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "O1_pass": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "step4_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            },
+            "final_pair": {
+              "n": 0,
+              "count": 0,
+              "rate": null
+            }
+          }
+        },
+        "2": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 58,
+            "rate": 0.145
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 127,
+            "rate": 0.3175
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 266,
+            "rate": 0.665
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 191,
+            "rate": 0.4775
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 135,
+            "rate": 0.3375
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 75,
+            "rate": 0.1875
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.450625,
+            "positive_count": 325
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.0228125,
+            "positive_count": 206
+          },
+          "J": {
+            "n": 400,
+            "count": 33,
+            "rate": 0.0825
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 111,
+            "rate": 0.2775
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 44,
+            "rate": 0.11
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 212,
+            "rate": 0.53
+          },
+          "B_through": {
+            "n": 400,
+            "count": 119,
+            "rate": 0.2975
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 147,
+            "rate": 0.3675
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 188,
+            "rate": 0.47
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 125,
+            "rate": 0.3125
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 82,
+            "rate": 0.205
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.49410172015428544,
+            "positive_count": 322
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": -0.010007083415985107,
+            "positive_count": 188
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 97,
+            "rate": 0.2425
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 74,
+            "rate": 0.185
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.360766216032207,
+            "positive_count": 313
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.0073113863542675975,
+            "positive_count": 187
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 78,
+            "rate": 0.195
+          },
+          "t_error": {
+            "n": 400,
+            "count": 367,
+            "rate": 0.9175
+          },
+          "recovered_after_error": {
+            "n": 367,
+            "count": 37,
+            "rate": 0.1008174386920981
+          },
+          "lost_after_success": {
+            "n": 33,
+            "count": 31,
+            "rate": 0.9393939393939394
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 25,
+            "rate": 0.0625
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 22,
+            "rate": 0.055
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 55,
+            "rate": 0.1375
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 275,
+            "mean": 0.3773611151088368,
+            "positive_count": 216
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 303,
+            "mean": 0.291793495662535,
+            "positive_count": 227
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 265,
+            "mean": 1.1632075471698113,
+            "positive_count": 211
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.02125,
+            "positive_count": 156
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.88,
+            "positive_count": 169
+          },
+          "final_column_same_row_shift": {
+            "n": 173,
+            "mean": 1.885115606936416,
+            "positive_count": 147
+          },
+          "J_given_previous_correct": {
+            "n": 271,
+            "count": 29,
+            "rate": 0.1070110701107011
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 271,
+              "count": 29,
+              "rate": 0.1070110701107011
+            },
+            "both_advance": {
+              "n": 271,
+              "count": 105,
+              "rate": 0.3874538745387454
+            },
+            "open_correct_B_other": {
+              "n": 271,
+              "count": 24,
+              "rate": 0.08856088560885608
+            },
+            "open_wrong": {
+              "n": 271,
+              "count": 113,
+              "rate": 0.41697416974169743
+            },
+            "B_through": {
+              "n": 271,
+              "count": 110,
+              "rate": 0.4059040590405904
+            },
+            "B_stay": {
+              "n": 271,
+              "count": 110,
+              "rate": 0.4059040590405904
+            },
+            "O1_pass": {
+              "n": 271,
+              "count": 158,
+              "rate": 0.5830258302583026
+            },
+            "step4_pair": {
+              "n": 271,
+              "count": 19,
+              "rate": 0.07011070110701106
+            },
+            "final_pair": {
+              "n": 271,
+              "count": 37,
+              "rate": 0.13653136531365315
+            }
+          }
+        },
+        "3": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 61,
+            "rate": 0.1525
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 103,
+            "rate": 0.2575
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 286,
+            "rate": 0.715
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 198,
+            "rate": 0.495
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 150,
+            "rate": 0.375
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 66,
+            "rate": 0.165
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.4925,
+            "positive_count": 311
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.149375,
+            "positive_count": 210
+          },
+          "J": {
+            "n": 400,
+            "count": 25,
+            "rate": 0.0625
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 117,
+            "rate": 0.2925
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 37,
+            "rate": 0.0925
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 221,
+            "rate": 0.5525
+          },
+          "B_through": {
+            "n": 400,
+            "count": 133,
+            "rate": 0.3325
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 124,
+            "rate": 0.31
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 179,
+            "rate": 0.4475
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 114,
+            "rate": 0.285
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 76,
+            "rate": 0.19
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.3898228338174522,
+            "positive_count": 292
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": 0.03168971475213766,
+            "positive_count": 212
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 101,
+            "rate": 0.2525
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 81,
+            "rate": 0.2025
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.34056041986681523,
+            "positive_count": 295
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": 0.04248644663952291,
+            "positive_count": 211
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 143,
+            "rate": 0.3575
+          },
+          "t_error": {
+            "n": 400,
+            "count": 375,
+            "rate": 0.9375
+          },
+          "recovered_after_error": {
+            "n": 375,
+            "count": 20,
+            "rate": 0.05333333333333334
+          },
+          "lost_after_success": {
+            "n": 25,
+            "count": 20,
+            "rate": 0.8
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 25,
+            "rate": 0.0625
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 16,
+            "rate": 0.04
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 52,
+            "rate": 0.13
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 286,
+            "mean": 0.3136493159080302,
+            "positive_count": 201
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 299,
+            "mean": 0.26399895340752444,
+            "positive_count": 212
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 250,
+            "mean": 1.2025,
+            "positive_count": 196
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.07125,
+            "positive_count": 157
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.91375,
+            "positive_count": 154
+          },
+          "final_column_same_row_shift": {
+            "n": 178,
+            "mean": 1.9950842696629214,
+            "positive_count": 142
+          },
+          "J_given_previous_correct": {
+            "n": 195,
+            "count": 17,
+            "rate": 0.08717948717948718
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 195,
+              "count": 17,
+              "rate": 0.08717948717948718
+            },
+            "both_advance": {
+              "n": 195,
+              "count": 85,
+              "rate": 0.4358974358974359
+            },
+            "open_correct_B_other": {
+              "n": 195,
+              "count": 13,
+              "rate": 0.06666666666666667
+            },
+            "open_wrong": {
+              "n": 195,
+              "count": 80,
+              "rate": 0.41025641025641024
+            },
+            "B_through": {
+              "n": 195,
+              "count": 92,
+              "rate": 0.4717948717948718
+            },
+            "B_stay": {
+              "n": 195,
+              "count": 72,
+              "rate": 0.36923076923076925
+            },
+            "O1_pass": {
+              "n": 195,
+              "count": 115,
+              "rate": 0.5897435897435898
+            },
+            "step4_pair": {
+              "n": 195,
+              "count": 18,
+              "rate": 0.09230769230769231
+            },
+            "final_pair": {
+              "n": 195,
+              "count": 33,
+              "rate": 0.16923076923076924
+            }
+          }
+        },
+        "4": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 58,
+            "rate": 0.145
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 123,
+            "rate": 0.3075
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 236,
+            "rate": 0.59
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 130,
+            "rate": 0.325
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 172,
+            "rate": 0.43
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 101,
+            "rate": 0.2525
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.2096875,
+            "positive_count": 317
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.094375,
+            "positive_count": 203
+          },
+          "J": {
+            "n": 400,
+            "count": 23,
+            "rate": 0.0575
+          },
+          "both_advance": {
+            "n": 400,
+            "count": 57,
+            "rate": 0.1425
+          },
+          "open_correct_B_other": {
+            "n": 400,
+            "count": 23,
+            "rate": 0.0575
+          },
+          "open_wrong": {
+            "n": 400,
+            "count": 297,
+            "rate": 0.7425
+          },
+          "B_through": {
+            "n": 400,
+            "count": 66,
+            "rate": 0.165
+          },
+          "B_stay": {
+            "n": 400,
+            "count": 105,
+            "rate": 0.2625
+          },
+          "O1_pass": {
+            "n": 400,
+            "count": 103,
+            "rate": 0.2575
+          },
+          "relevant_switch": {
+            "n": 400,
+            "count": 100,
+            "rate": 0.25
+          },
+          "control_switch": {
+            "n": 400,
+            "count": 91,
+            "rate": 0.2275
+          },
+          "t_shift": {
+            "n": 400,
+            "mean": 0.23426926882937552,
+            "positive_count": 284
+          },
+          "t_control_shift": {
+            "n": 400,
+            "mean": -0.003646836243569851,
+            "positive_count": 210
+          },
+          "step4_relevant_switch": {
+            "n": 400,
+            "count": 100,
+            "rate": 0.25
+          },
+          "step4_control_switch": {
+            "n": 400,
+            "count": 91,
+            "rate": 0.2275
+          },
+          "step4_shift": {
+            "n": 400,
+            "mean": 0.23426926882937552,
+            "positive_count": 284
+          },
+          "step4_control_shift": {
+            "n": 400,
+            "mean": -0.003646836243569851,
+            "positive_count": 210
+          },
+          "prefix_diverged": {
+            "n": 400,
+            "count": 187,
+            "rate": 0.4675
+          },
+          "t_error": {
+            "n": 400,
+            "count": 377,
+            "rate": 0.9425
+          },
+          "recovered_after_error": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "lost_after_success": {
+            "n": 0,
+            "count": 0,
+            "rate": null
+          },
+          "step4_pair": {
+            "n": 400,
+            "count": 23,
+            "rate": 0.0575
+          },
+          "step4_pair_final_error": {
+            "n": 400,
+            "count": 18,
+            "rate": 0.045
+          },
+          "final_pair_step4_error": {
+            "n": 400,
+            "count": 53,
+            "rate": 0.1325
+          },
+          "t_shift_unchanged_argmax": {
+            "n": 300,
+            "mean": 0.1988813241571188,
+            "positive_count": 211
+          },
+          "step4_shift_unchanged_argmax": {
+            "n": 300,
+            "mean": 0.1988813241571188,
+            "positive_count": 211
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 228,
+            "mean": 1.0476973684210527,
+            "positive_count": 180
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.03625,
+            "positive_count": 158
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.383125,
+            "positive_count": 159
+          },
+          "final_column_same_row_shift": {
+            "n": 162,
+            "mean": 1.3271604938271604,
+            "positive_count": 126
+          },
+          "J_given_previous_correct": {
+            "n": 145,
+            "count": 20,
+            "rate": 0.13793103448275862
+          },
+          "given_previous_correct": {
+            "J": {
+              "n": 145,
+              "count": 20,
+              "rate": 0.13793103448275862
+            },
+            "both_advance": {
+              "n": 145,
+              "count": 36,
+              "rate": 0.2482758620689655
+            },
+            "open_correct_B_other": {
+              "n": 145,
+              "count": 5,
+              "rate": 0.034482758620689655
+            },
+            "open_wrong": {
+              "n": 145,
+              "count": 84,
+              "rate": 0.5793103448275863
+            },
+            "B_through": {
+              "n": 145,
+              "count": 41,
+              "rate": 0.2827586206896552
+            },
+            "B_stay": {
+              "n": 145,
+              "count": 68,
+              "rate": 0.4689655172413793
+            },
+            "O1_pass": {
+              "n": 145,
+              "count": 61,
+              "rate": 0.4206896551724138
+            },
+            "step4_pair": {
+              "n": 145,
+              "count": 20,
+              "rate": 0.13793103448275862
+            },
+            "final_pair": {
+              "n": 145,
+              "count": 25,
+              "rate": 0.1724137931034483
+            }
+          }
+        }
+      }
+    },
+    "A": {
+      "overall": {
+        "n": 1600,
+        "final_pair": {
+          "n": 1600,
+          "count": 286,
+          "rate": 0.17875
+        },
+        "final_B_correct": {
+          "n": 1600,
+          "count": 569,
+          "rate": 0.355625
+        },
+        "final_O1_correct": {
+          "n": 1600,
+          "count": 967,
+          "rate": 0.604375
+        },
+        "final_B_predicts_open": {
+          "n": 1600,
+          "count": 618,
+          "rate": 0.38625
+        },
+        "final_relevant_switch": {
+          "n": 1600,
+          "count": 660,
+          "rate": 0.4125
+        },
+        "final_control_switch": {
+          "n": 1600,
+          "count": 354,
+          "rate": 0.22125
+        },
+        "final_shift": {
+          "n": 1600,
+          "mean": 1.27609375,
+          "positive_count": 1275
+        },
+        "final_control_shift": {
+          "n": 1600,
+          "mean": 0.003984375,
+          "positive_count": 745
+        },
+        "final_shift_unchanged_argmax": {
+          "n": 940,
+          "mean": 0.8259308510638298,
+          "positive_count": 713
+        },
+        "final_row_shift": {
+          "n": 800,
+          "mean": 1.0096875,
+          "positive_count": 630
+        },
+        "final_column_shift": {
+          "n": 800,
+          "mean": 1.5425,
+          "positive_count": 645
+        },
+        "final_column_same_row_shift": {
+          "n": 694,
+          "mean": 1.6077089337175792,
+          "positive_count": 571
+        }
+      },
+      "by_t": {
+        "1": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 121,
+            "rate": 0.3025
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 173,
+            "rate": 0.4325
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 268,
+            "rate": 0.67
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 150,
+            "rate": 0.375
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 198,
+            "rate": 0.495
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 92,
+            "rate": 0.23
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 2.2128125,
+            "positive_count": 363
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0125,
+            "positive_count": 179
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 202,
+            "mean": 1.2766089108910892,
+            "positive_count": 169
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 1.586875,
+            "positive_count": 174
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 2.83875,
+            "positive_count": 189
+          },
+          "final_column_same_row_shift": {
+            "n": 183,
+            "mean": 2.82103825136612,
+            "positive_count": 172
+          }
+        },
+        "2": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 49,
+            "rate": 0.1225
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 139,
+            "rate": 0.3475
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 230,
+            "rate": 0.575
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 162,
+            "rate": 0.405
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 140,
+            "rate": 0.35
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 82,
+            "rate": 0.205
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.06875,
+            "positive_count": 327
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": 0.0625,
+            "positive_count": 201
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 260,
+            "mean": 0.8211538461538461,
+            "positive_count": 206
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.916875,
+            "positive_count": 163
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.220625,
+            "positive_count": 164
+          },
+          "final_column_same_row_shift": {
+            "n": 175,
+            "mean": 1.2771428571428571,
+            "positive_count": 149
+          }
+        },
+        "3": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 67,
+            "rate": 0.1675
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 131,
+            "rate": 0.3275
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 261,
+            "rate": 0.6525
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 171,
+            "rate": 0.4275
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 163,
+            "rate": 0.4075
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 78,
+            "rate": 0.195
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 1.0996875,
+            "positive_count": 285
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0025,
+            "positive_count": 184
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 237,
+            "mean": 0.7463080168776371,
+            "positive_count": 159
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.97125,
+            "positive_count": 150
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 1.228125,
+            "positive_count": 135
+          },
+          "final_column_same_row_shift": {
+            "n": 172,
+            "mean": 1.302325581395349,
+            "positive_count": 120
+          }
+        },
+        "4": {
+          "n": 400,
+          "final_pair": {
+            "n": 400,
+            "count": 49,
+            "rate": 0.1225
+          },
+          "final_B_correct": {
+            "n": 400,
+            "count": 126,
+            "rate": 0.315
+          },
+          "final_O1_correct": {
+            "n": 400,
+            "count": 208,
+            "rate": 0.52
+          },
+          "final_B_predicts_open": {
+            "n": 400,
+            "count": 135,
+            "rate": 0.3375
+          },
+          "final_relevant_switch": {
+            "n": 400,
+            "count": 159,
+            "rate": 0.3975
+          },
+          "final_control_switch": {
+            "n": 400,
+            "count": 102,
+            "rate": 0.255
+          },
+          "final_shift": {
+            "n": 400,
+            "mean": 0.723125,
+            "positive_count": 300
+          },
+          "final_control_shift": {
+            "n": 400,
+            "mean": -0.0315625,
+            "positive_count": 181
+          },
+          "final_shift_unchanged_argmax": {
+            "n": 241,
+            "mean": 0.5316390041493776,
+            "positive_count": 179
+          },
+          "final_row_shift": {
+            "n": 200,
+            "mean": 0.56375,
+            "positive_count": 143
+          },
+          "final_column_shift": {
+            "n": 200,
+            "mean": 0.8825,
+            "positive_count": 157
+          },
+          "final_column_same_row_shift": {
+            "n": 164,
+            "mean": 0.926829268292683,
+            "positive_count": 130
+          }
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "J_on_common_previous_correct": {
+      "C1_C2": {
+        "C1": {
+          "n": 73,
+          "count": 2,
+          "rate": 0.0273972602739726
+        },
+        "C2": {
+          "n": 73,
+          "count": 6,
+          "rate": 0.0821917808219178
+        }
+      },
+      "C1_C6": {
+        "C1": {
+          "n": 77,
+          "count": 2,
+          "rate": 0.025974025974025976
+        },
+        "C6": {
+          "n": 77,
+          "count": 11,
+          "rate": 0.14285714285714285
+        }
+      },
+      "C2_C6": {
+        "C2": {
+          "n": 371,
+          "count": 30,
+          "rate": 0.08086253369272237
+        },
+        "C6": {
+          "n": 371,
+          "count": 40,
+          "rate": 0.1078167115902965
+        }
+      }
+    },
+    "C2_minus_C1": {
+      "J_pp": 8.5,
+      "counts_C1_to_C2": {
+        "0->0": 1430,
+        "0->1": 152,
+        "1->0": 16,
+        "1->1": 2
+      },
+      "J_ci95_pp": [
+        7.124999999999999,
+        10.0
+      ]
+    },
+    "bootstrap": {
+      "seed": 47761215,
+      "draws": 10000,
+      "strata": 80,
+      "groups_per_stratum": 20,
+      "percentile95_percent": {
+        "A.final_pair": [
+          16.0625,
+          19.75
+        ],
+        "C1.J": [
+          0.625,
+          1.625
+        ],
+        "C1.step4_pair": [
+          0.25,
+          1.0
+        ],
+        "C1.final_pair": [
+          15.812499999999998,
+          19.375
+        ],
+        "C2.J": [
+          8.3125,
+          11.0
+        ],
+        "C2.step4_pair": [
+          3.125,
+          4.9375
+        ],
+        "C2.final_pair": [
+          13.875000000000002,
+          17.3125
+        ],
+        "C6.J": [
+          11.5625,
+          14.4375
+        ],
+        "C6.step4_pair": [
+          5.625,
+          7.9375
+        ],
+        "C6.final_pair": [
+          17.0625,
+          20.75
+        ],
+        "C2.J-C1.J": [
+          7.124999999999999,
+          10.0
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Only confirm C2.J-C1.J is primary. Intervals reflect map sampling, not training seeds.",
+    "J is joint B=s and O1=q. Prefix and previous-step checks use B and O1, t>1 only.",
+    "Shift = margin(B) - margin(O1), control = margin(O2) - margin(O1). Margin is logit(blocked truth) - logit(open truth) at that step.",
+    "Final uses only the differing endpoint digit. Column logits condition on each greedy row. Same-row subset matches predicted prefixes, not necessarily true rows.",
+    "Recovery and loss require t<4 and a failed or successful t pair, respectively. Each counts any later state-head recovery or loss, excluding the digit decoder."
+  ]
+}
