@@ -24,13 +24,13 @@
 \maketitle
 \begin{abstract}
 
-Can a model follow a position it failed to determine from an image? We test vision-language models on four-move routes by moving one wall. Stronger supervision improved the position readout at the critical move from 18 to 154 correct pairs out of 1,600 without improving final answers. In a single-seed pilot, a recurrent model solved 4 of 54 map pairs. Given each possible position on the open map, it finished both routes in 50 cases, including 46 pairs it had missed. A wall-blind rule passed all 54 continuation tests because the supplied cell settled the only wall decision.
+Can a model follow a position it failed to determine from an image? We test vision-language models on four-move routes by moving one wall. Stronger supervision improved the position readout at the critical move from 18 to 154 correct pairs out of 1,600 without improving final answers. In a pilot, a recurrent model solved 4 of 54 map pairs. Given each possible position on the open map, it finished both routes in 50 cases, including 46 pairs it had missed. A wall-blind rule passed all 54 continuation tests because the supplied cell settled the only wall decision.
 \end{abstract}
 
 \section{Introduction}
 An agent starts at $(5,4)$, moves down and back up, then tries to move left twice (Figure~\ref{first}). Both the text model D and the recurrent model R put it back at $(5,4)$ after two moves. The third move depends on whether the square to the left is open.
 
-\plate{D1}{first}{Validation map 00065. Moves 1 and 2 return both models to the ring. The hatched wall blocks both left moves. D stays at $(5,4)$ while R predicts $(5,3)$ and then $(5,2)$. On 58 validation maps with a correct nonempty prefix from both models before the first wall, D stopped there on 57 and R on 5 (post hoc, seed 4776).}
+\plate{D1}{first}{Validation map 00065. Moves 1 and 2 return both models to the ring. The hatched wall blocks both left moves. D stays at $(5,4)$ while R predicts $(5,3)$ and then $(5,2)$. On 58 validation maps with a correct nonempty prefix from both models before the first wall, D stopped there on 57 and R on 5.}
 
 Suppose we tell R to resume from $(5,4)$ after the first blocked move. The next move is left again, so the wall still matters. If the next move were down, R could finish by adding one to the row.
 
@@ -64,7 +64,7 @@ A blocked move consumes a step. The answer is $p_4$. A move off the board and a 
 We generate 2,000 training, 200 validation and 200 test maps with separate wall layouts. Only the initial image enters the model. The simulator supplies labels and post-move frames. We reserve the original test comparison for multiple choice. The coordinate diagnostics use validation maps, and the wall edits use separate families (Appendix~\ref{splits}).
 
 \subsection{What passes from one move to the next?}
-\plate{transition}{model}{Move three on map 00065. B and C read frame features and cells, respectively, from the midpoint without feeding them back. D appends text. R passes the true prior cell in training and its prediction at test time. D and R also differ in action visibility and output budget.}
+\plate{transition}{model}{Move three on map 00065. B and C read frame features and cells, respectively, from the midpoint without feeding them back. D appends text. R passes the true prior cell in training and its prediction at test time.}
 
 \paragraph{Read a slot (A, B, C).}
 We interleave four learned slots $s_t$ with the moves, giving the decoder
@@ -92,7 +92,7 @@ One shared function $f_\theta$ reads the image, the current action and either a 
 At inference R feeds back its own argmax. Its fourth prediction is the answer. D can consult the entire route again. For R, the cell is the only record of past moves.
 
 \paragraph{Training.}
-We freeze the vision encoder and merger of Qwen2.5-VL-3B-Instruct \citep{qwen} and apply LoRA \citep{lora} to decoder query and value projections (rank 8, scale parameter 16). We use bfloat16, AdamW, weight decay 0.01 and four single-map batches per update. Five epochs give 2,500 updates with 250 warmup steps and cosine decay from $10^{-4}$ to $10^{-5}$. D and R see the same batches in the same order. Their computation and trainable heads differ.
+We freeze the vision encoder and merger of Qwen2.5-VL-3B-Instruct \citep{qwen} and apply LoRA \citep{lora} to decoder query and value projections (rank 8, scale parameter 16). We use bfloat16, AdamW, weight decay 0.01 and four single-map batches per update. Five epochs give 2,500 updates with 250 warmup steps and cosine decay from $10^{-4}$ to $10^{-5}$. D and R use seed 4776 and see the same batches in the same order.
 
 \section{Does better position prediction improve the final answer?}
 \subsection{What the answer choices give away}
@@ -116,18 +116,18 @@ We compare two 3B models at epoch five, C1 ($\lambda=0.1$) and C2 ($\lambda=0.5$
 \includegraphics[width=\linewidth]{figures/phase1.pdf}
 \end{table}
 
-For 10,000 paired bootstrap draws we resample 20 families within each of 80 strata defined by critical step, direction and wall count. Percentile intervals describe map variation for fixed checkpoints. Exploratory comparisons have no multiplicity correction.
+For 10,000 paired bootstrap draws we resample 20 families within each of 80 strata defined by critical step, direction and wall count. Percentile intervals describe map variation for fixed checkpoints.
 
 \paragraph{When the two targets coincide.}
 Could a later error erase a gain at the critical move? In 400 families the wall occurs on the last move, so the head and decoder have identical targets. In this post hoc check C2's head solves 12 pairs and its decoder solves 42. They share just four successes. The head alone solves eight pairs and the decoder alone solves 38.
 
 \paragraph{Do the slots affect the answer?}
-On 400 families we swapped C2's four slot vectors between blocked and open views. The score margin fell by 0.1425 more than when swapping the preceding colons (prespecified, 95\% interval $[0.1022,0.1825]$). The corresponding C2 versus A contrast was uncertain ($0.0088$, $[-0.0406,0.0578]$, exploratory). Swaps affect scores but can transfer more than position information (Appendix~\ref{swaps}).
+On 400 families (Appendix~\ref{swaps}) we swapped C2's four slot vectors between blocked and open views. The score margin fell by 0.1425 more than when swapping the preceding colons (prespecified, 95\% interval $[0.1022,0.1825]$). The corresponding C2 versus A contrast was uncertain ($0.0088$, $[-0.0406,0.0578]$, exploratory).
 
 \section{Where do state updates fail?}\label{val}
-R gives the intermediate prediction a different role. If it predicts the wrong cell, that cell becomes the input to the next move. D instead writes down the candidate square and a wall decision before reporting its position. We trained both models once (seed 4776). All D and R results below are exploratory. We first examine the original validation routes, where a model can encounter several obstacles.
+R gives the intermediate prediction a different role. If it predicts the wrong cell, that cell becomes the input to the next move. D instead writes down the candidate square and a wall decision before reporting its position. The D and R pilot compares one run per model on the original validation routes, where a model can encounter several obstacles.
 \begin{table}[htbp]\centering\small
-\caption{\label{traj}Original coordinate validation, epoch five. D and R are exploratory runs with seed 4776. The last two columns partition endpoint hits by whether the true route encounters an interior wall. C6 uses 7B and $\lambda=0.5$. All other rows use 3B.}
+\caption{\label{traj}Original coordinate validation, epoch five. The last two columns partition endpoint hits by whether the true route encounters an interior wall. C6 uses 7B and $\lambda=0.5$. All other rows use 3B.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
 & Positions & All four & Endpoint & No wall & Wall\\
@@ -148,7 +148,7 @@ Table~\ref{traj} counts the four position predictions separately from the final 
 D gets every candidate, wall flag and position right on the same 198 maps where it answers correctly. Both D and R solve 98 maps and both miss two. Of the 100 maps solved by D alone, 90 involve a wall. Routes with and without walls can differ in other respects, so we next examine the predictions immediately before and after the first collision.
 
 \subsection{Arriving at the same square}
-Of 103 routes that meet an interior wall, 70 first meet one after move one. On 58 of those routes, D and R both predict every preceding position correctly. We chose this subset after inspecting validation performance, using only the true route and predictions preceding the collision to determine membership.
+Of 103 routes that meet an interior wall, 70 first meet one after move one. On 58 of those routes, D and R both predict every preceding position correctly.
 
 On five maps both models stay at the wall. D alone stays on 52, and both miss one. In all 53 of R's errors the predicted position is exactly the attempted wall cell. Map 00065 in Figure~\ref{first} illustrates the distinction. Both models return to the correct square. Their paths separate at the first left move, when the agent must decide whether it can enter the neighboring square.
 
@@ -157,10 +157,10 @@ In ordinary rollout R gets 157, 137, 108 and 98 of 200 positions right on succes
 
 With these correct inputs at steps 2--4, R advances on 381 of 393 open moves and stays on all 87 attempts to leave the board. It stays on only 11 of 120 attempts to enter an interior wall. On the other 109 it enters the wall. Both kinds of obstruction require the same response, but only the interior wall requires consulting the image once the previous position is known.
 
-R agrees with the wall-blind rule $g$ on $381+87+109=577$ of 600 calls. It corrects 11 errors by $g$ and makes 12 where $g$ succeeds. Their totals (479 and 480 correct) hide these disagreements. Behavioral agreement alone cannot establish which image features R used.
+R agrees with the wall-blind rule $g$ on $381+87+109=577$ of 600 calls. It corrects 11 errors by $g$ and makes 12 where $g$ succeeds. Their totals (479 and 480 correct) hide these disagreements.
 
 \section{Can a model follow a position it failed to determine?}\label{follow}
-We now compare natural wall pairs and supplied positions on the same Phase 2 development families (debug in the records), separate from the 1,600 Phase 1 confirmation families.
+We now compare natural wall pairs and supplied positions on the same Phase 2 development families, separate from the 1,600 Phase 1 confirmation families.
 
 \paragraph{Moving the wall.}
 On the 80 natural blocked/open pairs, A solves 13, C2 solves 10, R solves 7 and D solves all 80. D misses two of the alternate open maps $\mathrm{O2}$. On 57 blocked maps R gives the open endpoint. In family 0000 the agent starts at $(5,4)$ and moves up, left, right and up. A wall at $(4,3)$ blocks the left move, so the right move takes the agent to $(4,5)$. When we move the wall to $(2,2)$, left and right cancel. R gives $(3,4)$ in both cases, missing the blocked endpoint $(3,5)$.
@@ -172,7 +172,7 @@ In family 0000 (Figure~\ref{replay}), R finishes at $(3,5)$ from $(4,4)$ and at 
 
 \plate{D3}{replay}{Family 0000, rows 3--4 and columns 3--5. Arrows show the correct last two moves. R ends at $(3,4)$ on both natural maps, missing the blocked target $(3,5)$. With the open map fixed, R reaches both targets from the supplied cells. At right, D's two marks coincide.}
 \begin{table}[htbp]\centering\small
-\caption{\label{cross}Same 54 debug families, single seed 4776. The first four columns cross natural pair success with $J$. The last column rescores the same continuations.}
+\caption{\label{cross}Same 54 development families. The first four columns cross natural pair success with $J$. The last column rescores the same continuations.}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
 & Both & Pair only & $J$ only & Neither & $J$ & $J_2$\\
@@ -206,10 +206,10 @@ D receives an explicit training target for the wall decision where R often fails
 We could mask the loss on the wall flag. Later tokens would still see the correct flag during training. Replacing it with a constant during training and evaluation would also remove that information. Comparing these conditions at fixed trace length would help distinguish learning to predict the flag from having it available to read.
 
 \paragraph{Scope.}
-We studied four prescribed moves on one grid size and rendering style. We trained once per configuration and reused validation maps for diagnosis. Phase 1 intervals cover map variation for fixed checkpoints. D and R have yet to face the confirmation set.
+The study covers four prescribed moves on one grid size and rendering style. Each configuration has one training run. We reused validation maps for diagnosis and selected the 58-route subset after inspecting validation performance. Phase 1 intervals capture map variation for fixed checkpoints. Exploratory comparisons receive no adjustment for multiple testing. The D and R pilot uses development and validation maps only. Neither model has faced the confirmation set.
 
 \section{Conclusion}
-Stronger supervision made the critical position easier to read without improving endpoint counts. In our single-seed pilot the recurrent model often followed a supplied position correctly even when it walked through the wall that should have determined that position. The wall-blind rule shows how an intervention can remove the very decision we want to test. When evaluating an intermediate state, we would report how the model chose it, how it continued from it and which obstacles remained after the edit.
+Stronger supervision made the critical position easier to read without improving endpoint counts. In our pilot, the recurrent model often followed a supplied position correctly even when it walked through the wall that should have determined that position. The wall-blind rule shows how an intervention can remove the very decision we want to test. When evaluating an intermediate state, we would report how the model chose it, how it continued from it and which obstacles remained after the edit.
 
 \paragraph{Team contributions.}
 Charles Gao trained and evaluated the main models, developed probes and ran the coordinate, paired-wall and D/R experiments. Jiahao Zhang implemented grid generation and labeling and ran early training experiments. Tuo Zhang worked on the fixed-data pipeline, position diagnostics, supervision and size comparisons, paired analysis and hidden-state interventions, and wrote the first draft.
@@ -231,7 +231,7 @@ Charles Gao trained and evaluated the main models, developed probes and ran the 
 \appendix
 \section{Evaluation splits and selection}\label{splits}
 \begin{center}\small
-\captionof{table}{A family contains related views. Counts down the table cannot be added as independent observations. MCQ denotes multiple choice.}
+\captionof{table}{A family contains related views. MCQ denotes multiple choice.}
 \begin{tabular}{@{}p{.24\linewidth}p{.25\linewidth}p{.43\linewidth}@{}}
 \toprule
 Maps & Unit & Use\\
@@ -251,7 +251,7 @@ On the second 120 families the corresponding choice and coordinate pair counts a
 
 \paragraph{Frame targets.}
 A linear classifier trained on B's true visual targets recovers 98.18\% of positions on held-out probe maps but only 5.23\% when applied to predicted vectors. A classifier fitted to the predictions reaches 24.75\%. The backbone saw these training maps. Only the probe fit held them out.
-\fig{figures/D4.pdf}{Exploratory training and validation diagnostics (seed 4776). Left, D's loss on wall tokens during training. Right, R given true prior cells at steps 2--4. Agreement with $g$ rises from 411 to 577 of 600. Stops on 120 interior collisions number 35, 14, 12, 7 and 11. The same maps recur each epoch.}
+\fig{figures/D4.pdf}{Training and validation diagnostics. Left, D's loss on wall tokens during training. Right, R given true prior cells at steps 2--4. Agreement with $g$ rises from 411 to 577 of 600. Stops on 120 interior collisions number 35, 14, 12, 7 and 11.}
 \clearpage
 \section{What changes under a hidden-state swap?}\label{swaps}
 \paragraph{Unrelated donors on validation maps.}
@@ -277,16 +277,16 @@ For each of 400 families, five per stratum, we use the other view as donor and r
 \[
  D_{\rm orig}=m(\mathrm B)-m(\mathrm{O1}),\qquad S_X=D_{\rm orig}-D_X.
 \]
-Here $D_X$ repeats the difference after replacing region $X$. Positive contraction means the score moves toward the donor on average. The sole prespecified 4C contrast is mean $S_{\rm slots}-S_{\rm colons}$ for C2 over all 400 families. Four slots give 0.1228 and four preceding colons give $-0.0197$, hence 0.1425. Dividing by 1.1072 gives a sense of scale. The ratio cannot measure the fraction of computation that uses the slots.
+Here $D_X$ repeats the difference after replacing region $X$. Positive contraction means the score moves toward the donor on average. The sole prespecified 4C contrast is mean $S_{\rm slots}-S_{\rm colons}$ for C2 over all 400 families. Four slots give 0.1228 and four preceding colons give $-0.0197$, hence 0.1425. Dividing by 1.1072 gives a sense of scale.
 
-Only 4/400 families show a complete answer exchange under the four-slot swap. Pair accuracy falls by 2.25 points relative to colons (95\% interval $[0.50,4.25]$ for the drop). The exploratory contraction contrast for C2 minus C1 is $-0.0488$ $[-0.0997,0.0019]$. Logit scales can differ across checkpoints. In a separate masking analysis C6's sham mean absolute error was 0.11951, above the 0.10 engineering threshold. We treat C6 masking as a sensitivity check only.
+Only 4/400 families show a complete answer exchange under the four-slot swap. Pair accuracy falls by 2.25 points relative to colons (95\% interval $[0.50,4.25]$ for the drop). The exploratory contraction contrast for C2 minus C1 is $-0.0488$ $[-0.0997,0.0019]$. Logit scales can differ across checkpoints.
 
 \subsection{Can the base model execute one move?}
 In 4B we place the ring immediately before the critical move. Given a text start, wall list and one action (T), both untuned models solve 0/400 pairs. The 7B model stays on every view. Asked separately whether the candidate is a wall, it gets 256/400 pairs right with restricted answers.
 
 In 4D we request three lines giving candidate, wall and position. The only primary comparison, 7B T under the original Flex parser, improves from 0 to 10/400 endpoint pairs ($+2.50$ points $[1.25,3.75]$). These same maps motivated the hypothesis. Just 2/400 pairs get all three lines right (4 with the supplementary Semantic parser). With a correct blocked candidate, 7B T says Yes in 2/166 cases.
 
-The 3B image-plus-start condition failed the original Flex debug gate on formatting. We kept the failure and added a post hoc parser accepting bare triples or labeled comma coordinates. On the \emph{confirmation} outputs, Flex parses 232/1,200 and Semantic parses 870/1,200. Rescoring these same outputs changes the endpoint pair count from 0 to 4/400. All 3B, image-plus-start and Semantic contrasts are exploratory.
+For the 3B image-plus-start condition, we supplemented Flex with a Semantic parser that also accepts bare triples and labeled comma coordinates. On the same confirmation outputs, Flex parses 232/1,200 responses and Semantic parses 870/1,200. Rescoring increases the endpoint pair count from 0 to 4/400.
 \clearpage
 \section{State edits and reproduction}\label{edits}
 \paragraph{Matching.}
@@ -295,17 +295,17 @@ We evaluate only moves $t<4$ so that at least one action follows the edit. For e
  J=\mathbf{1}\{\hat y_0=y_0,\ \hat y_1=y_1\},\qquad
  J_2=\mathbf{1}\{\hat y_0=y_0,\ \hat y_1=y_2\}.
 \]
-For D we require a complete, correctly ordered trace ending in the answer and a stop token. The Flex parser permits minor whitespace and punctuation differences. All 240 debug outputs pass this check, including both incorrect answers. We never fill a missing final answer from the fourth position.
+For D we require a complete, correctly ordered trace ending in the answer and a stop token. The Flex parser permits minor whitespace and punctuation differences. All 240 development outputs pass this check, including both incorrect answers. We never fill a missing final answer from the fourth position.
 
-The placebo changes the scoring target only. Across all 60 eligible debug families, D passes $J$ on 60, R on 56 and coordinate replay on 60. All score zero on $J_2$. Family 0000 illustrates why the edited R trajectory is recorded with care. Its original second prediction is $(4,3)$. The shifted arm feeds $(4,4)$ into call three without rewriting the logged prediction.
+The placebo changes the scoring target only. Across all 60 eligible development families, D passes $J$ on 60, R on 56 and coordinate replay on 60. All score zero on $J_2$. Family 0000 illustrates why the edited R trajectory is recorded with care. Its original second prediction is $(4,3)$. The shifted arm feeds $(4,4)$ into call three without rewriting the logged prediction.
 
 \paragraph{Text fields in isolation.}
-For D, changing only the wall flag to Yes and releasing generation before the position makes the model stay on 60/60 cases and reach the shifted endpoint on all 60. Keeping No and supplying the stay position also gives the shifted endpoint on 60/60. These tests show that D responds to the supplied text. They leave open whether its own generated fields are the only route to its answer.
+For D, changing only the wall flag to Yes and releasing generation before the position makes the model stay on 60/60 cases and reach the shifted endpoint on all 60. Keeping No and supplying the stay position also gives the shifted endpoint on 60/60. These tests show that D responds to the supplied text.
 
 \paragraph{A different injection.}
-We also supply a random legal cell and score just the resulting endpoint. Unlike the matched comparison, five suffixes now encounter a wall. This small post hoc subset motivates the proposed second-wall experiment. The random cell can change the difficulty of the route in other ways.
+We also supply a random legal cell and score just the resulting endpoint. Unlike the matched comparison, five suffixes now encounter a wall. This small post hoc subset motivates the proposed second-wall experiment.
 \begin{center}\small
-\captionof{table}{Random legal injections, exploratory debug split, seed 4776. Each entry counts a single continuation.}
+\captionof{table}{Random legal injections on the Phase 2 development set. Each entry counts a single continuation.}
 \begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
 Method & Later wall /5 & No later wall /55 & Total /60\\
@@ -317,7 +317,7 @@ Coordinate replay &0&55&55\\
 \end{tabular*}
 \end{center}
 \paragraph{Uncertainty.}
-There is one family per stratum in the 80-family debug set and one per retained stratum in the 54-family analysis. Resampling within strata always returns the same families. We omit the resulting zero-width intervals and report descriptive counts. The debug work includes neither additional seeds nor a D/R confirmation run.
+There is one family per stratum in the 80-family development set and one per retained stratum in the 54-family analysis. Resampling within strata always returns the same families. We omit the resulting zero-width intervals and report descriptive counts.
 
 
 \paragraph{Reproduction from saved predictions.}

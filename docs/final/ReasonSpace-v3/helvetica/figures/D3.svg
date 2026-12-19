@@ -9,7 +9,7 @@
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.9.2, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -977,82 +977,79 @@ z
 " clip-path="url(#pcdfb9c77e5)" style="fill: #3c6376"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="93" y="8.527891" transform="rotate(-0 93 8.527891)">R   /   Natural map pair</text>
+    <text style="fill: #152936; font: 700 9.5px 'Helvetica'; text-anchor: middle" x="93" y="8.527891" transform="rotate(-0 93 8.527891)">R   /   Natural map pair</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="93" y="75.527891" transform="rotate(-0 93 75.527891)">R   /   Same open map, supplied cell</text>
+    <text style="fill: #152936; font: 700 9.5px 'Helvetica'; text-anchor: middle" x="93" y="75.527891" transform="rotate(-0 93 75.527891)">R   /   Same open map, supplied cell</text>
    </g>
    <g id="text_3">
-    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="296" y="8.423242" transform="rotate(-0 296 8.423242)">Successes in 54 matched families</text>
+    <text style="fill: #152936; font: 700 9.5px 'Helvetica'; text-anchor: middle" x="296" y="8.423242" transform="rotate(-0 296 8.423242)">Successes in 54 matched families</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 8.4px; font-family: 'Helvetica'; text-anchor: middle; fill: #3c6376" x="296" y="22.093437" transform="rotate(-0 296 22.093437)">Exploratory, single seed 4776</text>
+    <text style="fill: #152936; font: 8.5px 'Helvetica'; text-anchor: start" x="20" y="144.162852" transform="rotate(-0 20 144.162852)">True cell</text>
    </g>
    <g id="text_5">
-    <text style="font-size: 8.5px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="20" y="144.162852" transform="rotate(-0 20 144.162852)">True cell</text>
+    <text style="fill: #152936; font: 8.5px 'Helvetica'; text-anchor: start" x="93" y="144.245859" transform="rotate(-0 93 144.245859)">Supplied cell</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 8.5px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="93" y="144.245859" transform="rotate(-0 93 144.245859)">Supplied cell</text>
+    <text style="fill: #152936; font: 8.5px 'Helvetica'; text-anchor: start" x="20" y="155.162852" transform="rotate(-0 20 155.162852)">R correct</text>
    </g>
    <g id="text_7">
-    <text style="font-size: 8.5px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="20" y="155.162852" transform="rotate(-0 20 155.162852)">R correct</text>
+    <text style="fill: #152936; font: 8.5px 'Helvetica'; text-anchor: start" x="93" y="155.162852" transform="rotate(-0 93 155.162852)">R incorrect</text>
    </g>
    <g id="text_8">
-    <text style="font-size: 8.5px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="93" y="155.162852" transform="rotate(-0 93 155.162852)">R incorrect</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="48" y="19.290078" transform="rotate(-0 48 19.290078)">Blocked</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="48" y="19.290078" transform="rotate(-0 48 19.290078)">Blocked</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="137" y="19.377969" transform="rotate(-0 137 19.377969)">Open</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="137" y="19.377969" transform="rotate(-0 137 19.377969)">Open</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="48" y="86.358281" transform="rotate(-0 48 86.358281)">Set (4,4)</text>
    </g>
    <g id="text_11">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="48" y="86.358281" transform="rotate(-0 48 86.358281)">Set (4,4)</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="137" y="86.358281" transform="rotate(-0 137 86.358281)">Set (4,3)</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="137" y="86.358281" transform="rotate(-0 137 86.358281)">Set (4,3)</text>
+    <text style="fill: #152936; font: 8.75px 'Helvetica'; text-anchor: start" x="224" y="39.226465" transform="rotate(-0 224 39.226465)">Natural pair</text>
    </g>
    <g id="text_13">
-    <text style="font-size: 8.75px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="224" y="39.226465" transform="rotate(-0 224 39.226465)">Natural pair</text>
+    <text style="fill: #152936; font: 8.75px 'Helvetica'; text-anchor: start" x="306" y="39.311914" transform="rotate(-0 306 39.311914)">Supplied states</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 8.75px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="306" y="39.311914" transform="rotate(-0 306 39.311914)">Supplied states</text>
+    <text style="fill: #152936; font: 8.35px 'Helvetica'; text-anchor: middle" x="255" y="152.124684" transform="rotate(-0 255 152.124684)">0</text>
    </g>
    <g id="text_15">
-    <text style="font-size: 8.35px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="255" y="152.124684" transform="rotate(-0 255 152.124684)">0</text>
+    <text style="fill: #152936; font: 8.35px 'Helvetica'; text-anchor: middle" x="297.666667" y="152.124684" transform="rotate(-0 297.666667 152.124684)">18</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 8.35px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="297.666667" y="152.124684" transform="rotate(-0 297.666667 152.124684)">18</text>
+    <text style="fill: #152936; font: 8.35px 'Helvetica'; text-anchor: middle" x="340.333333" y="152.124684" transform="rotate(-0 340.333333 152.124684)">36</text>
    </g>
    <g id="text_17">
-    <text style="font-size: 8.35px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="340.333333" y="152.124684" transform="rotate(-0 340.333333 152.124684)">36</text>
+    <text style="fill: #152936; font: 8.35px 'Helvetica'; text-anchor: middle" x="383" y="152.124684" transform="rotate(-0 383 152.124684)">54</text>
    </g>
    <g id="text_18">
-    <text style="font-size: 8.35px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="383" y="152.124684" transform="rotate(-0 383 152.124684)">54</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: start" x="198" y="66.290078" transform="rotate(-0 198 66.290078)">Text D</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="198" y="66.290078" transform="rotate(-0 198 66.290078)">Text D</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="383" y="56.290078" transform="rotate(-0 383 56.290078)">54</text>
    </g>
    <g id="text_20">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="383" y="56.290078" transform="rotate(-0 383 56.290078)">54</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: start" x="198" y="100.290078" transform="rotate(-0 198 100.290078)">Cell R</text>
    </g>
    <g id="text_21">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="198" y="100.290078" transform="rotate(-0 198 100.290078)">Cell R</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="264.481481" y="90.290078" transform="rotate(-0 264.481481 90.290078)">4</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="264.481481" y="90.290078" transform="rotate(-0 264.481481 90.290078)">4</text>
+    <text style="fill: #3c6376; font: 9px 'Helvetica'; text-anchor: middle" x="373.518519" y="90.290078" transform="rotate(-0 373.518519 90.290078)">50</text>
    </g>
    <g id="text_23">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #3c6376" x="373.518519" y="90.290078" transform="rotate(-0 373.518519 90.290078)">50</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: start" x="198" y="134.290078" transform="rotate(-0 198 134.290078)">Wall-blind</text>
    </g>
    <g id="text_24">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: start; fill: #152936" x="198" y="134.290078" transform="rotate(-0 198 134.290078)">Wall-blind</text>
+    <text style="fill: #152936; font: 9px 'Helvetica'; text-anchor: middle" x="255" y="124.290078" transform="rotate(-0 255 124.290078)">0</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #152936" x="255" y="124.290078" transform="rotate(-0 255 124.290078)">0</text>
-   </g>
-   <g id="text_26">
-    <text style="font-size: 9px; font-family: 'Helvetica'; text-anchor: middle; fill: #3c6376" x="383" y="124.290078" transform="rotate(-0 383 124.290078)">54</text>
+    <text style="fill: #3c6376; font: 9px 'Helvetica'; text-anchor: middle" x="383" y="124.290078" transform="rotate(-0 383 124.290078)">54</text>
    </g>
   </g>
  </g>

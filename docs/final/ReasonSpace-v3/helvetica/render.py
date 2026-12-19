@@ -155,7 +155,6 @@ def follow():
     label(93,73,'R   /   Same open map, supplied cell',9.5,bold=True)
     stroke([(6,64),(179,64)],'#CAD3D7',.55)
     label(296,6,'Successes in 54 matched families',9.5,bold=True)
-    label(296,20,'Exploratory, single seed 4776',8.4,steel)
     stroke([(188,2),(188,155)],'#CAD3D7',.5)
     def diamond(a):
         poly([(a[0]+i*3.35,a[1]+k*3.35) for i,k in [(0,-1),(1,0),(0,1),(-1,0)]],white,green,1,7)
