@@ -4,7 +4,7 @@ import csv, json
 from collections import Counter
 
 root = Path(__file__).resolve().parent
-base = root / 'evidence/experiments/noema'
+base = root.parent / 'noema'
 debug = base/'debug'
 def rows(path):
     return list(map(json.loads, path.read_text().splitlines()))
