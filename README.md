@@ -39,7 +39,7 @@ src/
 data/            Fixed input images and labels
 outputs/         Checkpoints, caches, logs, and predictions; Git-ignored
 tests/           Data, model, resume, diagnostics, and coordinate-label tests
-docs/            Proposal, experiment plan, data schema, and report outline
+docs/            Proposal, experiment plan, data schema, and final report
 experiments/     Core results, diagnostics, historical reports and release checksums
 requirements.txt One dependency specification
 ```
@@ -136,7 +136,7 @@ python -m src.train --condition A_answer --data-dir data/train-v2 \
   --dtype bfloat16 --gradient-checkpointing
 ```
 
-This is an engineering fitting test, not a claimed accuracy improvement. Only scale up after checking the training loss and whether the eight original examples can be fitted. Keep held-out data separate from final confirmation data. Explicit `--rank`, `--alpha`, and `--lora-targets q_proj,k_proj,v_proj,o_proj` options control adapters; no settings are silently inherited from old output directories.
+Use this eight-map run to check whether the model can fit a small sample. The full experiments in the [final report](docs/final/ReasonSpace-v4.9.8/ReasonSpace-v4.9.8.pdf) used `--rank 8 --alpha 16 --lora-targets q_proj,v_proj`. See the [multiple-choice configuration](experiments/core/A_n2000_e5_cosine/run.json) and [coordinate training script](experiments/ablations/train.sh) for the full schedules.
 
 The loader selects `train.jsonl` for this dataset. A/B/C use the same rows and
 training loop. `--limit 8` selects eight fixed training examples for debugging;
@@ -187,7 +187,7 @@ Training used original maps. The [wall-pair evaluation](experiments/diagnostics/
 
 - [Proposal PDF](docs/proposal/reasonspace_proposal.pdf) and [editable source](docs/proposal/README.md)
 - [Experiment design](docs/experiment_plan.md)
-- [Final-report outline](docs/final/outline.md)
+- [Final report (PDF)](docs/final/ReasonSpace-v4.9.8/ReasonSpace-v4.9.8.pdf) · [Reproduction guide](experiments/checks/README.md)
 - [Historical results](experiments/historical/grid-training-results/README.md)
 
-The final report is separate from the proposal: 4–6 main pages plus references, reproducible code, actual contributions, and limitations. The supplied handout gives December 14, 2:00 pm as the deadline. Team: Charles Gao, Tuo Zhang, and Jiahao Zhang.
+Charles Gao, Tuo Zhang and Jiahao Zhang describe their contributions on page 8 of the report.

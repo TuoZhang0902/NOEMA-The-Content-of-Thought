@@ -37,4 +37,4 @@ Inspect the generated PDF before replacing the tracked PDF. Keep build artifacts
 
 ## Final report
 
-The separate [final-report outline](../final/outline.md) gives the 4–6-page structure, equations/algorithm, result-table schemas, and required contribution/provenance section. Replace placeholders with measured results, not proposal expectations.
+The [final report](../final/ReasonSpace-v4.9.8/ReasonSpace-v4.9.8.pdf) presents the experiments and findings. The [reproduction guide](../../experiments/checks/README.md) links to the supporting records.

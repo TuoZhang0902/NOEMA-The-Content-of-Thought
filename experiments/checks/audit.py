@@ -1,7 +1,6 @@
 """Descriptive follow-up from frozen records. No fitting or inference."""
-import json,sys,os
+import json, os
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parent/'checks'))
 from v3 import root, debug, rows, cell, walk, base
 
 def endpoint_check():

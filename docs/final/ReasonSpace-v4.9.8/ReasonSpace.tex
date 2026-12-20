@@ -23,17 +23,17 @@
 \raggedbottom
 \maketitle
 \begin{abstract}
-When we trace a route in our minds, we keep track of where we are and which obstacles lie ahead. Can a vision-language model do both? We fine-tuned Qwen2.5-VL-3B-Instruct to predict an agent's final position after four moves on a grid. Predicting scene features or positions at each step gave no clear gain in multiple-choice accuracy. We then moved one wall to create 1,600 map pairs with different endpoints. With stronger position supervision, the position head correctly located the agent on both maps after the affected move in 154 pairs, up from 18. In an exploratory comparison, the decoder correctly predicted both endpoints in 249 pairs, down from 281.\par Can a model that knows its current position tell when to stop? In a single-seed pilot, we gave a recurrent model the true previous position. It predicted the next position correctly on just 11 of 120 moves blocked by walls. From the start, the model solved four of 54 development pairs. We tested it twice on each pair's open map, supplying the position after advancing in one trial and after staying in place in the other. Both endpoints were correct in 50 pairs. A rule that ignored walls succeeded in all 54 because no remaining move encountered a wall.
+When we trace a route in our minds, we keep track of where we are and which obstacles lie ahead. Can a vision-language model do both? We fine-tuned Qwen2.5-VL-3B-Instruct to predict an agent's final position after four moves on a grid. Predicting scene features or positions at each step gave no clear gain in multiple-choice accuracy. We paired each of 1,600 maps with a version in which moving one wall changed the endpoint. With stronger position supervision, the position head correctly located the agent on both maps after the affected move in 154 pairs, up from 18. The decoder predicted both endpoints correctly in 249 pairs, down from 281. In a separate pilot, we tested whether a recurrent model could tell when to stop given the true previous cell. It predicted the next position correctly on just 11 of 120 moves blocked by walls. From the start, it solved four of 54 development pairs. We tested it twice on each pair's open map, supplying the position after advancing in one trial and after staying in place in the other. It reached both correct endpoints in 50 pairs. A rule that ignored walls succeeded in all 54 because no remaining move encountered a wall.
 \end{abstract}
 
 \section{Introduction}
-An agent's current position determines which part of the map matters for its next move. In Figure~\ref{first}, the agent moves down one cell, returns to its starting position and attempts to move left twice. A wall blocks the first attempt, so the agent faces the same wall on the second. A correct endpoint alone tells us little about how a model handled either attempt.
+An agent's current position determines which part of the map matters for its next move. In Figure~\ref{first}, the agent moves down one cell, returns to its starting position and attempts to move left twice. The same wall blocks both attempts. A correct endpoint alone tells us little about how a model handled either attempt.
 
 \plate{D1}{first}{Map 00065 (validation). Models see only the initial map. Panels show the agent's position (row, column) after each move. The wall at $(5,3)$ blocks both left moves from $(5,4)$.}
 
 Does predicting intermediate states help a model find the endpoint? We trained A to predict only the endpoint. B and C also predicted scene features and positions, respectively, after each move. Neither improved on A's multiple-choice score. Even a rule $g$ that ignores interior walls can often answer correctly by choosing the option nearest its predicted endpoint.
 
-We therefore asked for exact coordinates on pairs of maps with the same start and instructions. A final move left from $(4,4)$ ends at $(4,3)$ if that cell is open and at $(4,4)$ if it contains a wall. The rule $g$ predicts the same endpoint twice, so it must fail on at least one map.
+We therefore asked for exact coordinates on pairs of maps with the same start and instructions. A final move left from $(4,4)$ ends at $(4,3)$ if that cell is open and at $(4,4)$ if it contains a wall. Because $g$ predicts the same endpoint twice, it must fail on at least one map.
 
 C's position head lets us measure \emph{state representation} by reading out the agent's cell after each move. Stronger supervision improved this readout, but the decoder never receives the predicted cell. To study \emph{state updating}, we asked two models that reuse their predictions to decide when to stop. D reads its written trace, while R carries forward the last predicted cell.
 
@@ -41,7 +41,7 @@ Could R continue from a cell it had failed to predict? We tested \emph{state fol
 
 \section{Related work}
 \paragraph{Supervision and feedback.}
-WM-VLM learns to generate visual states and then to use them for reasoning \citep{wm}. CoVT trains continuous visual tokens on targets such as depth maps \citep{covt}. We hold the maps, backbone and training budget fixed while varying the target. Averaging scene features for B's target may obscure small obstacles. C's cell label omits nearby walls.
+WM-VLM learns to generate visual states and then to use them for reasoning \citep{wm}. CoVT trains continuous visual tokens on targets such as depth maps \citep{covt}. We vary the training target and keep the maps, backbone and training budget fixed. Averaging scene features for B's target may obscure small obstacles. C's cell label omits nearby walls.
 
 Scratchpads let a model refer back to earlier computations in text \citep{nye}. CODI uses self-distillation to encode written reasoning in continuous states \citep{codi}. Our simulator supplies stepwise labels for two forms of feedback, a full written trace in D and a single discrete cell in R.
 
@@ -76,7 +76,7 @@ The 2,000 training, 200 validation and 200 test maps have distinct wall layouts.
 \subsection{Intermediate targets during training}
 A predicts only the endpoint. B and C each use an auxiliary head to predict an intermediate target after every move. The simulator supplies these targets during training.
 
-B predicts visual features of the resulting scene, while C predicts the agent's exact cell. After move three in Figure~\ref{first}, B's target describes the full scene and C's target is $(5,4)$.
+B predicts visual features of the resulting scene and C predicts the agent's exact cell. After move three in Figure~\ref{first}, B's target describes the full scene and C's target is $(5,4)$.
 \plate{transition}{model}{Move three on map 00065. B and C predict their targets halfway through the decoder. D uses its written trace to generate the next token. R receives the true previous cell during training and its own prediction at test time. Here R predicts the wall cell $(5,3)$ instead of $(5,4)$.}
 
 \paragraph{Reading out the intermediate state.}
@@ -93,7 +93,7 @@ Each auxiliary head applies the same linear projection and bias to $h_t$ at all 
 B's cosine loss uses $v(o_t)$, the mean of the frozen visual merger's tokens for frame $o_t$ after move $t$. C's cross-entropy uses the cell index $c(r,j)=6(r-1)+j-1$. The answer loss $L_{\rm ans}$ depends on the task. For multiple choice, it is the cross-entropy on the answer letter. For coordinates, we average the losses on the row and column digits, each restricted to 1--6. We condition the column on the true row during training and the predicted row at test time.
 
 \subsection{Using predictions on subsequent moves}
-The auxiliary predictions in B and C contribute to the loss but never enter the decoder. D and R both see the original map and reuse predictions (Figure~\ref{model}). At test time, D can read its full trace, while R retains only its last predicted cell.
+The auxiliary predictions in B and C contribute to the loss but never enter the decoder. D and R both see the original map and reuse predictions (Figure~\ref{model}). At test time, D has access to its full trace. R retains only its last predicted cell.
 
 \paragraph{Written trace (D).}
 D sees all four moves and writes the attempted cell (\textsf{Candidate}), wall decision (\textsf{Wall}) and resulting position (\textsf{Pos}) at each step. On move three in Figure~\ref{first}, D writes $(5,3)$, Yes and $(5,4)$. An off-grid attempt also leaves the agent in place, but D retains the 0 or 7 coordinate and writes No for the wall flag. D reports the endpoint in \textsf{Final}. Given prompt $x$, we train on all 86 response tokens $z$, including the stop token. We use greedy decoding with a limit of 128 tokens.
@@ -125,14 +125,14 @@ g(p,m)=\clip_{[1,6]^2}\big(p+d(m)\big).
 
 By design, removing interior walls changed the endpoint on half the test maps. Thus $g$ was correct on 100 of 200 maps (50\%). Choosing the nearest option by Manhattan distance, with ties broken uniformly at random, raised expected accuracy to 83.54\%.
 
-After two pilots (Appendix~\ref{early}), we required exact coordinates on both maps in a pair. Moving one wall changes the endpoint, so $g$ must fail on at least one map. We focused on C because its head predicts a cell directly, whereas decoding a cell from B's visual features requires a separate probe.
+After two pilots (Appendix~\ref{early}), we required exact coordinates on both maps in a pair. In each pair, moving one wall changes the endpoint but leaves the prediction of $g$ unchanged. We focused on C because its head predicts a cell directly, whereas decoding a cell from B's visual features requires a separate probe.
 
 \subsection{Increasing the weight on position errors}
 In Phase 1, we varied the weight on C's position loss from $\lambda=0.1$ (C1) to $\lambda=0.5$ (C2) and retained A as the endpoint-only baseline. We evaluated all three 3B models at epoch five.
 
 Each of 1,600 confirmation families contains a blocked map and two open maps created by moving one wall. At the \emph{critical move} $t$, the agent stays in place on the blocked map and advances on both open maps. No other move hits a wall or boundary. We paired the blocked map with the first open map, reserving the second to check sensitivity to the wall's new location. We scored the head at $t$ and the decoder at the endpoint. Each score required two correct predictions.
 
-Stronger supervision improved position predictions at the critical move (Table~\ref{main}). C1's head predicted both cells correctly in 18 pairs (1.13\%) and C2's in 154 (9.63\%). C2 gained 152 pairs and lost 16. In the exploratory endpoint comparison, the decoder solved fewer pairs with C2 (249, 15.56\%) than with C1 (281, 17.56\%).
+Stronger supervision improved position predictions at the critical move (Table~\ref{main}). C1's head predicted both cells correctly in 18 pairs (1.13\%) and C2's in 154 (9.63\%). C2 gained 152 pairs and lost 16. The decoder solved fewer pairs with C2 (249, 15.56\%) than with C1 (281, 17.56\%).
 \begin{table}[htbp]\centering\small
 \caption{\label{main}Phase 1 results on 1,600 pairs. Each score requires two correct predictions. Differences are C2 minus the indicated baseline in percentage points (pp). The filled dot marks the prespecified comparison of critical positions. Endpoint comparisons are exploratory.}
 \includegraphics[width=\linewidth]{figures/phase1.pdf}
@@ -143,7 +143,7 @@ Each of 10,000 paired bootstrap draws resampled 20 families within each of 80 st
 \paragraph{Two predictions of the same position.}
 In 400 pairs, the critical move came last, giving the head and decoder the same target. C2's head predicted both endpoints correctly in 12 pairs and its decoder in 42. Both succeeded on just four pairs. In the other eight pairs where the head was correct, the decoder missed at least one endpoint.
 
-We then sampled 400 pairs across all four critical steps and swapped C2's four slot activations between maps. Decoder scores shifted toward the donor's answer more than when we swapped activations at the colon in each move prompt (e.g., \textsf{Move 1: down}). The swap tests all features in the slots jointly (Appendix~\ref{swaps}).
+In a sample of 400 pairs spanning all four critical steps, we swapped C2's four slot activations between maps. Decoder scores shifted toward the donor's answer more than when we swapped activations at the colon in each move prompt (e.g., \textsf{Move 1: down}). The swap tests all features in the slots jointly (Appendix~\ref{swaps}).
 
 \paragraph{Where position predictions improved.}
 To separate gains on open and blocked moves, we scored each map individually in an exploratory analysis of 800 additional pairs with the same checkpoints. We pooled the 600 pairs with edits at moves one through three and analyzed move four separately because the wall then occupies the open route's endpoint (Appendix~\ref{matched}).
@@ -151,7 +151,7 @@ To separate gains on open and blocked moves, we scored each map individually in 
 From C1 to C2, accuracy rose by 36.2 percentage points on open moves (9.5\% to 45.7\%) and by 12.8 on blocked moves (21.8\% to 34.7\%). The difference between unrounded gains was 23.3 points (paired 95\% interval $[16.5,30.2]$). C2 gained 140 more correct predictions on open moves than on blocked moves. The first move accounted for 89 of these (64\%). In 67 of 200 first-move pairs, C1 predicted the starting cell on both maps. That prediction was correct on the blocked map alone.
 
 \section{Tracking errors and missed collisions}\label{val}
-C's head improved less on blocked moves. Can models that reuse their predictions tell when to stop? We traced D and R (Figure~\ref{model}) on 200 validation maps in a separate single-seed pilot.
+C's head improved less on blocked moves. Can models that reuse their predictions tell when to stop? In a separate pilot, we traced D and R (Figure~\ref{model}) on 200 validation maps.
 
 \begin{table}[htbp]\centering\small
 \caption{\label{traj}Correct predictions at epoch five on validation maps. \emph{All four} counts routes with all positions correct. The last two columns count correct endpoints on routes without and with a wall encounter. C6 uses 7B and $\lambda=0.5$. All other models use 3B.}
@@ -182,25 +182,25 @@ D correctly predicted that the agent would stay in place on 57 of 58 routes and 
 \subsection{Giving R the true previous position}
 We gave R the true previous cell before moves two through four on 200 validation maps. R kept all 98 correct endpoints and corrected 64 errors, raising its score from 98 to 162. Of the 38 remaining errors, 36 occurred at walls (Appendix~\ref{early}, Figure~\ref{priorcheck}).
 
-We also scored the 600 moves individually. The previous cell and instruction determine whether a move crosses the boundary (Equation~1), while detecting an interior wall requires the map. R correctly predicted all 87 boundary stops and 381 of 393 open moves. Of 120 moves blocked by walls, R predicted the next position correctly on 11 and the wall cell on the other 109.
+We also scored the 600 moves individually. The previous cell and instruction suffice to identify boundary crossings (Equation~1). Detecting an interior wall requires the map. R correctly predicted all 87 boundary stops and 381 of 393 open moves. Of 120 moves blocked by walls, R predicted the next position correctly on 11 and the wall cell on the other 109.
 
 R and the wall-blind rule $g$ agreed on $381+87+109=577$ of 600 moves, including all 109 wall errors. Their totals were nearly identical, with 479 correct predictions for R and 480 for $g$. Where they differed, R was correct on 11 blocked moves and $g$ on 12 open moves.
 
 \plate{R-epochs}{epochs}{R receives the true previous cell on the same 600 validation moves per epoch, including 87 boundary moves. The right panel compares correct stops at walls with unnecessary stops on open moves. Counts refer to epoch five.}
 
-From epoch one to epoch five, R made more correct predictions overall (374 to 479 of 600 moves) but predicted fewer stops (Figure~\ref{epochs}). Unnecessary stops on open moves fell from 92 to 12 of 393, while correct stops at walls fell from 35 to 11 of 120.
+From epoch one to epoch five, R made more correct predictions overall (374 to 479 of 600 moves) but predicted fewer stops (Figure~\ref{epochs}). Unnecessary stops on open moves fell from 92 to 12 of 393. Correct stops at walls also fell, from 35 to 11 of 120.
 
 Agreement with $g$ rose from 411 to 577 of 600 moves. R made 126 more correct advances and three more correct boundary stops, but also predicted the wall cell 37 more times.
 
 \section{Continuing from a supplied position}\label{follow}
 In Section~\ref{val}, we supplied the true cell \emph{before} a move, leaving R to decide whether to stop. Could R finish the route if we gave it the resulting position once, \emph{after} the critical move?
 
-We tested 80 Phase 2 development families outside the Phase 1 confirmation set. Each family has a blocked map and two open maps. We first scored all 80 families from the start, then tested continuations in the 60 with moves left after the critical step (Appendix~\ref{edits}).
+We tested 80 Phase 2 development families outside the Phase 1 confirmation set. Each family has a blocked map and two open maps. We scored all 80 families from the start and tested continuations in the 60 with moves left after the critical step (Appendix~\ref{edits}).
 
 \paragraph{Predicting both endpoints from the start.}
 A model solves a \emph{natural pair} by predicting the correct endpoints on both the blocked map and the first open map. Of 80 pairs, A solved 13, C2 solved 10, R solved 7 and D solved all 80. D missed two of the alternate open maps. On 57 blocked maps, R predicted the open endpoint.
 
-Family 0000 illustrates this error (Figure~\ref{replay}). From $(5,4)$, the agent attempts to move up, left, right and up. A wall at $(4,3)$ blocks the left move, so the agent ends at $(3,5)$. Moving the wall to $(2,2)$ lets the left and right moves cancel. R predicts the open endpoint $(3,4)$ on both maps.
+Family 0000 illustrates this error (Figure~\ref{replay}). From $(5,4)$, the agent attempts to move up, left, right and up. With a wall at $(4,3)$ blocking the left move, the agent ends at $(3,5)$. Moving the wall to $(2,2)$ lets the left and right moves cancel. R predicts the open endpoint $(3,4)$ on both maps.
 
 \paragraph{Continuing on the same map.}
 We now use the open map twice, changing only the position we give R for the next step. From $(4,3)$, the cell reached by moving left, R finishes at $(3,4)$. From $(4,4)$, where the agent would have stayed if blocked, R finishes at $(3,5)$. Both predictions are correct.
@@ -224,8 +224,8 @@ None of the 120 continuations across 60 families encountered another wall. The r
 \section{Discussion and limitations}
 \paragraph{Reading out a position and using it.}
 When the critical move came last, C2's position head and decoder had exactly the same target. A correct readout could still accompany a wrong answer. Swapping slots shifted decoder scores toward the donor's endpoint, but the swap transferred all features in the slots together.\par For R, the timing of the intervention changed what the model had to infer. Before the critical move, R had to decide whether the agent could advance. Supplying the position afterward resolved that decision. The remaining instructions then sufficed for a wall-blind rule to finish both routes.
-\paragraph{When the map still matters.} Even if we supplied the correct cell after the first collision in \hyperref[first]{Figure 1}, the second left move would require checking the same wall again. In \hyperref[replay]{Figure 4}, neither remaining move encounters a wall from either supplied cell.
-We found five later wall encounters among 60 continuations from randomly chosen legal cells. D reached all five endpoints, while R and $g$ missed all five (Appendix~\ref{edits}). Those routes varied in more than wall placement.
+\paragraph{When the map still matters.} In \hyperref[first]{Figure~1}, even a model given the correct cell after the first collision must check the same wall again on the second left move. In \hyperref[replay]{Figure~4}, neither remaining move encounters a wall from either supplied cell.
+We found five later wall encounters among 60 continuations from randomly chosen legal cells. D reached all five endpoints. R and $g$ missed all five (Appendix~\ref{edits}). Those routes varied in more than wall placement.
 
 \paragraph{A proposed test with a second wall.}
 To isolate the effect of a later wall, we propose holding the supplied cell and remaining instructions fixed. In family 0000, a second wall at $(4,5)$ would block the move right from $(4,4)$ and shift the endpoint from $(3,5)$ to $(3,4)$. On the comparison map, we would move only this wall off the route. We would exclude routes that reconverge and score both the affected move and the endpoint. A wall-blind rule would predict the same endpoint twice.
@@ -239,10 +239,10 @@ To separate the effect of predicting the flag from that of reading it, we could 
 The experiments cover four moves, one grid size, one rendering style and one run per configuration. We evaluated D and R on validation and development maps, reusing validation maps for diagnosis. The first-wall subset, detailed error breakdowns and follow-up trajectory comparisons were chosen after we inspected the predictions. Paired intervals reflect map sampling at fixed checkpoints. We report exploratory comparisons without adjustment for multiple testing.
 
 \section{Conclusion}
-On our four-move task, stronger position supervision improved the intermediate readout more on open moves than on blocked moves. The decoder solved fewer pairs in the exploratory endpoint comparison.\par
-R could continue from a position it had failed to predict. In the single-seed pilot, R usually predicted a move into the wall even when given the true previous cell. Once we supplied the outcome of that decision, a rule that ignored walls passed every matched continuation test.\par To distinguish state following from state updating, we need a test in which at least one remaining move depends on the wall layout.
+Increasing the weight on position errors improved the intermediate readout more on open moves than on blocked moves. The decoder solved fewer Phase 1 pairs at the higher weight.\par
+R could continue from a position it had failed to predict. Even when given the true cell before a blocked move, R usually predicted that the agent would enter the wall. In the continuation test, supplying the cell after the critical move left no further walls to check. A rule that ignored walls passed every matched test.\par To distinguish state following from state updating, we need a test in which at least one remaining move depends on the wall layout.
 \paragraph{Team contributions.}
-Charles Gao trained and evaluated the main models, developed probes and ran the coordinate, paired-wall and D/R experiments. Jiahao Zhang implemented grid generation and labeling, ran early training experiments and evaluated C1 and C2 on 800 matched pairs by movement type. Tuo Zhang worked on the fixed-data pipeline, position diagnostics, supervision and size comparisons, paired analysis and hidden-state interventions, and wrote the first draft.
+Charles Gao trained and evaluated models for endpoint prediction and trajectory tracking, developed position probes and ran the coordinate, paired-wall and D/R experiments. Jiahao Zhang implemented grid generation and labeling, ran early training experiments and evaluated C1 and C2 on 800 matched pairs by movement type. Tuo Zhang developed the fixed-data training pipeline and position diagnostics, compared supervision weights and model sizes, analyzed paired predictions, ran hidden-state interventions and wrote the first draft.
 \clearpage
 \begin{thebibliography}{11}\raggedright
 \bibitem{wm} Yuheng Zha, Yilei Wang, Qiyue Gao, Junrong Chen, Yujia Wu, Zhengfeng Lai, Zhengzhong Liu, and Eric P. Xing. WM-VLM: Probing internal world models for interleaved visual-textual reasoning. 2026. \arx{2609.34826}.
@@ -308,16 +308,16 @@ For a separate test on Phase 1 pairs, we selected five families from each stratu
 \[
  D_{\rm orig}=m(\mathrm B)-m(\mathrm{O1}),\qquad S_X=D_{\rm orig}-D_X.
 \]
-Here $D_X$ is the same difference after replacing region $X$. Positive $S_X$ means a net shift toward the donor's target across the two directions. For C2 we prespecified the mean of $S_{\rm slots}-S_{\rm colons}$ across 400 families. Swapping the four slots gave 0.1228 and swapping the four preceding colons gave $-0.0197$. The difference was 0.1425 (paired 95\% interval $[0.1022,0.1825]$). The exploratory difference in this contrast between C2 and A was 0.0088 $[-0.0406,0.0578]$.
+Here $D_X$ is the same difference after replacing region $X$. Positive $S_X$ means a net shift toward the donor's target across the two directions. For C2 we prespecified the mean of $S_{\rm slots}-S_{\rm colons}$ across 400 families. Swapping the four slots gave 0.1228 and swapping the four preceding colons gave $-0.0197$. The difference was 0.1425 (paired 95\% interval $[0.1022,0.1825]$). In exploratory comparisons across models, the difference in this contrast was 0.0088 $[-0.0406,0.0578]$ for C2 minus A and $-0.0488$ $[-0.0997,0.0019]$ for C2 minus C1. Logit scales can differ across checkpoints.
 
-For C2, both answers matched the opposite map's true endpoint in only 4/400 families after the four-slot swap. Pair accuracy fell by 2.25 percentage points relative to the colon swap (95\% interval $[0.50,4.25]$ for the drop). The exploratory contrast for C2 minus C1 was $-0.0488$ $[-0.0997,0.0019]$. Logit scales can differ across checkpoints.
+For C2, both answers matched the opposite map's true endpoint in only 4/400 families after the four-slot swap. Pair accuracy fell by 2.25 percentage points relative to the colon swap (95\% interval $[0.50,4.25]$ for the drop).
 
 \subsection{Single-move tests of the base models}
 For the one-move test, we moved the starting marker to the cell the agent occupied just before the critical move. Given the start, wall list and one action in text (T), both untuned models solved 0/400 pairs. The 7B model stayed on every map. Asked separately whether the attempted cell contained a wall, it answered correctly on both maps in 256/400 pairs with restricted answers.
 
-We next prompted the models to report the candidate, wall decision and position on separate lines. In the only primary comparison for this prompt, 7B in condition T solved 0 pairs with the original prompt and 10/400 with the three-line prompt under the original Flex parser ($+2.50$ points $[1.25,3.75]$). These same maps motivated the hypothesis. All three lines were correct on both maps in just 2/400 pairs (4 with the supplementary Semantic parser). Among blocked cases where 7B T predicted the candidate correctly, it answered Yes in 2/166 cases.
+On the maps that motivated this test, we asked the models to report the candidate, wall decision and position on separate lines. In the only primary comparison for this prompt, 7B in condition T solved 0 pairs with the original prompt and 10/400 with the three-line prompt under the original Flex parser ($+2.50$ points $[1.25,3.75]$). All three lines were correct on both maps in just 2/400 pairs (4 with the supplementary Semantic parser). Among blocked cases where 7B T predicted the candidate correctly, it answered Yes in 2/166 cases.
 
-The 3B image-plus-start condition failed the original development criterion for formatting. We proceeded after checking a supplementary Semantic parser that accepts bare triples and labeled comma coordinates. Parsing rates cover all three maps in each of 400 families, while pair accuracy uses the blocked map and the first open map. On the same confirmation outputs, Flex parsed 232/1,200 responses and Semantic parsed 870/1,200. Correct endpoint pairs rose from 0 to 4/400. This parser comparison is exploratory.
+When the 3B image-plus-start responses fell short of the formatting threshold during development, we added a Semantic parser that accepts bare triples and labeled comma coordinates. On the same outputs from all three maps in each of 400 families, Flex parsed 232/1,200 responses and Semantic parsed 870/1,200. Scoring only the blocked map and the first open map yielded 0/400 correct endpoint pairs with Flex and 4/400 with Semantic.
 \clearpage
 \section{State edits and reproduction}\label{edits}
 \paragraph{Matching.}
@@ -357,7 +357,7 @@ In the source package, run \textsf{python3 -B v3.py} from \textsf{checks} to ver
 \paragraph{Paired map construction.}
 We used the epoch-five C1 and C2 checkpoints from Section~4.2. For each of 800 pairs we fixed the starting cell, instructions and wall count. All four moves succeed on the open map. Moving an off-path wall into the route blocks exactly one move and leaves the rest unobstructed. No move crosses the grid boundary. We designated each step as the critical move in 200 pairs.
 
-We scored the head immediately after the designated move. For steps one through three we required both possible endpoints to remain open on both maps. At step four the edit necessarily covers the open route's endpoint. We kept those 200 pairs separate, as specified in the design of this exploratory follow-up.
+We scored the head immediately after the designated move. For steps one through three we required both possible endpoints to remain open on both maps. At step four the edit necessarily covers the open route's endpoint. As planned, we analyzed those 200 pairs separately.
 
 \begin{center}\small
 \captionof{table}{Correct positions at the designated move out of $n$ maps of each type. Gains are C2 minus C1 in percentage points. We subtract the blocked gain from the open gain before rounding to obtain the gap.}\label{moves}
@@ -385,7 +385,7 @@ On the first move, predicting the start is correct on the blocked map and wrong 
 We resampled whole pairs within step, keeping both models and both views together in each of 10,000 draws. For steps one through three combined, the 95\% percentile intervals were $[32.3,40.2]$ for the open gain and $[8.3,17.5]$ for the blocked gain. The archived analysis subtracts the open gain from the blocked gain. We reverse the sign and the order of the interval limits to report open minus blocked.
 
 \paragraph{Paired position and endpoint scores.}
-On the same 600 pairs, C1 predicted both positions correctly in 17 pairs and C2 in 58. Both endpoints were correct in 108 pairs for C1 and 98 for C2, a change of $-1.7$ percentage points ($[-4.7,1.3]$). This interval includes zero. Across all 800 pairs, C1 and C2 solved 123 and 115 pairs, respectively ($-1.0$ point $[-3.5,1.5]$). Scoring each map separately gives 748 and 729 correct endpoints out of 1,600 ($-1.2$ points $[-3.2,0.9]$).
+On the same 600 pairs, C1 predicted both positions correctly in 17 pairs and C2 in 58. Both endpoints were correct in 108 pairs for C1 and 98 for C2, a change of $-1.7$ percentage points ($[-4.7,1.3]$). Across all 800 pairs, C1 and C2 solved 123 and 115 pairs, respectively ($-1.0$ point $[-3.5,1.5]$). Scoring each map separately gives 748 and 729 correct endpoints out of 1,600 ($-1.2$ points $[-3.2,0.9]$).
 
 \paragraph{Comparison with Phase 1.}
 In a follow-up analysis, we applied the same per-map scoring to the 1,200 Phase 1 families with a critical move at steps one through three. From C1 to C2, correct position predictions rose from 115 to 558 on open maps and from 231 to 407 on blocked maps. The gains were 36.9 and 14.7 points, respectively.\par In Phase 1, the open route's endpoint could lie on a wall in the blocked map even when the critical move came before step four. The follow-up excluded these cases. Both analyses use the same checkpoints. Four wall layouts occur in both the full 800-pair set and the full Phase 1 set. No item has the same layout, start and instructions across sets. We report the samples separately.

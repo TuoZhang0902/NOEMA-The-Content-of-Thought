@@ -1,10 +1,12 @@
-"""python3 check_evidence.py /path/to/NOEMA-paper-4776 ; optional --figure uses matplotlib."""
+"""Check the saved predictions in this repository or a specified checkout."""
 
 import csv, json, sys
 from collections import Counter
 from pathlib import Path
 
-base = Path(sys.argv[1]) / "experiments"
+base = Path(__file__).resolve().parents[1]
+if len(sys.argv) > 1 and not sys.argv[1].startswith("--"):
+    base = Path(sys.argv[1]) / "experiments"
 
 
 def read(p):
